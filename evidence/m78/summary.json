@@ -1,0 +1,73 @@
+{
+  "baselineRevision": "397c81e540a647f3676790b145a0f165ca896064",
+  "finalRevision": "commit containing this evidence; see git log -- evidence/m78",
+  "package": "0.5.0-experimental.2",
+  "fixtures": {
+    "atlas": "54ae478b0d8c800ab65db4378e624f769deeaa538bc97914a3b596d9ac81645a"
+  },
+  "ruleVersions": {
+    "portable-contrast": "1",
+    "confirmation": "1",
+    "dialogue": "1"
+  },
+  "hosts": {
+    "chromium": "160.0.8195.19",
+    "firefox": "162.0",
+    "webkit": "27.2",
+    "flutter": "3.50.1",
+    "python": "3.14.10",
+    "bun": "1.4.5",
+    "node": "26.13.1"
+  },
+  "cases": {
+    "bun": {
+      "expected": 70,
+      "executed": 70,
+      "failed": 0
+    },
+    "qualificationDialog": {
+      "expected": 57,
+      "executed": 57,
+      "failed": 0
+    },
+    "portable": {
+      "expected": 20,
+      "executed": 20,
+      "failed": 0
+    },
+    "atlasWeb": {
+      "expected": 24,
+      "executed": 24,
+      "failed": 0
+    },
+    "atlasFlutter": {
+      "expected": 8,
+      "executed": 8,
+      "failed": 0
+    }
+  },
+  "outcomes": {
+    "legacyCompatibility": "pass",
+    "portableDiagnostics": "pass",
+    "interactionCompilation": "pass",
+    "web": "pass",
+    "flutter": "pass",
+    "crossHostParity": "pass",
+    "relationshipAnalysis": "pass",
+    "recommendationQuality": "pass with fixture-only evidence"
+  },
+  "open": [
+    "M62 Figma Desktop host verification",
+    "M67-M70 delivery items",
+    "stable release"
+  ],
+  "evidence": {
+    "baseline": "evidence/m71",
+    "portable": "evidence/m72",
+    "web": "evidence/m74",
+    "flutter": "evidence/m75",
+    "relationships": "evidence/m76",
+    "recommendation": "evidence/m77",
+    "final": "evidence/m78"
+  }
+}

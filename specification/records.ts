@@ -1,7 +1,15 @@
 import Ajv from "ajv";
 export const concepts =
 	"H1 H2 H3 H4 H5 I1 I2 I3 A1 A2 A3 S1 S2 S3 S4 S5 S6 N1 N2 N3".split(" ");
+export const confirmationChecks = {
+	"CONF-01": "Trigger opens the intended confirmation",
+	"CONF-02": "Dismissal never submits",
+	"CONF-03": "Pending activation produces one effect",
+	"CONF-04": "Feedback belongs to the current attempt",
+	"CONF-05": "Dismissal restores reachable focus",
+};
 const scenarios = {
+	...confirmationChecks,
 	contrast: "Compare opaque normal text with its solid surface",
 	name: "Open and inspect accessible name",
 	contain: "Cycle Tab and Shift+Tab, then Escape",
@@ -62,6 +70,13 @@ export const rules = [
 ];
 export const catalogue = [
 	...rules,
+	...(
+		Object.keys(confirmationChecks) as (keyof typeof confirmationChecks)[]
+	).map((id) => ({
+		...rule(id, "M76", confirmationChecks[id], [], ["A3", "S5"]),
+		applicability: "confirmation",
+		source: "docs/confirmation.md#relationships",
+	})),
 	{
 		...rule(
 			"contrast",

@@ -27,6 +27,7 @@ def evaluate(item):
             or 'role' not in text or not isinstance(text['role'], (str, type(None)))):
         return result('malformed')
     resolved = {}
+    faults = set()
     for path in [text.get('foreground'), text.get('background'), *tokens]:
         chain = set()
         while isinstance(path, str) and path and path in tokens:
@@ -34,11 +35,15 @@ def evaluate(item):
                 rgb = resolved[path]
                 break
             if path in chain:
-                return result('alias-cycle')
+                faults.add('alias-cycle')
+                rgb = None
+                break
             chain.add(path)
             token = tokens[path]
             if isinstance(token, dict) and token.get('type') == 'gradient':
-                return result('gradient', 'unsupported')
+                faults.add('gradient')
+                rgb = None
+                break
             if not isinstance(token, dict) or token.get('type') != 'color':
                 return result('malformed')
             rgb = token.get('value')
@@ -50,8 +55,12 @@ def evaluate(item):
                 return result('malformed')
             break
         else:
-            return result('missing-reference')
+            faults.add('missing-reference')
+            rgb = None
         resolved.update(dict.fromkeys(chain, rgb))
+    for fault in ('missing-reference', 'alias-cycle', 'gradient'):
+        if fault in faults:
+            return result(fault, 'unsupported' if fault == 'gradient' else 'invalid')
     if text['role'] != 'normal':
         return result('unknown-role', 'incomplete')
     dark, light = sorted(luminance(resolved[text[k]]) for k in ('foreground', 'background'))

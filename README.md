@@ -31,7 +31,7 @@ Node also probes Core portability. Playwright runs under Bun. Open `artifacts/so
 
 Run `bun pm pack --destination "$(mktemp -d)"` after building. Install the resulting private tarball with `bun add /absolute/path/to/xprax-0.5.0-experimental.2.tgz`. Existing Core imports still work. Rebuild and rerun qualification after upgrading. Solid examples and MCP run from this workspace. Qualification and atomic token writes require Linux `flock` (util-linux). See [engineering decisions and verification](docs/ses.md).
 
-See [offline projects](docs/projects.md), [contrast and MCP proposals](docs/advanced-analyzer.md), and [Flutter](adapters/flutter/README.md). Export resolved values with `bun tools/catalog.ts kdl < fixtures/platform.kdl` or use `dtcg` for JSON. The CLI accepts up to 1 MiB of UTF-8. Catalog v1 discards descriptions and alias relationships. Keep original documents for edits.
+See [offline projects](docs/projects.md), [confirmation profile](docs/confirmation.md), [contrast and MCP proposals](docs/advanced-analyzer.md), and [Flutter](adapters/flutter/README.md). Export resolved values with `bun tools/catalog.ts kdl < fixtures/platform.kdl` or use `dtcg` for JSON. The CLI accepts up to 1 MiB of UTF-8. Catalog v1 discards descriptions and alias relationships. Keep original documents for edits.
 
 For Figma Desktop, create a development plugin for Figma Design without UI. Keep the generated manifest and replace its main JS file with output from `bun tools/figma.ts fixtures/platform.kdl 18`. The last argument is pixels per rem. Run once in a disposable document. Each run creates a new XPRAX collection. Verify `semantic/gap` equals 9 and `semantic/text` matches `ink` (RGB 0, 0.5, 1). Record host version and observed values before stable release.
 

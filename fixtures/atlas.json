@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "confirmation",
+  "id": "delete.atlas",
+  "title": "Delete Atlas?",
+  "target": "project.atlas",
+  "intent": "delete",
+  "reversible": false,
+  "trigger": {
+    "id": "delete.open",
+    "opens": "delete.atlas"
+  },
+  "initialFocus": "cancel",
+  "actions": [
+    {
+      "id": "cancel",
+      "label": "Cancel",
+      "effect": "dismiss"
+    },
+    {
+      "id": "confirm",
+      "label": "Delete Atlas",
+      "effect": "submit"
+    }
+  ],
+  "feedback": {
+    "id": "operation.status",
+    "operation": "delete.atlas"
+  },
+  "visibility": "closed",
+  "state": "ready",
+  "transitions": {
+    "ready": {
+      "submit": "pending"
+    },
+    "pending": {
+      "fail": "failed",
+      "success": "succeeded"
+    },
+    "failed": {
+      "submit": "pending"
+    },
+    "succeeded": {
+      "reopen": "ready"
+    }
+  }
+}

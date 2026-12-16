@@ -3,6 +3,8 @@ import { context } from "../packages/context";
 import { reviewDialog } from "./review";
 
 async function review(target: string, path?: string) {
+	if (target === "confirmation" && !path)
+		return (await import("./confirmation")).reviewConfirmation();
 	if (target === "dialog" && !path) return reviewDialog();
 	if (target !== "text-contrast")
 		throw Error("unknown target or unexpected argument");
@@ -37,7 +39,9 @@ try {
 	if (!["context", "check", "report"].includes(command) || extra.length)
 		throw Error("invalid arguments");
 	const result = await review(target, path);
-	const { exit, gaps, provenance, artifact, diagnostic } = result;
+	const { exit, gaps, diagnostic } = result;
+	const provenance = "provenance" in result ? result.provenance : undefined;
+	const artifact = "artifact" in result ? result.artifact : undefined;
 	console.log(
 		JSON.stringify(
 			command === "check" && target === "dialog"

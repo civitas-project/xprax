@@ -1,0 +1,1 @@
+{"host":"webkit","rows":[["C01","delete.open","open",true,"ready",0,0,"none"]],"error":"Error: expect(received).toEqual(expected)\n\n- []\n+ [\n+   \"color-contrast\",\n+ ]\n\n- Expected  - 1\n+ Received  + 3\n"}

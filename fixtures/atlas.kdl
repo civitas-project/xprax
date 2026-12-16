@@ -1,0 +1,12 @@
+version 1
+confirmation "delete.atlas" {
+    title "Delete Atlas?"
+    target "project.atlas"
+    intent "delete"
+    reversible #false
+    trigger "delete.open"
+    initial-focus "cancel"
+    action "cancel" label="Cancel" effect="dismiss"
+    action "confirm" label="Delete Atlas" effect="submit"
+    feedback "operation.status"
+}

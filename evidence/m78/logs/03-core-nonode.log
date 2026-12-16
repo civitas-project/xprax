@@ -1,0 +1,9 @@
+Bundled 74 modules in 36ms
+
+  analyzer.js   6.33 KB    (entry point)
+  context.js    182.11 KB  (entry point)
+  dialog.js     1.64 KB    (entry point)
+  operation.js  282 bytes  (entry point)
+  tokens.js     2.45 KB    (entry point)
+
+$ bun build packages/*.ts --minify-syntax --minify-whitespace --outdir dist --target browser && bun --bun tsc -p tsconfig.core.json --emitDeclarationOnly

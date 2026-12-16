@@ -1,4 +1,4 @@
-# Flutter catalog v1
+# Flutter catalog and confirmation v1
 
 Add `xprax_flutter` as a path dependency pointing to `adapters/flutter`.
 Pass the exported JSON string to `parseCatalog`:
@@ -25,3 +25,18 @@ bun tools/catalog.ts kdl < fixtures/platform.kdl > adapters/flutter/test/platfor
 cd adapters/flutter
 flutter test
 ```
+
+## Atlas confirmation v1
+
+Import `package:xprax_flutter/confirmation.dart`. `Confirmation.fromJson` decodes
+`fixtures/atlas.json` strictly. `AtlasDemo` renders the native trigger, dialog
+and persistent feedback; `AtlasTask` owns the pending guard, attempt number,
+effect count and stale-result rejection. The widget uses the SDK `material_ui`
+library, not a web view or JavaScript evaluator.
+
+`flutter test test/atlas_test.dart` checks the shared fixture digest, drives
+C01–C08 through the actual controls, compares observations with the oracle and
+shows that a doubled effect is detected. It writes
+`../../evidence/current/atlas/flutter.json` for the widget test host. Widget
+tests do not establish behaviour on a physical phone, and live-region
+semantics do not establish screen-reader output.

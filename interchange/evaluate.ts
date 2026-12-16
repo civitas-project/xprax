@@ -29,7 +29,8 @@ export function evaluate(input: unknown): Result {
 	)
 		return stop("malformed");
 	const tokens = input.tokens;
-	const colors = new Map<string, string>();
+	const colors = new Map<string, string | null>();
+	const faults = new Set<string>();
 	for (const start of [
 		text.foreground,
 		text.background,
@@ -37,31 +38,44 @@ export function evaluate(input: unknown): Result {
 	]) {
 		let key: unknown = start;
 		const seen = new Set<string>();
+		let color: string | null = null;
 		while (true) {
-			if (typeof key !== "string" || !key || !Object.hasOwn(tokens, key))
-				return stop("missing-reference");
-			if (seen.has(key)) return stop("alias-cycle");
-			if (colors.has(key)) break;
+			if (typeof key !== "string" || !key || !Object.hasOwn(tokens, key)) {
+				faults.add("missing-reference");
+				break;
+			}
+			if (seen.has(key)) {
+				faults.add("alias-cycle");
+				break;
+			}
+			if (colors.has(key)) {
+				color = colors.get(key) ?? null;
+				break;
+			}
 			seen.add(key);
 			const leaf: unknown = tokens[key];
 			if (!record(leaf)) return stop("malformed");
-			if (leaf.type === "gradient") return stop("gradient", "unsupported");
+			if (leaf.type === "gradient") {
+				faults.add("gradient");
+				break;
+			}
 			if (leaf.type !== "color") return stop("malformed");
 			if (typeof leaf.value === "string") {
 				key = leaf.value;
 				continue;
 			}
 			try {
-				colors.set(key, hex(leaf.value as Parameters<typeof hex>[0]).value);
+				color = hex(leaf.value as Parameters<typeof hex>[0]).value;
 			} catch {
 				return stop("malformed");
 			}
 			break;
 		}
-		const color = colors.get(key);
-		if (!color) return stop("malformed");
 		for (const alias of seen) colors.set(alias, color);
 	}
+	if (faults.has("missing-reference")) return stop("missing-reference");
+	if (faults.has("alias-cycle")) return stop("alias-cycle");
+	if (faults.has("gradient")) return stop("gradient", "unsupported");
 	if (text.role !== "normal") return stop("unknown-role", "incomplete");
 	const fg = colors.get(String(text.foreground)),
 		bg = colors.get(String(text.background));

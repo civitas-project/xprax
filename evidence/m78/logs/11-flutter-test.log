@@ -1,0 +1,9 @@
+00:00 +0: loading /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/catalog_test.dart
+00:00 +0: /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/catalog_test.dart: generated aliases retain sRGB precision and scale rem
+00:00 +1: /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/catalog_test.dart: px maps directly to logical pixels
+00:00 +2: /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/catalog_test.dart: rejects unsupported versions and invalid tokens
+00:01 +3: /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/atlas_test.dart: (setUpAll)
+00:01 +3: /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/atlas_test.dart: C01-C08 native confirmation matches the shared oracle
+00:04 +4: /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/atlas_test.dart: a doubled effect is detected against the oracle
+00:04 +5: /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/atlas_test.dart: (tearDownAll)
+00:04 +5: All tests passed!

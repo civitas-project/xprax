@@ -1,0 +1,32 @@
+[
+  [
+    "raw",
+    {
+      "id": "multi",
+      "status": "invalid",
+      "diagnostic": "alias-cycle",
+      "ratio": null
+    },
+    {
+      "id": "multi",
+      "status": "unsupported",
+      "diagnostic": "gradient",
+      "ratio": null
+    }
+  ],
+  [
+    "reverse",
+    {
+      "id": "multi",
+      "status": "invalid",
+      "diagnostic": "alias-cycle",
+      "ratio": null
+    },
+    {
+      "id": "multi",
+      "status": "invalid",
+      "diagnostic": "alias-cycle",
+      "ratio": null
+    }
+  ]
+]

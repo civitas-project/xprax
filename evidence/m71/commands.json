@@ -1,0 +1,57 @@
+[
+  [
+    "bun install --frozen-lockfile",
+    0,
+    "733435c)\n\n+ @bgotink/kdl@0.4.2\n+ @biomejs/biome@2.6.11\n+ @pandacss/dev@2.7.0\n+ @pandacss/preset-base@2.7.0\n+ @types/bun@1.4.5\n+ ajv@8.20.0\n+ axe-core@4.14.1\n+ playwright@1.66.0\n+ solid-js@1.9.21\n+ typescript@7.0.2\n+ vite@8.4.4\n+ vite-plugin-solid@2.11.17\n\n131 packages installed [723.00ms]\n\nBlocked 1 postinstall. Run `bun pm untrusted` for details.\n"
+  ],
+  [
+    "bun run check",
+    0,
+    "codegen: wrote 74 files to ./styled-system\n$ panda codegen && tsc --noEmit && biome check packages tests tools examples interchange specification panda.config.ts\nChecked 53 files in 126ms. No fixes applied.\n"
+  ],
+  [
+    "bun run core",
+    0,
+    ".js   6.33 KB    (entry point)\n  context.js    181.65 KB  (entry point)\n  dialog.js     1.64 KB    (entry point)\n  operation.js  282 bytes  (entry point)\n  tokens.js     2.45 KB    (entry point)\n\n$ bun build packages/*.ts --minify-syntax --minify-whitespace --outdir dist --target browser && bun --bun tsc -p tsconfig.core.json --emitDeclarationOnly\n"
+  ],
+  [
+    "bun run build",
+    0,
+    "rmed.\nrendering chunks...\n\u2713 built in 276ms\n$ bun run core && bun run solid && tsc --emitDeclarationOnly\n$ bun build packages/*.ts --minify-syntax --minify-whitespace --outdir dist --target browser && bun --bun tsc -p tsconfig.core.json --emitDeclarationOnly\n$ panda codegen && panda cssgen --minify -o styled-system/styles.css && node tools/solid.ts\n"
+  ],
+  [
+    "bun test",
+    0,
+    "bun test v1.4.5 (a7733435c)\n\n 62 pass\n 0 fail\n 678 expect() calls\nRan 62 tests across 20 files. [76.40s]\n"
+  ],
+  [
+    "bun run qualify",
+    0,
+    "ECIFICATION.md sha256:b3cfd21299a682af2bddeecf83a832f6dd0c31fe2621f56a30bddec6cc56a5a3\",\"artifact\":\"artifacts/solid/index.html:749bb6185fad2fc86e7a1e8b132fb0db1e5c36545a4289e10c176785f5af930f\",\"diagnostic\":\"complete\"}\n$ bun tools/qualify.ts && bun tools/cli.ts check dialog\n\n 12 pass\n 0 fail\n 186 expect() calls\nRan 12 tests across 3 files. [46.33s]\n"
+  ],
+  [
+    "bun tools/measure.mjs",
+    0,
+    "   \"peakKiB\": 97780\n    },\n    {\n      \"coldMs\": 250.58424999999988,\n      \"warmMs\": 0.18272690700000002,\n      \"peakKiB\": 97780\n    },\n    {\n      \"coldMs\": 266.03649099999984,\n      \"warmMs\": 0.16977103600000004,\n      \"peakKiB\": 97780\n    },\n    {\n      \"coldMs\": 287.3203940000003,\n      \"warmMs\": 0.175327454,\n      \"peakKiB\": 97780\n    }\n  ]\n}\n"
+  ],
+  [
+    "python3 tools/contrast.py",
+    0,
+    "53577215}, {\"id\": \"gray76\", \"status\": \"pass\", \"diagnostic\": null, \"ratio\": 4.542224959605253}, {\"id\": \"unknown\", \"status\": \"incomplete\", \"diagnostic\": \"unknown-role\", \"ratio\": null}, {\"id\": \"gradient\", \"status\": \"unsupported\", \"diagnostic\": \"gradient\", \"ratio\": null}, {\"id\": \"cycle\", \"status\": \"invalid\", \"diagnostic\": \"alias-cycle\", \"ratio\": null}]"
+  ],
+  [
+    "flutter pub get",
+    0,
+    "0 from sdk flutter\n+ source_span 1.10.2\n+ stack_trace 1.12.2\n+ stream_channel 2.1.4\n+ string_scanner 1.4.1\n+ term_glyph 1.2.2\n+ test_api 0.7.14 (0.7.16 available)\n+ vector_math 2.4.4\n+ vm_service 15.4.0\nChanged 25 dependencies!\n2 packages have newer versions incompatible with dependency constraints.\nTry `flutter pub outdated` for more information.\n"
+  ],
+  [
+    "flutter analyze",
+    0,
+    "Analyzing flutter...                                            \nNo issues found! (ran in 14.3s)\n"
+  ],
+  [
+    "flutter test -r expanded",
+    0,
+    "00:00 +0: loading ./adapters/flutter/test/catalog_test.dart\n00:00 +0: generated aliases retain sRGB precision and scale rem\n00:00 +1: px maps directly to logical pixels\n00:00 +2: rejects unsupported versions and invalid tokens\n00:00 +3: All tests passed!\n"
+  ]
+]

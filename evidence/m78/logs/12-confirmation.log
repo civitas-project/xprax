@@ -1,0 +1,1 @@
+{"target":"confirmation","exit":0,"gaps":[],"hosts":[{"host":"chromium","status":"pass"},{"host":"firefox","status":"pass"},{"host":"webkit","status":"pass"},{"host":"flutter","status":"pass"}],"findings":[],"diagnostic":"complete"}

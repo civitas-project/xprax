@@ -1,0 +1,46 @@
+{
+  "os": "6.18.68_1",
+  "cpu": "Intel(R) Core(TM) i5-3320M CPU @ 2.60GHz",
+  "bun": "1.4.5",
+  "node": "v26.13.1",
+  "ts": "Version 7.0.2",
+  "browsers": {
+    "chromium": "160.0.8195.19",
+    "firefox": "162.0",
+    "webkit": "27.2"
+  },
+  "lock": "21a45876b67227b96c61efcd06c027e9f38df3d5b4320c805a5e1ace7ede51bf",
+  "probes": [
+    "OK",
+    "OK"
+  ],
+  "strictNodeNext": true,
+  "bytes": 196474,
+  "samples": [
+    {
+      "coldMs": 436.63380900000084,
+      "warmMs": 0.261794007,
+      "peakKiB": 97844
+    },
+    {
+      "coldMs": 388.1026320000001,
+      "warmMs": 0.27026452599999995,
+      "peakKiB": 97844
+    },
+    {
+      "coldMs": 347.8433700000005,
+      "warmMs": 0.275291915,
+      "peakKiB": 97844
+    },
+    {
+      "coldMs": 379.9104099999986,
+      "warmMs": 0.25172903100000005,
+      "peakKiB": 97844
+    },
+    {
+      "coldMs": 426.841738000001,
+      "warmMs": 0.24962256299999996,
+      "peakKiB": 97844
+    }
+  ]
+}

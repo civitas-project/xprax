@@ -36,3 +36,5 @@ jobs:
         working-directory: adapters/flutter
       - run: flutter test
         working-directory: adapters/flutter
+      # Compares every host's normalized trace with the shared oracle.
+      - run: bun tools/cli.ts check confirmation

@@ -75,6 +75,11 @@ const tools = [
 			baseDtcg: documentText,
 		},
 	),
+	tool(
+		"confirmation_context",
+		"Review local Atlas confirmation observations.",
+		{},
+	),
 ].map((tool) => ({ ...tool, annotations: { readOnlyHint: true } }));
 
 function object(value: unknown): value is Record<string, unknown> {
@@ -153,7 +158,7 @@ async function call({ name, arguments: args = {} }: Record<string, unknown>) {
 			return error(-32602, "Expected opaque #RRGGBB colors");
 		}
 	}
-	if (name !== "dialog_context" || count)
+	if ((name !== "dialog_context" && name !== "confirmation_context") || count)
 		return error(-32602, "Unknown tool or invalid arguments");
 	try {
 		// Load rules in a fresh process so their definitions match the files being hashed.
@@ -161,7 +166,7 @@ async function call({ name, arguments: args = {} }: Record<string, unknown>) {
 			process.execPath,
 			`${import.meta.dir}/cli.ts`,
 			"context",
-			"dialog",
+			name === "dialog_context" ? "dialog" : "confirmation",
 		]);
 		const text = run.stdout.toString().trim();
 		const data = JSON.parse(text);
@@ -170,7 +175,12 @@ async function call({ name, arguments: args = {} }: Record<string, unknown>) {
 	} catch {
 		/* Missing or invalid CLI output. */
 	}
-	return content("Could not read dialog context", true);
+	return content(
+		name === "dialog_context"
+			? "Could not read dialog context"
+			: "Could not read confirmation context",
+		true,
+	);
 }
 
 function dispatch(method: string, params: unknown = {}) {

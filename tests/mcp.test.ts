@@ -48,6 +48,7 @@ test("MCP stdio serves live CLI context and validates tool calls", async () => {
 				"gradient_contrast",
 				"identity_palette",
 				"propose_tokens",
+				"confirmation_context",
 			].map((name) => ({ name, annotations: { readOnlyHint: true } })),
 		]);
 		async function invoke(name: string, args: unknown) {
@@ -56,6 +57,9 @@ test("MCP stdio serves live CLI context and validates tool calls", async () => {
 					.content[0].text,
 			);
 		}
+		expect((await invoke("confirmation_context", {})).target).toBe(
+			"confirmation",
+		);
 		expect(
 			(
 				await invoke("alpha_contrast", {

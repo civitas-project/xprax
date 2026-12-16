@@ -1,0 +1,170 @@
+{
+  "version": {
+    "origin": "explicit",
+    "span": {
+      "start": {
+        "line": 1,
+        "column": 1,
+        "offset": 0
+      },
+      "end": {
+        "line": 1,
+        "column": 10,
+        "offset": 9
+      }
+    }
+  },
+  "transitions": {
+    "origin": "inferred"
+  },
+  "id": {
+    "origin": "explicit",
+    "span": {
+      "start": {
+        "line": 2,
+        "column": 1,
+        "offset": 10
+      },
+      "end": {
+        "line": 12,
+        "column": 2,
+        "offset": 331
+      }
+    }
+  },
+  "title": {
+    "origin": "explicit",
+    "span": {
+      "start": {
+        "line": 3,
+        "column": 5,
+        "offset": 44
+      },
+      "end": {
+        "line": 3,
+        "column": 26,
+        "offset": 65
+      }
+    }
+  },
+  "target": {
+    "origin": "explicit",
+    "span": {
+      "start": {
+        "line": 4,
+        "column": 5,
+        "offset": 70
+      },
+      "end": {
+        "line": 4,
+        "column": 27,
+        "offset": 92
+      }
+    }
+  },
+  "intent": {
+    "origin": "explicit",
+    "span": {
+      "start": {
+        "line": 5,
+        "column": 5,
+        "offset": 97
+      },
+      "end": {
+        "line": 5,
+        "column": 20,
+        "offset": 112
+      }
+    }
+  },
+  "reversible": {
+    "origin": "explicit",
+    "span": {
+      "start": {
+        "line": 6,
+        "column": 5,
+        "offset": 117
+      },
+      "end": {
+        "line": 6,
+        "column": 22,
+        "offset": 134
+      }
+    }
+  },
+  "trigger": {
+    "origin": "explicit",
+    "span": {
+      "start": {
+        "line": 7,
+        "column": 5,
+        "offset": 139
+      },
+      "end": {
+        "line": 7,
+        "column": 26,
+        "offset": 160
+      }
+    }
+  },
+  "initial-focus": {
+    "origin": "explicit",
+    "span": {
+      "start": {
+        "line": 8,
+        "column": 5,
+        "offset": 165
+      },
+      "end": {
+        "line": 8,
+        "column": 27,
+        "offset": 187
+      }
+    }
+  },
+  "action:cancel": {
+    "origin": "explicit",
+    "span": {
+      "start": {
+        "line": 9,
+        "column": 5,
+        "offset": 192
+      },
+      "end": {
+        "line": 9,
+        "column": 52,
+        "offset": 239
+      }
+    }
+  },
+  "action:confirm": {
+    "origin": "explicit",
+    "span": {
+      "start": {
+        "line": 10,
+        "column": 5,
+        "offset": 244
+      },
+      "end": {
+        "line": 10,
+        "column": 58,
+        "offset": 297
+      }
+    }
+  },
+  "feedback": {
+    "origin": "explicit",
+    "span": {
+      "start": {
+        "line": 11,
+        "column": 5,
+        "offset": 302
+      },
+      "end": {
+        "line": 11,
+        "column": 32,
+        "offset": 329
+      }
+    }
+  }
+}

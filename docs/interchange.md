@@ -41,6 +41,10 @@ group semantic {
 
 For trusted local files, import `prepare` from `tools/token-write.ts`. Call `const plan = await prepare("kdl", sourcePath, destinationPath, baseDtcg)` with an existing destination. Review `plan.output`, then `await plan.commit()` and update the base snapshot. The adapter locks both directories with Linux `flock`, validates fingerprints and replaces the destination by same-directory rename. Other writers must cooperate. This is atomic replacement of one file, not a power-loss guarantee.
 
+## Interaction profile
+
+`interchange/interaction.ts` compiles the Atlas confirmation from KDL into typed data with an origin map. See [confirmation](confirmation.md) for validation, cross-host evidence and relationship rules. It shares the parser but not the text or token projection.
+
 ## Parser qualification and licence
 
 Before pinning, isolated `@bgotink/kdl` 0.4.2 ESM probes passed on Node v26.13.1 and Bun 1.4.5: bare strings, `#true`, child blocks and stored locations; rejected `a true`, unclosed block and unterminated string. The package exports TypeScript declarations from `index.d.ts`. Regression command: `bun test tests/interchange.test.ts tests/tokens.test.ts`. This tests the subset, not full KDL or DTCG conformance.

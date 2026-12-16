@@ -1,0 +1,31 @@
+bun test v1.4.5 (a7733435c)
+
+tests/portable.test.ts:
+10 | function compare(actual: RecordResult[], expected: RecordResult[]) {
+11 | 	expect(actual).toHaveLength(expected.length);
+12 | 	for (const [i, result] of actual.entries()) {
+13 | 		const { ratio, ...fields } = result;
+14 | 		const { ratio: target, ...reference } = expected[i];
+15 | 		expect(fields).toEqual(reference);
+                      ^
+error: expect(received).toEqual(expected)
+
+  {
+-   "diagnostic": "alias-cycle",
++   "diagnostic": "gradient",
+    "id": "multi",
+-   "status": "invalid",
++   "status": "unsupported",
+  }
+
+- Expected  - 2
++ Received  + 2
+
+      at compare (/home/da578/Documents/Projects/TypeScript/xprax/tests/portable.test.ts:15:18)
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/tests/portable.test.ts:65:3)
+(fail) built Chromium and independent Python match portable oracle [889.54ms]
+
+ 0 pass
+ 1 fail
+ 72 expect() calls
+Ran 1 test across 1 file. [1.63s]

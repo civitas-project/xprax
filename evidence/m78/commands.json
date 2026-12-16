@@ -1,0 +1,77 @@
+[
+  [
+    "install",
+    "bun install --frozen-lockfile",
+    0
+  ],
+  [
+    "check",
+    "bun run check",
+    0
+  ],
+  [
+    "core",
+    "bun run core",
+    0
+  ],
+  [
+    "core-nonode",
+    "env PATH=/home/da578/.local/share/mise/installs/bun/latest/bin:/home/da578/.bun/bin:/usr/local/bin:/usr/bin:/bin bun run core",
+    0
+  ],
+  [
+    "build",
+    "bun run build",
+    0
+  ],
+  [
+    "test",
+    "bun test",
+    0
+  ],
+  [
+    "qualify",
+    "bun run qualify",
+    0
+  ],
+  [
+    "measure",
+    "bun tools/measure.mjs",
+    0
+  ],
+  [
+    "python",
+    "python3 tools/contrast.py",
+    0
+  ],
+  [
+    "flutter-pub",
+    "flutter pub get",
+    0
+  ],
+  [
+    "flutter-analyze",
+    "flutter analyze",
+    0
+  ],
+  [
+    "flutter-test",
+    "flutter test",
+    0
+  ],
+  [
+    "confirmation",
+    "bun tools/cli.ts check confirmation",
+    0
+  ],
+  [
+    "sums-artifacts",
+    "sha256sum -c SHA256SUMS.txt",
+    0
+  ],
+  [
+    "sums-solid",
+    "sha256sum -c SHA256SUMS.txt",
+    0
+  ]
+]

@@ -1,0 +1,25 @@
+{
+  "equal": true,
+  "sha256": "73174d0826ae9a910cef1061c04e55540bd95b963e47c157dca039e57ae6912b",
+  "ids": [
+    "delete.atlas",
+    "delete.open",
+    "operation.status",
+    "cancel",
+    "confirm"
+  ],
+  "origins": {
+    "version": "explicit",
+    "transitions": "inferred",
+    "id": "explicit",
+    "title": "explicit",
+    "target": "explicit",
+    "intent": "explicit",
+    "reversible": "explicit",
+    "trigger": "explicit",
+    "initial-focus": "explicit",
+    "action:cancel": "explicit",
+    "action:confirm": "explicit",
+    "feedback": "explicit"
+  }
+}
