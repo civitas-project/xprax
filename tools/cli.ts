@@ -1,38 +1,62 @@
+import { evaluatePair } from "../packages/analyzer";
 import { context } from "../packages/context";
+import { reviewDialog } from "./review";
 
-try {
-	const [command, target, ...extra] = Bun.argv.slice(2);
-	if (
-		!["context", "check", "report"].includes(command) ||
-		!target ||
-		extra.length
-	)
-		throw Error("Usage: bun tools/cli.ts context|check|report dialog");
-	const input = Bun.file(
-		new URL("../evidence/solid/results.json", import.meta.url),
-	);
-	const file = "artifacts/solid/index.html";
-	const demo = Bun.file(new URL(`../${file}`, import.meta.url));
-	const artifact = (await demo.exists())
-		? `${file}:${Bun.SHA256.hash(await demo.bytes(), "hex")}`
-		: "";
-	const result = context(
-		target,
-		(await input.exists()) ? await input.json() : [],
+async function review(target: string, path?: string) {
+	if (target === "dialog" && !path) return reviewDialog();
+	if (target !== "text-contrast")
+		throw Error("unknown target or unexpected argument");
+	if (!path)
+		return {
+			...context(target, []),
+			diagnostic: "missing fixture",
+			artifact: "",
+		};
+	const evaluation = evaluatePair(await Bun.file(path).json());
+	const artifact = `sha256:${Bun.SHA256.hash(evaluation.input, "hex")}`;
+	const status = evaluation.verdict;
+	const row = {
+		version: "1",
+		requirementId: evaluation.rule,
+		scenario: "normal",
+		environment: `Bun ${Bun.version}`,
 		artifact,
-	);
-	const { exit, gaps, provenance } = result;
+		status,
+		outcome: String(evaluation.observed),
+		provenance: "WCAG 2.2 SC 1.4.3",
+	};
+	return {
+		...context(target, [row], artifact),
+		evaluation,
+		artifact,
+		diagnostic: evaluation.diagnostic,
+	};
+}
+try {
+	const [command, target, path, ...extra] = Bun.argv.slice(2);
+	if (!["context", "check", "report"].includes(command) || extra.length)
+		throw Error("invalid arguments");
+	const result = await review(target, path);
+	const { exit, gaps, provenance, artifact, diagnostic } = result;
 	console.log(
 		JSON.stringify(
-			command === "check"
-				? { exit, gaps, provenance, artifact }
-				: { ...result, artifact },
+			command === "check" && target === "dialog"
+				? { exit, gaps, provenance, artifact, diagnostic }
+				: result,
 			null,
 			command === "report" ? 2 : 0,
 		),
 	);
 	process.exitCode = exit;
 } catch (error) {
-	console.error(String(error));
+	console.error(
+		JSON.stringify({
+			exit: 2,
+			diagnostic:
+				error instanceof Error && error.message.startsWith("unknown target")
+					? "unknown target"
+					: "invalid input",
+		}),
+	);
 	process.exitCode = 2;
 }

@@ -1,5 +1,5 @@
 import { createInterface } from "node:readline";
-import { contrast } from "../packages/analyzer";
+import { contrast, evaluatePair } from "../packages/analyzer";
 
 const color = { type: "string", pattern: "^#[0-9a-fA-F]{6}$" };
 const tools = [
@@ -23,6 +23,12 @@ const tools = [
 		},
 	},
 ].map((tool) => ({ ...tool, annotations: { readOnlyHint: true } }));
+tools.push({
+	...tools[1],
+	name: "text_contrast_v1",
+	description:
+		"Review normal text contrast with input identity and unrounded verdict.",
+});
 
 function object(value: unknown): value is Record<string, unknown> {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -39,13 +45,19 @@ function call({ name, arguments: args = {} }: Record<string, unknown>) {
 	if (!object(args)) return error(-32602, "Expected object arguments");
 	const count = Object.keys(args).length;
 	if (
-		name === "contrast" &&
+		(name === "contrast" || name === "text_contrast_v1") &&
 		count === 2 &&
 		typeof args.text === "string" &&
 		typeof args.surface === "string"
 	) {
 		try {
-			return content(JSON.stringify(contrast(args.text, args.surface)));
+			return content(
+				JSON.stringify(
+					name === "contrast"
+						? contrast(args.text, args.surface)
+						: evaluatePair(args),
+				),
+			);
 		} catch {
 			return error(-32602, "Expected opaque #RRGGBB colors");
 		}

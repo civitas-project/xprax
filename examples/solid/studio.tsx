@@ -1,6 +1,6 @@
 import { createMemo, createSignal, onMount } from "solid-js";
 import { render } from "solid-js/web";
-import { contrast, suggestInk } from "../../packages/analyzer";
+import { evaluatePair, suggestInk } from "../../packages/analyzer";
 import { css } from "../../styled-system/css";
 import { Button, ThemeSwitch } from "./controls";
 import { applyTheme } from "./theme";
@@ -10,6 +10,8 @@ const token = (name: string) =>
 
 function analyze(text: string) {
 	const surface = token("--surface");
+	const evaluation = evaluatePair({ text, surface });
+	const alternative = suggestInk(surface);
 	return {
 		version: 1,
 		authorization: "read-only",
@@ -17,7 +19,20 @@ function analyze(text: string) {
 		source: "WCAG 2.2 SC 1.4.3",
 		text,
 		surface,
-		result: contrast(text, surface),
+		evaluation,
+		result: {
+			ratio: evaluation.observed,
+			minimum: evaluation.threshold,
+			pass: evaluation.verdict === "pass",
+		},
+		candidate:
+			evaluation.verdict === "fail"
+				? {
+						text: alternative,
+						evaluation: evaluatePair({ text: alternative, surface }),
+						identity: "unknown",
+					}
+				: undefined,
 	};
 }
 
@@ -122,8 +137,13 @@ function Studio() {
 						>
 							{summary()}
 						</output>
-						{data()?.result.pass === false && (
-							<div class="actions">
+						{data()?.candidate && (
+							<div>
+								<p>
+									Pratinjau {data()?.candidate?.text}:{" "}
+									{data()?.candidate?.evaluation.observed.toFixed(3)}:1. Kontras
+									lulus. Kesesuaian dengan identitas desain belum diketahui.
+								</p>
 								<Button
 									onClick={() => {
 										setChoice(suggestInk(token("--surface")));

@@ -1,6 +1,10 @@
+import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { build } from "vite";
 import solid from "vite-plugin-solid";
+import { dialogSource } from "./source.ts";
+
+const source = await dialogSource();
 
 await mkdir("artifacts/solid", { recursive: true });
 const css = await readFile("styled-system/styles.css", "utf8");
@@ -58,3 +62,12 @@ for (const [name, file, lang, title] of [
 <body><div id="root"></div><script>${script}</script></body></html>\n<!-- Third-party notices\n${web}\n-->`,
 	);
 }
+if (source !== (await dialogSource()))
+	throw Error("Source changed during build");
+const artifact = createHash("sha256")
+	.update(await readFile("artifacts/solid/index.html"))
+	.digest("hex");
+await writeFile(
+	"artifacts/solid/build.json",
+	JSON.stringify({ source, artifact }),
+);

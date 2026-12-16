@@ -1,5 +1,20 @@
 # XPRAX 0.4
 
+## Post-M38 · 0.4.0-experimental.2
+
+Linux directory locks release on exit. `tools/token-write.ts` adds atomic replacement after preview approval. `bun run check`, build, 45 tests (553 assertions), qualification (12 tests, 186 assertions), installed Bun/Node probes and strict NodeNext passed. M38 reports describe the earlier snapshot.
+
+## M31–M38
+
+- [x] M31: [isolated baseline](evidence/m31/baseline.json), 8 commands passed, 30 tests, 355 assertions. `tools/measure.mjs` verifies installed package, `bun run core` passed with Node excluded from PATH. Historical files matched. During qualification a concurrent CLI read returned 2 with all rules missing. Review if shipped Core JS + declarations grow >20%, median cold CLI or warm v1 context exceeds 2× baseline, or peak warm process RSS grows >50%. No model calls permitted in deterministic checks.
+- [x] M32: `tools/{evidence,observe,review,qualify,source}.ts`, [rules](docs/evidence.md). Four integrity tests passed. Real receipt returned `no current run` before qualification.
+- [x] M33: `packages/context.ts`, `specification/records.ts`: two production targets, synthetic third, cycle and missing-reference tests passed. CLI integrated in M37.
+- [x] M34: `interchange/index.ts`, [KDL 2 grammar and MIT notice](docs/interchange.md). Parser and Node consumer probes passed.
+- [x] M35: same adapter. `bun test tests/interchange.test.ts tests/tokens.test.ts` passed 8 tests, 61 assertions. Preview returns data only.
+- [x] M36: `tools/contrast.py`, `interchange/evaluate.ts`, [oracle](docs/portable.md). Seven cases per host, 72 assertions, rounded mutant rejected.
+- [x] M37: `tests/parity.test.ts`, `tests/mcp.test.ts`, `tests/targets.test.ts`, `tests/evidence.test.ts`: 8 passed, 92 assertions. Both pairs agreed. Review added six pre-open axe observations and rejected duplicate raw DTCG keys. Crash lock recovery remains manual by design (see docs/evidence.md).
+- [x] M38: [clean copy qualification](docs/qualification.md). 43 tests, 546 assertions. Two runs matched across 57 observations each. No open technical gate. Stop at M38.
+
 ## M21–M30 — 16 Desember 2026
 
 Tarball diekstrak ke konsumen terpisah. Kelima ekspor lulus pada Node, Bun dan TypeScript strict NodeNext setelah perbaikan deklarasi `context` (TS2834). Tes konteks dan MCP diulang: 5 lulus, 66 assertions.

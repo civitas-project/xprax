@@ -1,6 +1,6 @@
 {
 	"name": "xprax",
-	"version": "0.4.0-experimental.1",
+	"version": "0.4.0-experimental.2",
 	"files": [
 		"THIRD_PARTY_NOTICES.md",
 		"dist/analyzer.js",
@@ -39,12 +39,14 @@
 		"packages/*"
 	],
 	"scripts": {
-		"check": "panda codegen && tsc --noEmit && biome check packages tests tools examples panda.config.ts",
+		"check": "panda codegen && tsc --noEmit && biome check packages tests tools examples interchange specification panda.config.ts",
 		"solid": "panda codegen && panda cssgen --minify -o styled-system/styles.css && node tools/solid.ts",
 		"qualify": "bun tools/qualify.ts && bun tools/cli.ts check dialog",
-		"build": "bun build packages/*.ts --outdir dist --target browser && bun run solid && tsc --emitDeclarationOnly"
+		"core": "bun build packages/*.ts --outdir dist --target browser && bun --bun tsc -p tsconfig.core.json --emitDeclarationOnly",
+		"build": "bun run core && bun run solid && tsc --emitDeclarationOnly"
 	},
 	"devDependencies": {
+		"@bgotink/kdl": "0.4.2",
 		"@biomejs/biome": "2.6.11",
 		"@pandacss/dev": "^2.7.0",
 		"@pandacss/preset-base": "2.7.0",

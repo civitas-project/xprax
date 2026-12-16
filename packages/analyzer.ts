@@ -14,6 +14,31 @@ function luminance(hex: string) {
 		);
 	}, 0);
 }
+export function evaluatePair(input: unknown) {
+	if (
+		!input ||
+		typeof input !== "object" ||
+		Object.keys(input).length !== 2 ||
+		!("text" in input) ||
+		!("surface" in input) ||
+		typeof input.text !== "string" ||
+		typeof input.surface !== "string"
+	)
+		throw Error("Expected text and surface");
+	const { text, surface } = input;
+	const { ratio, minimum, pass } = contrast(text, surface);
+	return {
+		target: "text-contrast",
+		input: `normal:${text.toLowerCase()}:${surface.toLowerCase()}`,
+		rule: "contrast",
+		version: "1",
+		observed: ratio,
+		threshold: minimum,
+		verdict: pass ? "pass" : "fail",
+		diagnostic: pass ? null : "below-threshold",
+		gaps: [] as string[],
+	};
+}
 export function suggestInk(surface: string) {
 	return contrast("#000000", surface).ratio >=
 		contrast("#ffffff", surface).ratio

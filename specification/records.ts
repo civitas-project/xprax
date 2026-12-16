@@ -2,6 +2,7 @@ import Ajv from "ajv";
 export const concepts =
 	"H1 H2 H3 H4 H5 I1 I2 I3 A1 A2 A3 S1 S2 S3 S4 S5 S6 N1 N2 N3".split(" ");
 const scenarios = {
+	contrast: "Compare opaque normal text with its solid surface",
 	name: "Open and inspect accessible name",
 	contain: "Cycle Tab and Shift+Tab, then Escape",
 	return: "Close with and without trigger",
@@ -58,6 +59,20 @@ export const rules = [
 		["return", "theme"],
 		["S5"],
 	),
+];
+export const catalogue = [
+	...rules,
+	{
+		...rule(
+			"contrast",
+			"M33",
+			"Normal text contrast is at least 4.5:1",
+			[],
+			["A3"],
+		),
+		applicability: "text-contrast",
+		source: "WCAG 2.2 SC 1.4.3",
+	},
 ];
 export type Evidence = {
 	version: "1";

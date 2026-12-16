@@ -1,4 +1,4 @@
-import { rules, validate } from "../specification/records";
+import { catalogue, validate } from "../specification/records";
 
 const source = "artifacts/XPRAX-rc3/01_SPECIFICATION.md";
 const references = [
@@ -17,18 +17,32 @@ const references = [
 			"Kapasitas sistem memungkinkan pengguna mengarahkan, mengubah, menjeda, menghentikan interaksi dalam batas kewenangan sah; bukan persepsi kontrol atau hak normatif itu sendiri.",
 	},
 ];
-export function context(target: string, rows: unknown, artifact?: string) {
-	if (target !== "dialog") throw Error(`Unknown target: ${target}`);
-	validate(rules, rows);
+type Rule = {
+	id: string;
+	applicability: string;
+	dependencies: string[];
+	concepts: string[];
+	level: string;
+};
+export function select<T extends Rule>(target: string, rules: T[]) {
+	const scope = rules.filter((r) => r.applicability === target);
+	if (!scope.length) throw Error(`Unknown target: ${target}`);
 	const ids = new Set<string>();
-	function include(id: string) {
+	function include(id: string, path: string[] = []) {
+		const next = [...path, id];
+		if (path.includes(id))
+			throw Error(`Dependency cycle: ${next.join(" -> ")}`);
 		if (ids.has(id)) return;
+		const rule = scope.find((r) => r.id === id);
+		if (!rule) throw Error(`Missing dependency: ${next.join(" -> ")}`);
+		for (const ref of rule.concepts)
+			if (!references.some((r) => r.id === ref))
+				throw Error(`Missing concept: ${[...next, ref].join(" -> ")}`);
+		for (const dep of rule.dependencies) include(dep, next);
 		ids.add(id);
-		rules.find((r) => r.id === id)?.dependencies.forEach(include);
 	}
-	for (const r of rules)
-		if (r.applicability === target && r.level === "required") include(r.id);
-	const obligations = rules.filter((r) => ids.has(r.id));
+	for (const r of scope) if (r.level === "required") include(r.id);
+	const obligations = scope.filter((r) => ids.has(r.id));
 	const definitions = [...new Set(obligations.flatMap((r) => r.concepts))]
 		.sort()
 		.map((id) => {
@@ -36,6 +50,11 @@ export function context(target: string, rows: unknown, artifact?: string) {
 			if (!ref) throw Error(`Missing RC3 reference: ${id}`);
 			return { ...ref };
 		});
+	return { obligations, definitions, ids };
+}
+export function context(target: string, rows: unknown, artifact?: string) {
+	const { obligations, definitions, ids } = select(target, catalogue);
+	validate(catalogue, rows);
 	const evidence = rows
 		.filter((e) => ids.has(e.requirementId))
 		.sort((a, b) => {
@@ -63,6 +82,10 @@ export function context(target: string, rows: unknown, artifact?: string) {
 		obligations,
 		evidence: evidence.map((row) => ({ ...row })),
 		gaps,
-		exit: evidence.some((e) => e.status === "fail") ? 1 : gaps.length ? 2 : 0,
+		exit: evidence.some((e) => e.status === "fail")
+			? 1
+			: gaps.length || !ids.size
+				? 2
+				: 0,
 	};
 }

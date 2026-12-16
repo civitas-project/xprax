@@ -1,0 +1,9 @@
+# Current Dialog evidence
+
+Run `bun run solid` before `bun run qualify`. Review with `bun tools/cli.ts check dialog` or `report dialog`. Direct tests do not publish. Historical v1 rows in `evidence/solid/results.json` remain available through `context` but are never current.
+
+`evidence/current/<number>/` marks a pending attempt until `run.json` appears. The largest number wins, including interrupted attempts. Linux `flock` excludes concurrent qualifiers on the current directory and releases on exit. Rerun after interruption. Keep numbered directories. Stop older qualifiers before upgrading from directory-marker locking. The qualifier appends observations to `events.jsonl`, validates the v2 envelope and renames a temporary file in the same directory. Screenshots and host reports are supplemental. Local files are trusted, not signed.
+
+The envelope binds rows to the run number, target, exact rules and versions, HTML digest, build source and checker fingerprint. The latter covers the test code, operation, review adapters, Studio HTML, axe script, lockfile, OS, architecture and Bun version. `tools/evidence.ts` maps stable scenario/host/theme IDs to requirements and test paths. Runtime versions come from the executing browser or Bun. The 57 cases include six host/theme combinations with nine checks each, two Chromium-only checks and one Bun retry check. A launch error blocks missing cases for that host with a reason. Unexecuted assertions cannot supply passes.
+
+Exit 0 requires complete passing observations and successful suite completion. A current verified failure returns 1 even with missing cases. Exit 2 covers absent, pending, incomplete, unavailable, invalid, stale or otherwise unsuccessful runs. Duplicate IDs invalidate the envelope. Blocked and inapplicable observations require reasons and cannot discharge a required case. The original v1 API retains its own failure precedence.

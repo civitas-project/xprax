@@ -1,0 +1,109 @@
+[
+	{
+		"version": 1,
+		"text": {
+			"id": "black",
+			"kind": "text",
+			"role": "normal",
+			"foreground": "ink",
+			"background": "paper"
+		},
+		"tokens": {
+			"ink": { "type": "color", "value": "base.black" },
+			"base.black": { "type": "color", "value": [0, 0, 0] },
+			"paper": { "type": "color", "value": [1, 1, 1] }
+		}
+	},
+	{
+		"version": 1,
+		"text": {
+			"id": "white",
+			"kind": "text",
+			"role": "normal",
+			"foreground": "ink",
+			"background": "paper"
+		},
+		"tokens": {
+			"ink": { "type": "color", "value": "paper" },
+			"paper": { "type": "color", "value": [1, 1, 1] }
+		}
+	},
+	{
+		"version": 1,
+		"text": {
+			"id": "gray77",
+			"kind": "text",
+			"role": "normal",
+			"foreground": "ink",
+			"background": "paper"
+		},
+		"tokens": {
+			"ink": { "type": "color", "value": "base.gray" },
+			"base.gray": {
+				"type": "color",
+				"value": [0.4666666666666667, 0.4666666666666667, 0.4666666666666667]
+			},
+			"paper": { "type": "color", "value": [1, 1, 1] }
+		}
+	},
+	{
+		"version": 1,
+		"text": {
+			"id": "gray76",
+			"kind": "text",
+			"role": "normal",
+			"foreground": "ink",
+			"background": "paper"
+		},
+		"tokens": {
+			"ink": { "type": "color", "value": "base.gray" },
+			"base.gray": {
+				"type": "color",
+				"value": [0.4627450980392157, 0.4627450980392157, 0.4627450980392157]
+			},
+			"paper": { "type": "color", "value": [1, 1, 1] }
+		}
+	},
+	{
+		"version": 1,
+		"text": {
+			"id": "unknown",
+			"kind": "text",
+			"role": null,
+			"foreground": "ink",
+			"background": "paper"
+		},
+		"tokens": {
+			"ink": { "type": "color", "value": "paper" },
+			"paper": { "type": "color", "value": [1, 1, 1] }
+		}
+	},
+	{
+		"version": 1,
+		"text": {
+			"id": "gradient",
+			"kind": "text",
+			"role": "normal",
+			"foreground": "ink",
+			"background": "paper"
+		},
+		"tokens": {
+			"ink": { "type": "color", "value": [0, 0, 0] },
+			"paper": { "type": "gradient", "value": [[0, 0, 0], [1, 1, 1]] }
+		}
+	},
+	{
+		"version": 1,
+		"text": {
+			"id": "cycle",
+			"kind": "text",
+			"role": "normal",
+			"foreground": "ink",
+			"background": "paper"
+		},
+		"tokens": {
+			"ink": { "type": "color", "value": "paper" },
+			"paper": { "type": "color", "value": "ink" }
+		}
+	}
+]

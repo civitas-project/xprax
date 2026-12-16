@@ -27,7 +27,9 @@ Node also probes Core portability. Playwright runs under Bun. Open `artifacts/so
 
 ## Integration
 
-Run `bun pm pack --destination artifacts` after building. The private tarball contains Core JS and types. Install locally with `bun add /absolute/path/to/xprax-0.4.0-experimental.1.tgz`. Solid examples and MCP run from this workspace.
+`bun run core` builds the five JS exports and declarations without the demos. Full checks need Node, Playwright browsers and Python 3. See [current evidence](docs/evidence.md), [KDL and tokens](docs/interchange.md), [portable checks](docs/portable.md) and [qualification](docs/qualification.md).
+
+Run `bun pm pack --destination "$(mktemp -d)"` after building. Install the resulting private tarball with `bun add /absolute/path/to/xprax-0.4.0-experimental.2.tgz`. The archived M30 package predates `evaluatePair`. Solid examples and MCP run from this workspace. Qualification and atomic token writes require Linux `flock` (util-linux).
 
 Mount `mount(dialog, options)` from `xprax/dialog` on a connected, initially closed native dialog after rendering. Use a labelled heading, short description, live feedback and action footer as in the example. Put Cancel first. Bind triggers to `request(true)` and dismiss buttons to `request(false)`. Backdrop does nothing. Escape requests close. For uncontrolled mode use `defaultOpen`; for controlled mode supply `open` and accept `onOpenChange(next, reason)` with `update(next)` or veto by not updating. Native close is reconciled on its queued event. Supply a focusable fallback heading. Call `dispose()` before removing markup. Use one owner; do not mutate `open` attributes. Tab wrap covers ordinary light-DOM controls in document order, not shadow trees or positive tabindex.
 

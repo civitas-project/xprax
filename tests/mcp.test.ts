@@ -37,6 +37,7 @@ test("MCP stdio serves live CLI context and validates tool calls", async () => {
 		expect((await rpc("list", "tools/list")).result.tools).toMatchObject([
 			{ name: "dialog_context" },
 			{ name: "contrast" },
+			{ name: "text_contrast_v1" },
 		]);
 		const result = (await rpc(2, "tools/call", { name: "dialog_context" }))
 			.result;

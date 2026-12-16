@@ -1,0 +1,87 @@
+{
+  "head": "8f24f6194aea29f364cca72c04a349126cb0a33a",
+  "dirty": {
+    "XPRAX_IDDE_01-27_Blueprint_M31-M38.md": "9c5e72c6865fa6bf94f241847bb977d6b3f139ef5e2b55717b7b58b5de1c5592",
+    "XPRAX_M31-M38_6.3-Astra-Low.md": "46135b0731b7939f0e73f731029156de579596831a880ee165ad541841f9c72c"
+  },
+  "commands": {
+    "bun install --frozen-lockfile": [
+      0,
+      "bun install v1.4.5 (a7733435c)\n\n+ @biomejs/biome@2.6.11\n+ @pandacss/dev@2.7.0\n+ @pandacss/preset-base@2.7.0\n+ @types/bun@1.4.5\n+ ajv@8.20.0\n+ axe-core@4.14.1\n+ playwright@1.66.0\n+ solid-js@1.9.21\n+ typescript@7.0.2\n+ vite@8.4.4\n+ vite-plugin-solid@2.11.17\n\n130 packages installed [912.00ms]\n\nBlocked 1 postinstall. Run `bun pm untrusted` for details.\n"
+    ],
+    "bun run check": [
+      0,
+      "codegen: wrote 74 files to <isolated>/styled-system\n$ panda codegen && tsc --noEmit && biome check packages tests tools examples panda.config.ts\nChecked 29 files in 68ms. No fixes applied.\n"
+    ],
+    "bun run build": [
+      0,
+      "tem/styles.css, diagnostics: 0\nvite v8.4.4 building client environment for production...\ntransforming...\n\u2713 22 modules transformed.\nrendering chunks...\n\u2713 built in 656ms\nvite v8.4.4 building client environment for production...\ntransforming...\n\u2713 21 modules transformed.\nrendering chunks...\n\u2713 built in 230ms\n$ bun build packages/*.ts --outdir dist --target browser && bun run solid && tsc --emitDeclarationOnly\n$ panda codegen && panda cssgen --minify -o styled-system/styles.css && node tools/solid.ts\n"
+    ],
+    "bun test": [
+      0,
+      "bun test v1.4.5 (a7733435c)\n\n 30 pass\n 0 fail\n 355 expect() calls\nRan 30 tests across 10 files. [77.46s]\n"
+    ],
+    "bun run qualify": [
+      0,
+      "bun test v1.4.5 (a7733435c)\n{\"exit\":0,\"gaps\":[],\"provenance\":\"XPRAX Core 0.1.0-rc3 artifacts/XPRAX-rc3/01_SPECIFICATION.md sha256:b3cfd21299a682af2bddeecf83a832f6dd0c31fe2621f56a30bddec6cc56a5a3\",\"artifact\":\"artifacts/solid/index.html:1410c9cb33ac5f172db60965373ba2135294ce3cd510935dcb9e682465135552\"}\n$ bun tools/qualify.ts && bun tools/cli.ts check dialog\n\n 12 pass\n 0 fail\n 168 expect() calls\nRan 12 tests across 3 files. [58.59s]\n"
+    ],
+    "bun tools/hosts.mjs": [
+      0,
+      "v26.3.0 1.4.5 exports OK\n"
+    ],
+    "node tools/hosts.mjs": [
+      0,
+      "v26.13.1 Node exports OK\n"
+    ],
+    "bun tools/cli.ts check dialog": [
+      0,
+      "{\"exit\":0,\"gaps\":[],\"provenance\":\"XPRAX Core 0.1.0-rc3 artifacts/XPRAX-rc3/01_SPECIFICATION.md sha256:b3cfd21299a682af2bddeecf83a832f6dd0c31fe2621f56a30bddec6cc56a5a3\",\"artifact\":\"artifacts/solid/index.html:1410c9cb33ac5f172db60965373ba2135294ce3cd510935dcb9e682465135552\"}\n"
+    ]
+  },
+  "metrics": {
+    "os": "6.18.68_1",
+    "cpu": "Intel(R) Core(TM) i5-3320M CPU @ 2.60GHz",
+    "bun": "1.4.5",
+    "node": "v26.13.1",
+    "ts": "Version 7.0.2",
+    "browsers": {
+      "chromium": "160.0.8195.19",
+      "firefox": "162.0",
+      "webkit": "27.2"
+    },
+    "lock": "749ab2fde5993479bce3001514557f65c16b202899ccb3f08b9e98fd01c497dd",
+    "probes": [
+      "OK",
+      "OK"
+    ],
+    "strictNodeNext": true,
+    "bytes": 262586,
+    "samples": [
+      {
+        "coldMs": 383.7663110000012,
+        "warmMs": 0.16226816900000005,
+        "peakKiB": 96120
+      },
+      {
+        "coldMs": 324.11065699999926,
+        "warmMs": 0.21208741899999994,
+        "peakKiB": 96120
+      },
+      {
+        "coldMs": 365.3995040000009,
+        "warmMs": 0.24035839999999997,
+        "peakKiB": 96120
+      },
+      {
+        "coldMs": 296.33257799999956,
+        "warmMs": 0.21497877300000004,
+        "peakKiB": 96120
+      },
+      {
+        "coldMs": 320.8504119999998,
+        "warmMs": 0.25231486799999997,
+        "peakKiB": 96120
+      }
+    ]
+  }
+}

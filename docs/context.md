@@ -1,6 +1,8 @@
 # Dialog evidence review
 
-`bun tools/cli.ts context dialog` returns compact JSON. Use `report` for readable JSON or `check` for a summary. All three read `evidence/solid/results.json` and hash `artifacts/solid/index.html`, including CSS and JS. Run `bun run qualify` after rebuilding to clear stale evidence and rerun the browser checks. Exit 1 means required failure; 2 means incomplete, invalid input or unknown target. Exit 0 means all five rules have only passing rows. This checks reported statuses, not scenario coverage or release readiness.
+`bun tools/cli.ts context dialog` returns compact JSON. Use `report` for readable JSON or `check` for a summary. All three review [current execution evidence](evidence.md). Rebuild and run `bun run qualify` to migrate. Keep v1 files as history. The [development blueprint](../XPRAX_IDDE_01-27_Blueprint_M31-M38.md) indexes 273 decisions separately from 117 RC3 entries.
+
+## Historical observations
 
 Agent triage before evidence collection (two commands): `bun tools/cli.ts context dialog` returned 1,819 bytes and five gaps. `bun tools/cli.ts check dialog` confirmed exit 2. Start with `name`: inspect the opened modal's accessible name before dependent containment and return checks.
 

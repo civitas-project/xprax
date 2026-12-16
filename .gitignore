@@ -1,3 +1,5 @@
 node_modules/
 dist/
 styled-system/
+evidence/current/
+artifacts/solid/build.json

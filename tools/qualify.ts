@@ -1,30 +1,61 @@
-import assert from "node:assert/strict";
-import { context } from "../packages/context";
+import { isDeepStrictEqual } from "node:util";
+import { assess, cases, publish, start } from "./evidence";
+import { root, snapshot } from "./review";
 
-const file = "artifacts/solid/index.html";
-const digest = async () =>
-	`${file}:${Bun.SHA256.hash(await Bun.file(file).bytes(), "hex")}`;
-const artifact = await digest();
-const output = "evidence/solid/results.json";
-await Bun.write(output, "[]");
-await Bun.$`bun test tests/example.test.ts tests/operation.test.ts tests/solid.test.ts`;
-assert.equal(await digest(), artifact);
-const rows = Object.entries({
-	name: "Delete Atlas? matched by role",
-	contain: "Tab wraps in both directions",
-	return: "Escape returns focus to trigger; missing trigger uses title",
-	theme: "Computed token values and axe checks passed",
-	confirm: "Cancel, pending guard, failure, retry and stale callback passed",
-}).map(([requirementId, outcome]) => ({
-	version: "1",
-	requirementId,
-	artifact,
-	scenario: "Solid Dialog simulation",
-	environment: `${process.platform} Chromium Firefox WebKit light and dark`,
-	status: "pass",
-	outcome,
-	provenance:
-		"tests/example.test.ts tests/operation.test.ts tests/solid.test.ts",
-}));
-assert.equal(context("dialog", rows, artifact).exit, 0);
-await Bun.write(output, JSON.stringify(rows, null, 2));
+async function qualify() {
+	const { run, dir, release } = start(root);
+	try {
+		const inputs = await snapshot();
+		if ("diagnostic" in inputs) return inputs;
+		await Bun.write(`${dir}/inputs.json`, JSON.stringify(inputs));
+		const child = Bun.spawn(
+			[
+				process.execPath,
+				"test",
+				"tests/example.test.ts",
+				"tests/operation.test.ts",
+				"tests/solid.test.ts",
+			],
+			{
+				stdout: "inherit",
+				stderr: "inherit",
+				env: { ...process.env, XPRAX_DIALOG_RUN: String(run) },
+			},
+		);
+		const code = await child.exited;
+		const file = Bun.file(`${dir}/events.jsonl`);
+		const events = ((await file.exists()) ? await file.text() : "")
+			.split("\n")
+			.filter(Boolean)
+			.map((line) => JSON.parse(line));
+		const rows = events.filter((e) => !e.host);
+		for (const c of cases) {
+			const blocked = events.find((e) => e.host === c.host);
+			if (blocked && !rows.some((r) => r.id === c.id))
+				rows.push({
+					id: c.id,
+					status: "blocked",
+					reason: blocked.reason,
+					outcome: "launch unavailable",
+					runtime: "unavailable",
+				});
+		}
+		const envelope = { version: 2, target: "dialog", run, inputs, rows, code };
+		const result = assess(envelope, run, inputs);
+		if (result.diagnostic === "invalid evidence") return result;
+		if (!isDeepStrictEqual(inputs, await snapshot()))
+			return { exit: 2, diagnostic: "inputs changed during run" };
+		publish(dir, envelope);
+		return result;
+	} finally {
+		release();
+	}
+}
+try {
+	const { exit, diagnostic } = await qualify();
+	console.log(diagnostic);
+	process.exitCode = exit;
+} catch (error) {
+	console.error(error);
+	process.exitCode = 2;
+}
