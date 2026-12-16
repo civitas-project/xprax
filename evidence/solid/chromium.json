@@ -1,0 +1,42 @@
+[
+  {
+    "file": "solid/index.html",
+    "dark": false,
+    "colors": [
+      "rgb(255, 255, 255)",
+      "rgb(20, 26, 33)"
+    ],
+    "violations": [],
+    "sha256": "1410c9cb33ac5f172db60965373ba2135294ce3cd510935dcb9e682465135552"
+  },
+  {
+    "file": "solid/index.html",
+    "dark": true,
+    "colors": [
+      "rgb(20, 26, 33)",
+      "rgb(255, 255, 255)"
+    ],
+    "violations": [],
+    "sha256": "1410c9cb33ac5f172db60965373ba2135294ce3cd510935dcb9e682465135552"
+  },
+  {
+    "file": "solid/XPRAX_Studio.html",
+    "dark": false,
+    "colors": [
+      "rgb(255, 255, 255)",
+      "rgb(20, 26, 33)"
+    ],
+    "violations": [],
+    "sha256": "011127c9f73615f162fa25b946ff0343955f9f9fec794357e6265abf2ec67e4e"
+  },
+  {
+    "file": "solid/XPRAX_Studio.html",
+    "dark": true,
+    "colors": [
+      "rgb(20, 26, 33)",
+      "rgb(255, 255, 255)"
+    ],
+    "violations": [],
+    "sha256": "011127c9f73615f162fa25b946ff0343955f9f9fec794357e6265abf2ec67e4e"
+  }
+]

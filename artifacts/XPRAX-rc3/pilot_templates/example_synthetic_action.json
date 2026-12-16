@@ -1,0 +1,27 @@
+{
+  "action_id": "ACT-01",
+  "action": "Sandbox test",
+  "screening_complete": true,
+  "constraints": [
+    {
+      "id": "C1",
+      "status": "pass",
+      "basis": "synthetic check"
+    }
+  ],
+  "resource_feasibility": "pass",
+  "resource_feasibility_basis": "synthetic capacity",
+  "binding_compensation": "not_applicable",
+  "binding_compensation_basis": "no binding threshold in vignette",
+  "feasibility": "feasible",
+  "recommendation": "direct",
+  "readiness": "sufficient_for_named_action",
+  "authorization_route": "existing_policy",
+  "authorization_status": "granted",
+  "authorization_basis": "synthetic policy",
+  "execution_state": "approved_for_execution",
+  "requires_prospective_criteria": true,
+  "criteria_refs": [
+    "V1"
+  ]
+}

@@ -1,0 +1,51 @@
+# XPRAX 0.4
+
+## M21–M30 — 16 Desember 2026
+
+Tarball diekstrak ke konsumen terpisah. Kelima ekspor lulus pada Node, Bun dan TypeScript strict NodeNext setelah perbaikan deklarasi `context` (TS2834). Tes konteks dan MCP diulang: 5 lulus, 66 assertions.
+
+- M21: CLI memakai HTML Solid lengkap. `bun run qualify` lulus 12 tes dan menulis `evidence/solid/results.json`. Sumber demo lama dihapus. HTML Dialog lama dan ZIP menjadi arsip benchmark.
+- M22: [benchmark, lisensi dan evaluasi standar](docs/evaluation.md).
+- M23–26, M28: `Button` dan `ThemeSwitch` bersama memakai tema Panda. Playground Studio menguji warna dan menawarkan `suggestInk` hitam/putih, mengembalikan fokus dan memperbarui JSON. Cakupan terbatas pada kontrol ini.
+- M27: OpenCode standalone memanggil kedua alat MCP baca-saja pada sesi `ses_d8218d73fffeobQaqqkrTKL5cK`. Kontras `#777777` di putih 4,478:1 gagal; Dialog exit 0, tanpa gap. [Panduan](docs/agent.md).
+- M29–30: Core lokal `0.4.0-experimental.1`. Frozen install, build, check, ekspor Bun dan Node, checksum dan CLI lulus. `bun test`: 30 tes lulus, 355 assertions setelah pensiun tes frontend lama. Distribusi publik belum disetujui.
+- Pengguna melaporkan uji manual tombol rekomendasi warna Studio dengan Orca dan keyboard lulus pada tema terang dan gelap.
+
+## M15–M20 — SolidJS + PandaCSS, 16 Desember 2026
+
+Pilihan lokal: SolidJS untuk kedua demo offline. [Registry TypeScript](https://github.com/dzul-x64/software-engineering-standard/blob/e131352e05229ac6fe1449ef3596ed0d35650d9a/software-selection-standard/registry/typescript/frontend.yaml) masih `unresolved`; Solid kandidat, PandaCSS belum terdaftar.
+
+- M15–16: `tools/solid.ts` memakai Node 26.13.1 dan Vite 8.4.4. `vite-plugin-solid` 2.11.17 mensyaratkan Solid `^1.7.2`; pilih 1.9.21. Panda dev dan preset-base 2.7.0 memakai variabel `resolve()` lewat `panda.config.ts`. Lima dependensi langsung baru berlisensi MIT menurut metadata paket. Lisensi transitif belum ditinjau. `bun audit`: nihil temuan pada 200 paket. Skrip instalasi `@parcel/watcher` tetap diblokir.
+- M17–18: `examples/solid/` memakai kembali Dialog, operation dan contrast dari Core. Studio berbagi CSS tata letak lama. Dua build perlu dirawat. Ukuran HTML tanpa kompresi: Dialog 12.251 → 40.583 byte; Studio 12.519 → 42.319 byte. Performa runtime dan pengalaman pengguna belum dibandingkan.
+- M19–20: jalankan `bun install --frozen-lockfile`, `bun run build`, `bun run check`, `bun test` (37 lulus, 500 assertions), `bun tools/hosts.mjs`, `node tools/hosts.mjs`, `bun tools/cli.ts check dialog` (exit 0 untuk demo lama). Dari `artifacts/` dan `artifacts/solid/` jalankan `sha256sum -c SHA256SUMS.txt`. Semua lulus. Bukti Chromium, Firefox, WebKit: `evidence/solid/`. Uji otomatis mencakup keyboard, tema, axe, lebar 320 px, teks 200%, JSON offline.
+- Uji manual Dialog dan Studio versi Solid dengan Orca dan keyboard: pengguna melaporkan lulus. Browser tidak disebutkan.
+
+## Ringkasan perencanaan — 16 Desember 2026
+
+Demo Dialog dan Studio berjalan offline. Buka `artifacts/index.html` untuk simulasi konfirmasi atau `artifacts/XPRAX_Studio.html` untuk pengujian kontras. Pratinjau: [terang](evidence/studio.png) · [gelap](evidence/studio-dark.png).
+
+Review Studio: pilihan warna bertahan saat berganti tema, perubahan input membatalkan hasil dan unduhan lama, judul menyesuaikan layar sempit. Unduhan JSON cocok dengan hasil di layar. Chromium, Firefox dan WebKit lulus pengujian pada 320 px dengan teks 200%. Axe Chromium tidak menemukan pelanggaran pada kedua tampilan awal.
+
+Verifikasi terbaru: `bun test` 23/23, 215 assertions; frozen install, build, check, impor Bun/Node dan CLI Dialog lulus. Batas saat ini: komponen dasar dalam demo, kontras warna solid, pertukaran konteks JSON manual. Belum ada integrasi model langsung atau pemeriksaan pembaca layar manual khusus Studio.
+
+## M9–M14 — experimental Studio slice
+
+- M9: XPRAX mark and theme tokens in `examples/studio/`. Screenshot: `evidence/studio.png`.
+- M10: Native field, buttons, checkbox and disclosure controls.
+- M11: Invalid input feedback, reset and theme switching tested offline at 320px.
+- M12: `contrast` checks opaque sRGB normal text, including the 4.498:1 boundary.
+- M13: Read-only JSON handoff. Chromium download verified. No live model integration tested.
+- M14: Offline playground `artifacts/XPRAX_Studio.html`. Chromium, Firefox and WebKit passed. Chromium axe found no violations on default light/dark views. `bun test`: 23 passed, 0 failed, 200 assertions. Build, check, Node and Bun export probes passed.
+
+## Dialog baseline
+
+Audit lanjutan 2026-12-16: docs/context.md. Build context.js SHA256 1ac1d1a0a233f618c5d5f43aa70fe5ff29f1a221d8e9ab8740a9617931bc066a menggantikan build M8. Bun 19/19, 173 assertions; check, build, kedua host dan CLI lulus.
+- [x] M0 tooling pass: Linux x86_64 Bun 1.4.5, frozen install, tsc, Biome, Chromium smoke (1 pass after browser install). No Git, existing tests, licenses or RC3 corpus/guide. Canonical qualification blocked. SHA256 XPRAX_AGENT_IMPLEMENTATION_PROTOCOL_BUN_FIRST.md 1fa1bb566b102be452d0e4b89ec863bfec12742d3215d0eef8286abef01b7797; XPRAX_AGENT_PROTOCOL_6_3_ASTRA_LOW.md v0.4 3dc47ef19596c1150001ae2292ce014072eba69715178af3afad712c70b980af. Only development summary (77), separate from 117 historical decisions.
+- [x] M1: RC3 supplied after M0. All 31 manifest checks passed. tests/context.test.ts verifies 20 IDs and exact A3/S5 definitions against artifacts/XPRAX-rc3/01_SPECIFICATION.md. See docs/context.md.
+- [x] M2 pass subset: tests/tokens.test.ts; text/focus/destructive text ratios light 17.51/8.50/7.44, dark 17.51/10.33/8.71.
+- [x] M3: tests/modal.test.ts and tests/example.test.ts passed on Chromium 160.0.8195.19, Firefox 162.0 and WebKit 27.2. Explicit Tab wrapping fixes BODY escape. Firefox launch exceeded 5s; aligned browser timeout with example suite. WebKit uses isolated libraries per README.
+- [x] M4: User confirmed visual checks in light and dark modes on 2026-12-16. Keyboard, screen reader and browser zoom reported working before theme toggle addition. Versions and zoom levels unspecified. See evidence/results.json.
+- [x] M5 mock pass: tests/operation.test.ts and browser retry; empirical outcomes not tested.
+- [x] M6 fixtures pass: tests/analyzer.test.ts, limits docs/analyzer.md.
+- [x] M7 scoped workflow: docs/context.md; used retrieved obligations to map evidence/results.json. No corpus comparison.
+- [x] M8 engineering checks, experimental (2026-12-16). Frozen install, build, check, Biome specification/themes and Bun/Node 26.13.1 export probes passed. bun test: 19 pass, 0 fail, 170 assertions. Trace: evidence/results.json plus six screenshots, axe on each open modal. SHA256 HTML 0483db52e5ea14b6b8903b4e029a7d3a02865fb27750d70a8cb98668e01c0315; context.js 599db7c9e2ba99d25bd2562afbcc9b0575d4d7f21364d79cbcb0451a90e7eb89. Demo JS 10344 bytes (previous 10181 before toggle); Chromium light click through synchronous layout cold 7.8 ms, ten warm 0.6–1.1 ms. Review any byte growth against feature changes; investigate warm medians outside previous 1–4 ms range across repeated same-host runs. No calibrated performance budget or release approval.

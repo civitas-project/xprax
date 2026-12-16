@@ -1,0 +1,52 @@
+[
+  {
+    "version": "1",
+    "requirementId": "name",
+    "artifact": "artifacts/solid/index.html:1410c9cb33ac5f172db60965373ba2135294ce3cd510935dcb9e682465135552",
+    "scenario": "Solid Dialog simulation",
+    "environment": "linux Chromium Firefox WebKit light and dark",
+    "status": "pass",
+    "outcome": "Delete Atlas? matched by role",
+    "provenance": "tests/example.test.ts tests/operation.test.ts tests/solid.test.ts"
+  },
+  {
+    "version": "1",
+    "requirementId": "contain",
+    "artifact": "artifacts/solid/index.html:1410c9cb33ac5f172db60965373ba2135294ce3cd510935dcb9e682465135552",
+    "scenario": "Solid Dialog simulation",
+    "environment": "linux Chromium Firefox WebKit light and dark",
+    "status": "pass",
+    "outcome": "Tab wraps in both directions",
+    "provenance": "tests/example.test.ts tests/operation.test.ts tests/solid.test.ts"
+  },
+  {
+    "version": "1",
+    "requirementId": "return",
+    "artifact": "artifacts/solid/index.html:1410c9cb33ac5f172db60965373ba2135294ce3cd510935dcb9e682465135552",
+    "scenario": "Solid Dialog simulation",
+    "environment": "linux Chromium Firefox WebKit light and dark",
+    "status": "pass",
+    "outcome": "Escape returns focus to trigger; missing trigger uses title",
+    "provenance": "tests/example.test.ts tests/operation.test.ts tests/solid.test.ts"
+  },
+  {
+    "version": "1",
+    "requirementId": "theme",
+    "artifact": "artifacts/solid/index.html:1410c9cb33ac5f172db60965373ba2135294ce3cd510935dcb9e682465135552",
+    "scenario": "Solid Dialog simulation",
+    "environment": "linux Chromium Firefox WebKit light and dark",
+    "status": "pass",
+    "outcome": "Computed token values and axe checks passed",
+    "provenance": "tests/example.test.ts tests/operation.test.ts tests/solid.test.ts"
+  },
+  {
+    "version": "1",
+    "requirementId": "confirm",
+    "artifact": "artifacts/solid/index.html:1410c9cb33ac5f172db60965373ba2135294ce3cd510935dcb9e682465135552",
+    "scenario": "Solid Dialog simulation",
+    "environment": "linux Chromium Firefox WebKit light and dark",
+    "status": "pass",
+    "outcome": "Cancel, pending guard, failure, retry and stale callback passed",
+    "provenance": "tests/example.test.ts tests/operation.test.ts tests/solid.test.ts"
+  }
+]

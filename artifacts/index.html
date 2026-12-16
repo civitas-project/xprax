@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atlas · Project settings</title>
+<style>body,
+dialog {
+	background: var(--surface);
+	color: var(--text);
+	font: 1rem / 1.5 system-ui;
+	overflow-wrap: anywhere;
+}
+main {
+	max-width: 36rem;
+	margin: 12vh auto;
+	padding: var(--space);
+}
+dialog {
+	box-sizing: border-box;
+	width: min(26rem, 94vw);
+	padding: var(--space);
+	border: 1px solid;
+	border-radius: 1rem;
+}
+dialog::backdrop {
+	background: rgb(0 0 0 / 56%);
+}
+h2 {
+	margin: 0;
+	line-height: 1.2;
+}
+footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space);
+	justify-content: end;
+}
+button {
+	background: inherit;
+	color: inherit;
+	border: 1px solid;
+	padding: 0.6em 0.9em;
+	font: inherit;
+	border-radius: 0.5rem;
+	cursor: pointer;
+	max-width: 100%;
+}
+#confirm {
+	background: var(--danger);
+	color: var(--on-danger);
+}
+button:disabled {
+	cursor: default;
+	text-decoration: line-through;
+}
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 3px;
+}
+@media (max-width: 24rem) {
+	footer {
+		flex-direction: column;
+	}
+}
+</style></head>
+<body><main><label><input id="dark" type="checkbox"> Dark mode</label><p>Project settings / Simulation</p><h1 id="title" tabindex="-1">Atlas</h1>
+<p>Test deletion without changing any files. The first attempt fails. Retry to see success.</p>
+<button id="open" type="button">Delete project</button><p role="status" id="result"></p></main>
+<dialog role="alertdialog" aria-labelledby="question" aria-describedby="detail">
+<h2 id="question">Delete Atlas?</h2><p id="detail">This would permanently remove every file in Atlas. This simulation leaves your files intact.</p>
+<p role="status" id="feedback"></p><footer><button id="cancel" type="button">Cancel</button><button id="confirm" type="button">Delete Atlas</button></footer></dialog><script>(() => {
+  // packages/dialog.ts
+  function mount(dialog, options = {}) {
+    const controlled = options.open !== undefined;
+    let open = false, disposed = false, ownCloses = 0;
+    let trigger = null;
+    function sync(next) {
+      if (disposed)
+        return;
+      if (next) {
+        if (!open)
+          trigger = dialog.ownerDocument.activeElement;
+        if (!dialog.open)
+          dialog.showModal();
+      } else if (open) {
+        if (dialog.open) {
+          ownCloses++;
+          dialog.close();
+        }
+        trigger?.focus();
+        if (!trigger?.isConnected || dialog.ownerDocument.activeElement !== trigger)
+          options.fallback?.focus();
+      }
+      open = next;
+    }
+    function request(next, reason = "action") {
+      if (disposed || next === open)
+        return;
+      if (!controlled)
+        sync(next);
+      options.onOpenChange?.(next, reason);
+    }
+    function cancel(e) {
+      e.preventDefault();
+      request(false, "escape");
+    }
+    function closed() {
+      if (ownCloses) {
+        ownCloses--;
+        return;
+      }
+      request(false, "native");
+      sync(open);
+    }
+    function wrap(event) {
+      if (event.key !== "Tab" || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey)
+        return;
+      const stops = Array.from(dialog.querySelectorAll("button,a[href],input,select,textarea,[tabindex]")).filter((el) => el.tabIndex >= 0 && !el.matches(":disabled") && !el.closest("[inert]") && el.getClientRects().length && getComputedStyle(el).visibility === "visible");
+      const first = stops[0], last = stops.at(-1);
+      if (event.target === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
+    }
+    sync(options.open ?? options.defaultOpen ?? false);
+    dialog.addEventListener("keydown", wrap);
+    dialog.addEventListener("cancel", cancel);
+    dialog.addEventListener("close", closed);
+    return {
+      request,
+      update(next) {
+        if (controlled)
+          sync(next);
+      },
+      dispose() {
+        dialog.removeEventListener("keydown", wrap);
+        dialog.removeEventListener("cancel", cancel);
+        dialog.removeEventListener("close", closed);
+        sync(false);
+        disposed = true;
+      }
+    };
+  }
+
+  // packages/operation.ts
+  function operation() {
+    let state = "ready";
+    let current = 0;
+    return {
+      get state() {
+        return state;
+      },
+      start() {
+        if (state === "pending" || state === "succeeded")
+          return;
+        state = "pending";
+        const id = ++current;
+        return (success) => {
+          if (id === current && state === "pending")
+            state = success ? "succeeded" : "failed";
+        };
+      }
+    };
+  }
+
+  // packages/tokens.ts
+  var roles = ["surface", "text", "focus", "danger", "on-danger", "space"];
+  var layers = ["primitive", "semantic", "component"];
+  function record(input, path, keys) {
+    if (!input || typeof input !== "object" || Array.isArray(input))
+      throw Error(`${path}: expected object`);
+    for (const key of Object.keys(input))
+      if (!keys.includes(key))
+        throw Error(`${path}.${key}: unsupported`);
+    for (const key of keys)
+      if (!Object.hasOwn(input, key))
+        throw Error(`Missing ${path}.${key}`);
+    return input;
+  }
+  function literal(input, path) {
+    const { $type, $value } = record(input, path, ["$type", "$value"]);
+    if ($type === "color") {
+      const { colorSpace, components: c } = record($value, path, [
+        "colorSpace",
+        "components"
+      ]);
+      if (colorSpace === "srgb" && Array.isArray(c) && c.length === 3 && Array.from(c).every((n) => Number.isFinite(n) && n >= 0 && n <= 1))
+        return {
+          type: $type,
+          css: `#${c.map((n) => Math.round(n * 255).toString(16).padStart(2, "0")).join("")}`
+        };
+    }
+    if ($type === "dimension") {
+      const { unit, value } = record($value, path, ["unit", "value"]);
+      if ((unit === "rem" || unit === "px") && typeof value === "number" && Number.isFinite(value) && value > 0)
+        return { type: $type, css: `${value}${unit}` };
+    }
+    throw Error(`${path}: expected srgb color or positive px/rem dimension`);
+  }
+  function resolve(input) {
+    const theme = record(input, "theme", layers);
+    const values = new Map;
+    const refs = new Map;
+    for (const layer of layers) {
+      const group = record(theme[layer], layer, layer === "primitive" ? ["canvas", "ink", "blue", "red", "contrast", "base"] : roles);
+      for (const [name, token] of Object.entries(group)) {
+        const path = `${layer}.${name}`;
+        if (layer === "primitive") {
+          values.set(path, literal(token, path));
+          continue;
+        }
+        const { $value } = record(token, path, ["$value"]);
+        if (typeof $value !== "string" || !/^\{[a-z]+\.[a-z-]+\}$/.test($value))
+          throw Error(`${path}: expected token alias`);
+        refs.set(path, $value.slice(1, -1));
+      }
+    }
+    function lookup(path, trail) {
+      if (trail.includes(path))
+        throw Error(`Alias cycle: ${[...trail, path].join(" -> ")}`);
+      const value = values.get(path);
+      if (value)
+        return value;
+      const ref = refs.get(path);
+      if (!ref)
+        throw Error(`Missing ${path} referenced by ${trail.at(-1)}`);
+      const result = lookup(ref, [...trail, path]);
+      const [layer, name] = path.split(".");
+      if (!ref.startsWith(layer === "component" ? "semantic." : "primitive."))
+        throw Error(`${path}: invalid layer reference ${ref}`);
+      const expected = name === "space" ? "dimension" : "color";
+      if (result.type !== expected)
+        throw Error(`${path}: expected ${expected} from ${ref}`);
+      values.set(path, result);
+      return result;
+    }
+    for (const path of refs.keys())
+      lookup(path, []);
+    const lines = roles.map((name) => `  --${name}: ${lookup(`component.${name}`, []).css};`);
+    return `:root {
+${lines.join(`
+`)}
+}`;
+  }
+  // themes/dark.json
+  var dark_default = {
+    primitive: {
+      canvas: {
+        $type: "color",
+        $value: { colorSpace: "srgb", components: [0.08, 0.1, 0.13] }
+      },
+      ink: {
+        $type: "color",
+        $value: { colorSpace: "srgb", components: [1, 1, 1] }
+      },
+      blue: {
+        $type: "color",
+        $value: { colorSpace: "srgb", components: [0.48, 0.82, 1] }
+      },
+      red: {
+        $type: "color",
+        $value: { colorSpace: "srgb", components: [1, 0.55, 0.55] }
+      },
+      contrast: {
+        $type: "color",
+        $value: { colorSpace: "srgb", components: [0.08, 0.04, 0.04] }
+      },
+      base: { $type: "dimension", $value: { value: 1, unit: "rem" } }
+    },
+    semantic: {
+      surface: { $value: "{primitive.canvas}" },
+      text: { $value: "{primitive.ink}" },
+      focus: { $value: "{primitive.blue}" },
+      danger: { $value: "{primitive.red}" },
+      "on-danger": { $value: "{primitive.contrast}" },
+      space: { $value: "{primitive.base}" }
+    },
+    component: {
+      surface: { $value: "{semantic.surface}" },
+      text: { $value: "{semantic.text}" },
+      focus: { $value: "{semantic.focus}" },
+      danger: { $value: "{semantic.danger}" },
+      "on-danger": { $value: "{semantic.on-danger}" },
+      space: { $value: "{semantic.space}" }
+    }
+  };
+  // themes/light.json
+  var light_default = {
+    primitive: {
+      canvas: {
+        $type: "color",
+        $value: { colorSpace: "srgb", components: [1, 1, 1] }
+      },
+      ink: {
+        $type: "color",
+        $value: { colorSpace: "srgb", components: [0.08, 0.1, 0.13] }
+      },
+      blue: {
+        $type: "color",
+        $value: { colorSpace: "srgb", components: [0, 0.26, 0.72] }
+      },
+      red: {
+        $type: "color",
+        $value: { colorSpace: "srgb", components: [0.68, 0.03, 0.09] }
+      },
+      contrast: {
+        $type: "color",
+        $value: { colorSpace: "srgb", components: [1, 1, 1] }
+      },
+      base: { $type: "dimension", $value: { value: 1, unit: "rem" } }
+    },
+    semantic: {
+      surface: { $value: "{primitive.canvas}" },
+      text: { $value: "{primitive.ink}" },
+      focus: { $value: "{primitive.blue}" },
+      danger: { $value: "{primitive.red}" },
+      "on-danger": { $value: "{primitive.contrast}" },
+      space: { $value: "{primitive.base}" }
+    },
+    component: {
+      surface: { $value: "{semantic.surface}" },
+      text: { $value: "{semantic.text}" },
+      focus: { $value: "{semantic.focus}" },
+      danger: { $value: "{semantic.danger}" },
+      "on-danger": { $value: "{semantic.on-danger}" },
+      space: { $value: "{semantic.space}" }
+    }
+  };
+
+  // examples/dialog/demo.ts
+  var style = document.createElement("style");
+  var toggle = document.querySelector("#dark");
+  toggle.checked = new URL(location.href).searchParams.get("theme") === "dark";
+  function applyTheme() {
+    style.textContent = resolve(toggle.checked ? dark_default : light_default);
+  }
+  toggle.onchange = applyTheme;
+  applyTheme();
+  document.head.append(style);
+  var button = (id) => document.querySelector(`#${id}`);
+  var cancel = button("cancel");
+  var confirm = button("confirm");
+  var open = button("open");
+  var modal = mount(document.querySelector("dialog"), {
+    fallback: document.getElementById("title") ?? undefined
+  });
+  var op = operation();
+  open.onclick = () => {
+    open.focus();
+    modal.request(true);
+  };
+  cancel.onclick = () => modal.request(false);
+  function render() {
+    const state = op.state;
+    const message = {
+      ready: "",
+      pending: "Pending. Closing will not stop the simulation.",
+      failed: "Failed. Retry or cancel.",
+      succeeded: "Succeeded. No files changed."
+    }[state];
+    for (const el of document.querySelectorAll("[role=status]"))
+      el.textContent = message;
+    confirm.disabled = state === "pending" || state === "succeeded";
+    confirm.textContent = state === "failed" ? "Retry deletion" : "Delete Atlas";
+    cancel.textContent = confirm.disabled ? "Close" : "Cancel";
+  }
+  confirm.onclick = () => {
+    const retry = op.state === "failed";
+    const finish = op.start();
+    if (!finish)
+      return;
+    cancel.focus();
+    render();
+    setTimeout(() => {
+      finish(retry);
+      render();
+    }, 750);
+  };
+})();
+</script></body></html>

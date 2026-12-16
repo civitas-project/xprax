@@ -1,0 +1,41 @@
+{
+	"primitive": {
+		"canvas": {
+			"$type": "color",
+			"$value": { "colorSpace": "srgb", "components": [0.08, 0.1, 0.13] }
+		},
+		"ink": {
+			"$type": "color",
+			"$value": { "colorSpace": "srgb", "components": [1, 1, 1] }
+		},
+		"blue": {
+			"$type": "color",
+			"$value": { "colorSpace": "srgb", "components": [0.48, 0.82, 1] }
+		},
+		"red": {
+			"$type": "color",
+			"$value": { "colorSpace": "srgb", "components": [1, 0.55, 0.55] }
+		},
+		"contrast": {
+			"$type": "color",
+			"$value": { "colorSpace": "srgb", "components": [0.08, 0.04, 0.04] }
+		},
+		"base": { "$type": "dimension", "$value": { "value": 1, "unit": "rem" } }
+	},
+	"semantic": {
+		"surface": { "$value": "{primitive.canvas}" },
+		"text": { "$value": "{primitive.ink}" },
+		"focus": { "$value": "{primitive.blue}" },
+		"danger": { "$value": "{primitive.red}" },
+		"on-danger": { "$value": "{primitive.contrast}" },
+		"space": { "$value": "{primitive.base}" }
+	},
+	"component": {
+		"surface": { "$value": "{semantic.surface}" },
+		"text": { "$value": "{semantic.text}" },
+		"focus": { "$value": "{semantic.focus}" },
+		"danger": { "$value": "{semantic.danger}" },
+		"on-danger": { "$value": "{semantic.on-danger}" },
+		"space": { "$value": "{semantic.space}" }
+	}
+}

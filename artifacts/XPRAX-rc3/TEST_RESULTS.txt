@@ -1,0 +1,39 @@
+RC3 documentation revision: software checks; not UX validation.
+test_binding_constraint (test_toolkit.GateTests.test_binding_constraint) ... ok
+test_conditional_not_execution (test_toolkit.GateTests.test_conditional_not_execution) ... ok
+test_empty_not_screened (test_toolkit.GateTests.test_empty_not_screened) ... ok
+test_human_resolution (test_toolkit.GateTests.test_human_resolution) ... ok
+test_known_fail_dominates_unknown (test_toolkit.GateTests.test_known_fail_dominates_unknown) ... ok
+test_no_basis (test_toolkit.GateTests.test_no_basis) ... ok
+test_no_criteria (test_toolkit.GateTests.test_no_criteria) ... ok
+test_pending_auth (test_toolkit.GateTests.test_pending_auth) ... ok
+test_unknown (test_toolkit.GateTests.test_unknown) ... ok
+test_valid (test_toolkit.GateTests.test_valid) ... ok
+test_assignments (test_toolkit.PilotTests.test_assignments) ... ok
+test_collected_ref_required (test_toolkit.PilotTests.test_collected_ref_required) ... ok
+test_duplicate (test_toolkit.PilotTests.test_duplicate) ... ok
+test_empty (test_toolkit.PilotTests.test_empty) ... ok
+test_fake_uncollected (test_toolkit.PilotTests.test_fake_uncollected) ... ok
+test_no_variation (test_toolkit.PilotTests.test_no_variation) ... ok
+test_synthetic_counts (test_toolkit.PilotTests.test_synthetic_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.006s
+
+OK
+
+example_synthetic_action.json
+{
+  "expected_feasibility": "feasible",
+  "structurally_consistent": true,
+  "issues": [],
+  "limitation": "Checks declared record consistency only; no factual or deployment authorization."
+}
+
+example_pending_action.json
+{
+  "expected_feasibility": "undetermined",
+  "structurally_consistent": true,
+  "issues": [],
+  "limitation": "Checks declared record consistency only; no factual or deployment authorization."
+}

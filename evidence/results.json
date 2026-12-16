@@ -1,0 +1,62 @@
+[
+  {
+    "version": "1",
+    "requirementId": "name",
+    "artifact": "demo.js:74fd2e4ba88bea7578f0c504fabe47834cb9e71cdd8ecfcc523b30561ad181f7",
+    "scenario": "named alertdialog",
+    "environment": "Chromium 160 Firefox 162 WebKit 27.2 Linux both themes",
+    "outcome": "Delete Atlas? matched by role; modal active",
+    "status": "pass",
+    "provenance": "tests/example.test.ts"
+  },
+  {
+    "version": "1",
+    "requirementId": "contain",
+    "artifact": "demo.js:74fd2e4ba88bea7578f0c504fabe47834cb9e71cdd8ecfcc523b30561ad181f7",
+    "scenario": "Tab wrap both ways and Escape",
+    "environment": "Chromium 160 Firefox 162 WebKit 27.2 Linux both themes",
+    "outcome": "Cancel and Confirm cycle; background cannot take focus",
+    "status": "pass",
+    "provenance": "tests/example.test.ts"
+  },
+  {
+    "version": "1",
+    "requirementId": "return",
+    "artifact": "demo.js:74fd2e4ba88bea7578f0c504fabe47834cb9e71cdd8ecfcc523b30561ad181f7",
+    "scenario": "trigger present and removed",
+    "environment": "Chromium 160 Firefox 162 WebKit 27.2 Linux both themes",
+    "outcome": "open then title focused",
+    "status": "pass",
+    "provenance": "tests/example.test.ts"
+  },
+  {
+    "version": "1",
+    "requirementId": "theme",
+    "artifact": "demo.js:74fd2e4ba88bea7578f0c504fabe47834cb9e71cdd8ecfcc523b30561ad181f7",
+    "scenario": "focus visibility",
+    "environment": "Chromium 160 Firefox 162 WebKit 27.2 Linux both themes",
+    "outcome": "Solid outline; axe reported no violations",
+    "status": "pass",
+    "provenance": "tests/example.test.ts"
+  },
+  {
+    "version": "1",
+    "requirementId": "theme",
+    "artifact": "demo.js:74fd2e4ba88bea7578f0c504fabe47834cb9e71cdd8ecfcc523b30561ad181f7",
+    "scenario": "Manual visual review of light and dark modes",
+    "environment": "User browser, version unspecified",
+    "outcome": "User confirmed both themes looked good",
+    "status": "pass",
+    "provenance": "User confirmation in conversation, 2026-12-16"
+  },
+  {
+    "version": "1",
+    "requirementId": "confirm",
+    "artifact": "demo.js:74fd2e4ba88bea7578f0c504fabe47834cb9e71cdd8ecfcc523b30561ad181f7",
+    "scenario": "cancel, pending, retry",
+    "environment": "Bun 1.4.5 Chromium 160 Firefox 162 WebKit 27.2 Linux both themes",
+    "outcome": "Cancel left status empty; pending rejected second start; stale result ignored; retry succeeded",
+    "status": "pass",
+    "provenance": "tests/example.test.ts tests/operation.test.ts"
+  }
+]

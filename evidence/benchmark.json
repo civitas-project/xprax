@@ -1,0 +1,300 @@
+{
+  "utc": "2026-12-16T08:08:52.181Z",
+  "bun": "1.4.5",
+  "chromium": "160.0.8195.19",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "Intel(R) Core(TM) i5-3320M CPU @ 2.60GHz",
+  "inputs": [
+    {
+      "path": "artifacts/index.html",
+      "bytes": 12251,
+      "sha256": "0483db52e5ea14b6b8903b4e029a7d3a02865fb27750d70a8cb98668e01c0315"
+    },
+    {
+      "path": "artifacts/solid/index.html",
+      "bytes": 48272,
+      "sha256": "56e1b63093a33c26e59e41aafe336177605da0c494ad58d2edf067cf3cf7ea33"
+    }
+  ],
+  "unit": "ms",
+  "warmup": "pair < 0",
+  "medians": [
+    {
+      "path": "artifacts/index.html",
+      "navigation": 37,
+      "interaction": 4.849999999860302
+    },
+    {
+      "path": "artifacts/solid/index.html",
+      "navigation": 59.10000000009313,
+      "interaction": 5.949999999953434
+    }
+  ],
+  "raw": [
+    {
+      "pair": -2,
+      "path": "artifacts/index.html",
+      "navigation": 33.09999999962747,
+      "interaction": 4.699999999720603
+    },
+    {
+      "pair": -2,
+      "path": "artifacts/solid/index.html",
+      "navigation": 44.89999999990687,
+      "interaction": 4.899999999906868
+    },
+    {
+      "pair": -1,
+      "path": "artifacts/solid/index.html",
+      "navigation": 63.90000000037253,
+      "interaction": 4.800000000279397
+    },
+    {
+      "pair": -1,
+      "path": "artifacts/index.html",
+      "navigation": 30.899999999906868,
+      "interaction": 4
+    },
+    {
+      "pair": 0,
+      "path": "artifacts/index.html",
+      "navigation": 28.09999999962747,
+      "interaction": 4.699999999720603
+    },
+    {
+      "pair": 0,
+      "path": "artifacts/solid/index.html",
+      "navigation": 48.299999999813735,
+      "interaction": 3.6000000000931323
+    },
+    {
+      "pair": 1,
+      "path": "artifacts/solid/index.html",
+      "navigation": 49,
+      "interaction": 4.399999999906868
+    },
+    {
+      "pair": 1,
+      "path": "artifacts/index.html",
+      "navigation": 39.10000000009313,
+      "interaction": 5
+    },
+    {
+      "pair": 2,
+      "path": "artifacts/index.html",
+      "navigation": 40.3000000002794,
+      "interaction": 9.099999999627471
+    },
+    {
+      "pair": 2,
+      "path": "artifacts/solid/index.html",
+      "navigation": 51.3000000002794,
+      "interaction": 4.900000000372529
+    },
+    {
+      "pair": 3,
+      "path": "artifacts/solid/index.html",
+      "navigation": 50,
+      "interaction": 5.399999999906868
+    },
+    {
+      "pair": 3,
+      "path": "artifacts/index.html",
+      "navigation": 26.5,
+      "interaction": 3.7999999998137355
+    },
+    {
+      "pair": 4,
+      "path": "artifacts/index.html",
+      "navigation": 24.800000000279397,
+      "interaction": 3.7000000001862645
+    },
+    {
+      "pair": 4,
+      "path": "artifacts/solid/index.html",
+      "navigation": 47,
+      "interaction": 4.699999999720603
+    },
+    {
+      "pair": 5,
+      "path": "artifacts/solid/index.html",
+      "navigation": 92.79999999981374,
+      "interaction": 12.5
+    },
+    {
+      "pair": 5,
+      "path": "artifacts/index.html",
+      "navigation": 53.39999999990687,
+      "interaction": 10
+    },
+    {
+      "pair": 6,
+      "path": "artifacts/index.html",
+      "navigation": 41.6999999997206,
+      "interaction": 5
+    },
+    {
+      "pair": 6,
+      "path": "artifacts/solid/index.html",
+      "navigation": 58.89999999990687,
+      "interaction": 6
+    },
+    {
+      "pair": 7,
+      "path": "artifacts/solid/index.html",
+      "navigation": 59.3000000002794,
+      "interaction": 6.5
+    },
+    {
+      "pair": 7,
+      "path": "artifacts/index.html",
+      "navigation": 32.700000000186265,
+      "interaction": 3.5
+    },
+    {
+      "pair": 8,
+      "path": "artifacts/index.html",
+      "navigation": 38,
+      "interaction": 7.100000000093132
+    },
+    {
+      "pair": 8,
+      "path": "artifacts/solid/index.html",
+      "navigation": 99.39999999990687,
+      "interaction": 5.899999999906868
+    },
+    {
+      "pair": 9,
+      "path": "artifacts/solid/index.html",
+      "navigation": 75.6999999997206,
+      "interaction": 6
+    },
+    {
+      "pair": 9,
+      "path": "artifacts/index.html",
+      "navigation": 34.200000000186265,
+      "interaction": 3.7999999998137355
+    },
+    {
+      "pair": 10,
+      "path": "artifacts/index.html",
+      "navigation": 34.5,
+      "interaction": 5.099999999627471
+    },
+    {
+      "pair": 10,
+      "path": "artifacts/solid/index.html",
+      "navigation": 71.5,
+      "interaction": 7.899999999906868
+    },
+    {
+      "pair": 11,
+      "path": "artifacts/solid/index.html",
+      "navigation": 69.3000000002794,
+      "interaction": 3.7999999998137355
+    },
+    {
+      "pair": 11,
+      "path": "artifacts/index.html",
+      "navigation": 38.700000000186265,
+      "interaction": 6.600000000093132
+    },
+    {
+      "pair": 12,
+      "path": "artifacts/index.html",
+      "navigation": 43,
+      "interaction": 12.100000000093132
+    },
+    {
+      "pair": 12,
+      "path": "artifacts/solid/index.html",
+      "navigation": 80.8000000002794,
+      "interaction": 10
+    },
+    {
+      "pair": 13,
+      "path": "artifacts/solid/index.html",
+      "navigation": 88.10000000009313,
+      "interaction": 13.300000000279397
+    },
+    {
+      "pair": 13,
+      "path": "artifacts/index.html",
+      "navigation": 31.700000000186265,
+      "interaction": 3.6000000000931323
+    },
+    {
+      "pair": 14,
+      "path": "artifacts/index.html",
+      "navigation": 36,
+      "interaction": 3.2000000001862645
+    },
+    {
+      "pair": 14,
+      "path": "artifacts/solid/index.html",
+      "navigation": 53.40000000037253,
+      "interaction": 7
+    },
+    {
+      "pair": 15,
+      "path": "artifacts/solid/index.html",
+      "navigation": 40.299999999813735,
+      "interaction": 5.399999999906868
+    },
+    {
+      "pair": 15,
+      "path": "artifacts/index.html",
+      "navigation": 22.399999999906868,
+      "interaction": 3
+    },
+    {
+      "pair": 16,
+      "path": "artifacts/index.html",
+      "navigation": 28.200000000186265,
+      "interaction": 3.3000000002793968
+    },
+    {
+      "pair": 16,
+      "path": "artifacts/solid/index.html",
+      "navigation": 47.799999999813735,
+      "interaction": 4.100000000093132
+    },
+    {
+      "pair": 17,
+      "path": "artifacts/solid/index.html",
+      "navigation": 43.39999999990687,
+      "interaction": 4.199999999720603
+    },
+    {
+      "pair": 17,
+      "path": "artifacts/index.html",
+      "navigation": 40.89999999990687,
+      "interaction": 4
+    },
+    {
+      "pair": 18,
+      "path": "artifacts/index.html",
+      "navigation": 50.89999999990687,
+      "interaction": 10.399999999906868
+    },
+    {
+      "pair": 18,
+      "path": "artifacts/solid/index.html",
+      "navigation": 61.200000000186265,
+      "interaction": 11.799999999813735
+    },
+    {
+      "pair": 19,
+      "path": "artifacts/solid/index.html",
+      "navigation": 71.1999999997206,
+      "interaction": 10.800000000279397
+    },
+    {
+      "pair": 19,
+      "path": "artifacts/index.html",
+      "navigation": 51.89999999990687,
+      "interaction": 6
+    }
+  ]
+}

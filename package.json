@@ -1,0 +1,60 @@
+{
+	"name": "xprax",
+	"version": "0.4.0-experimental.1",
+	"files": [
+		"THIRD_PARTY_NOTICES.md",
+		"dist/analyzer.js",
+		"dist/context.js",
+		"dist/dialog.js",
+		"dist/tokens.js",
+		"dist/operation.js",
+		"dist/packages/*.d.ts"
+	],
+	"private": true,
+	"exports": {
+		"./dialog": {
+			"types": "./dist/packages/dialog.d.ts",
+			"import": "./dist/dialog.js"
+		},
+		"./tokens": {
+			"types": "./dist/packages/tokens.d.ts",
+			"import": "./dist/tokens.js"
+		},
+		"./operation": {
+			"types": "./dist/packages/operation.d.ts",
+			"import": "./dist/operation.js"
+		},
+		"./context": {
+			"types": "./dist/packages/context.d.ts",
+			"import": "./dist/context.js"
+		},
+		"./analyzer": {
+			"types": "./dist/packages/analyzer.d.ts",
+			"import": "./dist/analyzer.js"
+		}
+	},
+	"type": "module",
+	"packageManager": "bun@1.4.5",
+	"workspaces": [
+		"packages/*"
+	],
+	"scripts": {
+		"check": "panda codegen && tsc --noEmit && biome check packages tests tools examples panda.config.ts",
+		"solid": "panda codegen && panda cssgen --minify -o styled-system/styles.css && node tools/solid.ts",
+		"qualify": "bun tools/qualify.ts && bun tools/cli.ts check dialog",
+		"build": "bun build packages/*.ts --outdir dist --target browser && bun run solid && tsc --emitDeclarationOnly"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.11",
+		"@pandacss/dev": "^2.7.0",
+		"@pandacss/preset-base": "2.7.0",
+		"@types/bun": "1.4.5",
+		"ajv": "8.20.0",
+		"axe-core": "4.14.1",
+		"playwright": "1.66.0",
+		"solid-js": "1.9.21",
+		"typescript": "7.0.2",
+		"vite": "^8.4.4",
+		"vite-plugin-solid": "^2.11.17"
+	}
+}

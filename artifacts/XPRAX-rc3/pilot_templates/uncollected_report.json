@@ -1,0 +1,442 @@
+{
+  "data_kind": "uncollected",
+  "baseline_version": "0.1.0-rc3",
+  "status": "not_run",
+  "assigned_records": 64,
+  "records_with_completion_code": 0,
+  "semantic_elements": {
+    "by_element": {
+      "C": {
+        "present": 0,
+        "missing_or_failed": 64,
+        "unscored": 64
+      },
+      "P": {
+        "present": 0,
+        "missing_or_failed": 64,
+        "unscored": 64
+      },
+      "D": {
+        "present": 0,
+        "missing_or_failed": 64,
+        "unscored": 64
+      },
+      "DE": {
+        "present": 0,
+        "missing_or_failed": 64,
+        "unscored": 64
+      },
+      "V": {
+        "present": 0,
+        "missing_or_failed": 64,
+        "unscored": 64
+      }
+    },
+    "present": 0,
+    "assigned": 320,
+    "rate": null
+  },
+  "critical": {
+    "flagged": 0,
+    "unscored": 64,
+    "reasons": []
+  },
+  "simple_timely_complete": {
+    "count": 0,
+    "assigned": 16,
+    "rate": null
+  },
+  "fixed_item_agreement": {
+    "target_class": {
+      "equal_pairs": 0,
+      "comparable_pairs": 0,
+      "possible_pairs": 224,
+      "raw_agreement": null,
+      "observed_categories": [],
+      "case_breakdown": {
+        "P01": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P02": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P03": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P04": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P05": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P06": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P07": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P08": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        }
+      },
+      "informative_variation": false
+    },
+    "named_feasibility": {
+      "equal_pairs": 0,
+      "comparable_pairs": 0,
+      "possible_pairs": 224,
+      "raw_agreement": null,
+      "observed_categories": [],
+      "case_breakdown": {
+        "P01": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P02": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P03": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P04": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P05": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P06": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P07": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P08": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        }
+      },
+      "informative_variation": false
+    },
+    "next_action": {
+      "equal_pairs": 0,
+      "comparable_pairs": 0,
+      "possible_pairs": 224,
+      "raw_agreement": null,
+      "observed_categories": [],
+      "case_breakdown": {
+        "P01": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P02": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P03": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P04": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P05": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P06": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P07": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P08": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        }
+      },
+      "informative_variation": false
+    },
+    "key_distinction": {
+      "equal_pairs": 0,
+      "comparable_pairs": 0,
+      "possible_pairs": 224,
+      "raw_agreement": null,
+      "observed_categories": [],
+      "case_breakdown": {
+        "P01": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P02": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P03": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P04": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P05": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P06": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P07": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        },
+        "P08": {
+          "agreement": null,
+          "comparable_pairs": 0,
+          "coded_records": 0
+        }
+      },
+      "informative_variation": false
+    }
+  },
+  "concept_set_agreement": {
+    "mean_jaccard": null,
+    "nonempty_union_pairs": 0,
+    "empty_empty_pairs": 0,
+    "by_concept": {
+      "A1": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "A2": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "A3": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "H1": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "H2": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "H3": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "H4": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "H5": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "I1": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "I2": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "I3": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "N1": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "N2": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "N3": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "S1": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "S2": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "S3": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "S4": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "S5": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      },
+      "S6": {
+        "positive_agreement": null,
+        "negative_agreement": null,
+        "both_positive": 0,
+        "both_negative": 0,
+        "discordant": 0
+      }
+    }
+  },
+  "active_minutes_by_case": {
+    "P01": {
+      "n": 0,
+      "median": null,
+      "range": null
+    },
+    "P02": {
+      "n": 0,
+      "median": null,
+      "range": null
+    },
+    "P03": {
+      "n": 0,
+      "median": null,
+      "range": null
+    },
+    "P04": {
+      "n": 0,
+      "median": null,
+      "range": null
+    },
+    "P05": {
+      "n": 0,
+      "median": null,
+      "range": null
+    },
+    "P06": {
+      "n": 0,
+      "median": null,
+      "range": null
+    },
+    "P07": {
+      "n": 0,
+      "median": null,
+      "range": null
+    },
+    "P08": {
+      "n": 0,
+      "median": null,
+      "range": null
+    }
+  },
+  "candidate_numeric_checks": null,
+  "limitations": "Raw descriptive statistics only; 64 clustered records are not independent people. No alpha, uncertainty intervals, qualitative adjudication or construct validity automated. Missing and low-variation data require review. No automatic Gate 02/03 pass; collected label is supplied by facilitator, not verified by this program."
+}

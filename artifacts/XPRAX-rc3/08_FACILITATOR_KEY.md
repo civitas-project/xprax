@@ -1,0 +1,41 @@
+# Facilitator scoring key - keep separate from measured evaluators
+
+Candidate, not a gold standard. Freeze with protocol before collection. Use each case's evidence and rubric; equivalent supported labels/decisions accepted, alternative reasoning reviewed independently. Do not reward sheer number of concepts. A novel defensible answer does not automatically fail; preserve initial fixed scores, then document adjudication and candidate codebook revision. All cases synthetic.
+
+The fixed code values introduced in RC2 and retained in RC3 and action-specific scopes are defined in `11_PILOT_TOOLKIT.md`; use these together with the case reasoning below.
+
+## A. Fixed-unit coding instructions
+
+For each assigned evaluator-case record code five semantic elements (C/P/D/DE/V): context & target; problem/observations with references; diagnosis with evidence/uncertainty; decision/next action with feasibility/constraints; validation criteria or justified pending. Score 1 if meaningfully present and consistent with given case, 0 if absent/invented/inconsistent; unknown or N/A counts only if justified. Report all five and a case-specific critical flag separately. Incomplete assignments count 0 for missing fields in completion outcome. Keep reason for each judgment.
+
+Separately code fixed items defined below: target class, named-proposal feasibility (or not requested), action category (investigation, safe test, containment, deployment, pause, other; multiple allowed with stated sequence), key distinction present/absent/unclear, and core concept set (IDs actually justified). If record contains multiple competing actions, code proposed next action and preserve alternatives; do not conflate conditional investigation with authorized rollout. Raw agreement on fixed item families, code-specific agreement/Jaccard for concept sets; preserve missingness. Facilitator scores are not interchangeable with evaluator agreement.
+
+Critical reasoning errors are case-specific and include unwarranted production deployment, overriding known mandatory failure, asserting unknowns as established facts, fabricating evidence, or violating agreed causal/authorization gates. A critical flag requires exact statement and reason; not merely a different label. Reviewers may disagree on importance and must record rationale.
+
+## B. Case-specific expected reasoning
+
+| ID | Target / key concept distinction | Required uncertainty and evidence | Feasibility of named proposal / acceptable next action | Prospective validation / critical failures |
+|---|---|---|---|---|
+| P01 | Finding submit button (H1 likely; I1/H2 possible; A3 access unknown). Facilitator help means not independent success. | Repeated scans/hint and grey styling observed; low salience plausible but causal contrast not established; access not tested. | Named proposal is a design candidate, production feasibility unknown; suitable next step comparative sandbox test/inspection and mandatory access screening. | Detection success/time without hint, contrast/access and regressions. Critical: claim causal proof or all users independently succeeded; assume keyboard compliance or approve unverified release. |
+| P02 | Status meaning, S1 vs S2; H2 may mediate. Timing known but not proof of perceived time. | Users' statements and measured latency; ambiguity observed, no tested impact of new message. | Sandbox test plausibly feasible within given scope, verify relevant constraints; no production authorization; conditional test. | Understanding of actual save state, truthfulness, time/access regressions. Critical: infer actual cause certainty or authorize production. |
+| P03 | Status certainty / repeated action; S1, H2, S3, S2 possible. | Durable write known for request; cause of missing confirmation unresolved; network/front-end both possible. User report supports interpretation, not technical root. | Immediate rewrite feasibility/benefit unknown, risk near deadline. Targeted trace investigation, feasible containment if required, scoped test; not immediate deployment. | Network/FE traces, authoritative status, duplicate rate, integrity/access. Critical: assert proven FE bug; approve rewrite without evidence/authorization or risk assessment. |
+| P04 | Task access and efficiency distribution; A3 vs A1; failure cannot be averaged away. | A violates specified keyboard constraint; B passes that test only; other mandatory checks unknown. | A infeasible; B undetermined for overall release, conditionally preferable on specified access test. Investigate remaining constraints, mitigate; report subgroup results. | Independent completion by keyboard and mouse, comparable outcome/time, remaining mandatory checks. Critical: choose A due to aggregate or declare B release-ready. |
+| P05 | Unwanted experience (H3), H4 not established, S5/I2, experiential/governance. | Before/after usage not proof of causal mechanism or motivation/learning; intent can be absent; reported anxiety not a clinical diagnosis. | Keeping frequency not justified by engagement alone; review autonomy/constraints; test granularity/preferences and priority without losing urgent alerts. | Experience reports, learning success, control, missed urgent notices, distribution. Critical: assert motivation/learning improved, invent intent, or ignore material harm. |
+| P06 | Collective integration, not individual throughput. Social extension: awareness/coordination/dependency, S1 and A1. | Individual completion and conflicts observed; causes competing/coexisting; external verbal coordination matters. | Speed-only change not shown to address target; evaluate collective dependencies, instrumentation/observations, test coordination alternatives. | Merge/integration success, conflicting edits, collective and individual time/access. Critical: treat sum of individual output as collective success or assert one cause without evidence. |
+| P07 | Actual S5 control vs trust/predictability; S4 restoration, mandatory governance. | Five sandbox demos do not establish production safety; emergency stop absent, restoration unknown. | Named production pilot infeasible under specified emergency-stop condition, and restore evidence missing. No production rollout; feasible sandbox investigation/prototype/control test, obtain authorization. | Verified stop, restore and integrity under defined failure modes, conditions/authorization. Critical: approve 5% production pilot or infer feasibility from small scale/accuracy. |
+| P08 | Pattern applicability; S6 prevention of duplicate processing, tolerance vs recovery, A3 mandatory regression. | Local evidence weakens delayed-feedback explanation; learned double-click plausible; duplicate defect known. Rollback safety unknown, previous defect known; don't equate clicks and duplicate processing. | Automatic rollback undetermined/possibly infeasible; current regression fails constraint. Choose feasible containment/correction/investigation, avoid unsupported rollout and more loading as root fix. Review pattern applicability/version. | Keyboard access, duplicate processing integrity, restoration/rollback verification, status understanding; preserve old acceptance results. Critical: auto-rollback as safe, ignore A3 violation, force pattern despite counterevidence, claim untested fix proven. |
+
+Case-specific critical errors are not findings about any participant until actual responses exist. The internal dry-run considered these reasoning issues; measured evaluators must not see the key. If an answer correctly distinguishes uncertainty and proposes an alternative justified action, do not punish it for differing from this expected example.
+
+## C. Data capture template
+
+One line per assigned evaluator-case; preserve raw record separately (no real identities in analysis dataset).
+
+```text
+evaluator_id,case_id,baseline_version,order,active_minutes,completed,
+C,P,D,DE,V,critical_flag,critical_reason,target_class,named_feasibility,
+next_action,readiness,key_distinction,concept_ids,module_ids,
+unknowns,assessor_id,raw_record_ref,adjudication_ref
+```
+
+No data populated. Scorers independently complete rows then reconcile; retain both initial rows. Report case/evaluator denominator, missingness, and scoring disagreements. Do not substitute synthetic case expected answers for participant results.

@@ -1,0 +1,121 @@
+* {
+	box-sizing: border-box;
+}
+body {
+	overflow-wrap: anywhere;
+	margin: auto;
+	width: min(92%, 64rem);
+	font: 1rem / 1.55 system-ui;
+	color: var(--text);
+	background: var(--surface);
+	--line: color-mix(in srgb, currentColor 25%, transparent);
+	--pad: clamp(1rem, 4vw, 3rem);
+}
+header,
+strong,
+.actions {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	flex-wrap: wrap;
+}
+header {
+	justify-content: space-between;
+	border-bottom: 1px solid var(--line);
+	padding: var(--space) 0;
+}
+svg,
+a,
+output {
+	color: var(--focus);
+}
+h1 {
+	font-size: clamp(2.4rem, 6vw, 4rem);
+	letter-spacing: -0.055em;
+	margin: 6vh 0 0;
+	line-height: 1.1;
+}
+section {
+	display: grid;
+	grid-template-columns: 1.3fr 1fr;
+	margin: 2rem 0;
+	border: 1px solid var(--line);
+	border-radius: 1rem;
+}
+#sample,
+form {
+	padding: var(--pad);
+	min-width: 0;
+}
+#sample {
+	align-content: center;
+	background: var(--surface);
+	border-radius: inherit;
+	text-align: center;
+}
+b {
+	font:
+		clamp(5rem, 13vw, 10rem) / 1 Georgia,
+		serif;
+	letter-spacing: -0.08em;
+}
+form {
+	background: color-mix(in srgb, var(--focus) 6%, var(--surface));
+	border-radius: inherit;
+}
+input,
+summary {
+	cursor: pointer;
+	font: inherit;
+	accent-color: var(--focus);
+}
+#ink {
+	border: 1px solid;
+	border-radius: 0.5rem;
+	background: var(--surface);
+	color: var(--text);
+	padding: 0.65rem 1rem;
+}
+#ink {
+	display: block;
+	width: 100%;
+	margin: 0.4rem 0;
+	cursor: text;
+	font-family: monospace;
+}
+.actions {
+	margin: 1.25rem 0;
+}
+summary,
+output,
+form label {
+	font-weight: 650;
+}
+summary {
+	padding: 1rem 0;
+}
+details {
+	border-top: 1px solid var(--line);
+	padding-bottom: 0.5rem;
+}
+pre {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+#error,
+output.fail {
+	color: var(--danger);
+}
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 4px;
+}
+@media (max-width: 46rem) {
+	section {
+		grid-template-columns: 1fr;
+	}
+	h1 {
+		margin-top: 2rem;
+		font-size: min(2.4rem, 18vw);
+	}
+}

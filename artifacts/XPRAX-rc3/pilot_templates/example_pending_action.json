@@ -1,0 +1,32 @@
+{
+  "action_id": "ACT-DASH-TEST",
+  "action": "Test a dashboard prototype with synthetic server data",
+  "screening_complete": false,
+  "constraints": [
+    {
+      "id": "C1",
+      "status": "unknown",
+      "basis": "Accessibility and test-data rules have not been checked."
+    }
+  ],
+  "resource_feasibility": "unknown",
+  "resource_feasibility_basis": "Test environment and staffing not confirmed.",
+  "binding_compensation": "unknown",
+  "binding_compensation_basis": "Required limits have not been checked.",
+  "feasibility": "undetermined",
+  "recommendation": "conditional",
+  "conditions": [
+    "Complete applicability and resource checks; meet mandatory requirements.",
+    "Obtain actual test authorization and confirm prospective criteria."
+  ],
+  "readiness": "not_assessed",
+  "authorization_route": "human_resolution_required",
+  "authorization_status": "pending",
+  "authorization_basis": "Test approval has not been obtained.",
+  "execution_state": "not_started",
+  "requires_prospective_criteria": true,
+  "criteria_refs": [
+    "V1",
+    "V2"
+  ]
+}
