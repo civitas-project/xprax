@@ -1,8 +1,14 @@
 # XPRAX 0.5.0-experimental.2
 
-[M71–M78 evidence](evidence/m78/): 70 Bun tests, qualification 12/12, Flutter 4 tests. Confirmation C01–C08 matched the shared oracle on Chromium, Firefox, WebKit and the Flutter test host. The M71 diagnostic divergence is resolved. Figma Desktop remains unverified. Stable release remains open.
+[M71–M78 evidence](evidence/m78/): 70 Bun tests, qualification 12/12, Flutter 5 tests. Confirmation C01–C08 matched the shared oracle on Chromium, Firefox, WebKit and the Flutter test host. The M71 diagnostic divergence is resolved. Figma Desktop remains unverified. Stable release remains open.
 
 [Core-first evidence](evidence/core-first/): 55 Bun tests, 642 assertions, qualification 12/12. Flutter 3.50.1: 3 tests passed. Core 266,948 bytes vs M38 264,819. Median cold/warm checks 264.43/0.167 ms vs 260.62/0.170 ms. Figma generator tested with a simulated API only. M62 and stable release remain open.
+
+## Post-M78 · pembersihan repo
+
+- `XPRAX_Review_Ready_RC3.zip` dihapus karena isinya identik dengan `artifacts/XPRAX-rc3/` yang terverifikasi.
+- `artifacts/XPRAX_Dialog_Demo.zip` dihapus karena byte-nya identik dengan `artifacts/index.html`. Tarball 0.4.0-experimental.1/2, 0.5.0-experimental.1 dan 0.5.0-experimental.2 dihapus: yang lama sudah digantikan, dan yang terbaru tidak lagi cocok dengan sumber saat ini (dibuat ulang dengan `bun pm pack` saat rilis). `artifacts/SHA256SUMS.txt` diperbarui; catatan checksum M78 tetap historis.
+- Dokumen instruksi M71–M78 dan rencana/desain Solid-Panda yang sudah selesai dihapus. Rencana core-first dipertahankan karena M59–M62 dan M67–M70 masih terbuka.
 
 ## M71–M78
 
@@ -10,7 +16,7 @@
 - [x] M72: Deterministic precedence and iterative alias resolution in `interchange/evaluate.ts` and `tools/contrast.py`. The M71 input now returns invalid/alias-cycle/null in every order; 7 original and 13 additional cases match. Evidence: [evidence/m72](evidence/m72).
 - [x] M73: `interchange/interaction.ts` compiles `fixtures/atlas.kdl` to [atlas.json](fixtures/atlas.json), [origins](fixtures/atlas-origins.json) and [digest](fixtures/atlas.sha256) via `tools/atlas.ts`. Invalid fixtures report a stable code and source line. Tests: `tests/interaction.test.ts`.
 - [x] M74: `examples/atlas.ts` binds `packages/dialog.ts` and `packages/operation.ts`. `tests/atlas.test.ts` ran C01–C08 on Chromium, Firefox and WebKit with Tab containment, Escape, both themes and axe. Evidence: [evidence/m74](evidence/m74).
-- [x] M75: `adapters/flutter/lib/confirmation.dart` and `test/atlas_test.dart` decode the same fixture after checking its digest. Flutter 3.50.1: 4 tests passed, analyze clean. Evidence: [evidence/m75](evidence/m75). Widget tests do not cover a phone or screen readers.
+- [x] M75: `adapters/flutter/lib/confirmation.dart` and `test/atlas_test.dart` decode the same fixture after checking its digest. Flutter 3.50.1: 5 tests passed, analyze clean. Evidence: [evidence/m75](evidence/m75). Widget tests do not cover a phone or screen readers.
 - [x] M76: `confirmation` target with CONF-01 to CONF-05. `interchange/relationships.ts` separates predicted graph defects from observed defects. Each seeded defect produces its rule; valid traces stay clean. CLI and MCP expose `confirmation_context`. Evidence: [evidence/m76](evidence/m76).
 - [x] M77: `interchange/repair.ts` recommends a repair for CONF-03 and keeps both causes open when counts cannot separate them. Fixture tests verify C03 after each known repair and rerun C02, C04 and C05. Evidence: [evidence/m77](evidence/m77).
 - [x] M78: [Commands](evidence/m78/commands.json) all exited 0, including the Core build without Node on PATH, `bun test` (70 passed), qualification (12 tests), offline measure (Bun and Node probes, strict NodeNext), Python, Flutter analyze and test, cross-host confirmation, and both checksum sets. [Metrics](evidence/m78/metrics.json) show 196,474 Core bytes vs 195,894 at M71, median cold 388.10 vs 266.04 ms and warm 0.262 vs 0.172 ms, peak RSS 97,844 vs 97,780 KiB. Cold timing varied with machine load; no predeclared budget was exceeded.
