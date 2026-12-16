@@ -19,6 +19,23 @@ test("CLI binds checks to standalone Solid HTML", async () => {
 		`${file}:${Bun.SHA256.hash(await Bun.file(file).bytes(), "hex")}`,
 	);
 });
+test("callers cannot mutate subsequent rule snapshots", () => {
+	const result = context("dialog", []);
+	expect(result.obligations[0]).not.toBe(rules[0]);
+	result.obligations[0].concepts.length = 0;
+	expect(context("dialog", []).obligations[0].concepts).toEqual(["A3"]);
+});
+test("evidence order does not affect verdict or sorted output", () => {
+	const rows = rules.map((r) => ({ ...row, requirementId: r.id }));
+	for (const status of ["pass", "fail", "blocked"]) {
+		const input = [...rows, { ...row, status, reason: "fixture" }];
+		const expected = context("dialog", input);
+		for (let i = 0; i < input.length; i++) {
+			input.push(...input.splice(0, 1));
+			expect(context("dialog", input)).toEqual(expected);
+		}
+	}
+});
 test("registry and strict records", () => {
 	expect(new Set(concepts).size).toBe(20);
 	validate(rules, [row, { ...row, status: "blocked", reason: "missing host" }]);

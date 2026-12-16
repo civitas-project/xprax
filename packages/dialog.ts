@@ -41,6 +41,8 @@ export function mount(dialog: HTMLDialogElement, options: Options = {}) {
 		request(false, "escape");
 	}
 	function closed() {
+		// A queued close from a previous mount can arrive after reopening.
+		if (dialog.open && !ownCloses) return;
 		if (ownCloses) {
 			ownCloses--;
 			return;

@@ -52,16 +52,15 @@ export function select<T extends Rule>(target: string, rules: T[]) {
 		});
 	return { obligations, definitions, ids };
 }
+/** Return a detached snapshot. Unknown targets and invalid evidence throw; exit 2 means incomplete. */
 export function context(target: string, rows: unknown, artifact?: string) {
 	const { obligations, definitions, ids } = select(target, catalogue);
 	validate(catalogue, rows);
 	const evidence = rows
 		.filter((e) => ids.has(e.requirementId))
-		.sort((a, b) => {
-			const x = JSON.stringify(a),
-				y = JSON.stringify(b);
-			return x < y ? -1 : x > y ? 1 : 0;
-		});
+		.map((row) => ({ key: JSON.stringify(row), row }))
+		.sort(({ key: x }, { key: y }) => (x < y ? -1 : x > y ? 1 : 0))
+		.map(({ row }) => ({ ...row }));
 	const gaps = obligations
 		.map((r) => r.id)
 		.filter((id) => {
@@ -79,8 +78,12 @@ export function context(target: string, rows: unknown, artifact?: string) {
 		target,
 		provenance: `XPRAX Core 0.1.0-rc3 ${source} sha256:b3cfd21299a682af2bddeecf83a832f6dd0c31fe2621f56a30bddec6cc56a5a3`,
 		definitions,
-		obligations,
-		evidence: evidence.map((row) => ({ ...row })),
+		obligations: obligations.map((r) => ({
+			...r,
+			dependencies: [...r.dependencies],
+			concepts: [...r.concepts],
+		})),
+		evidence,
 		gaps,
 		exit: evidence.some((e) => e.status === "fail")
 			? 1

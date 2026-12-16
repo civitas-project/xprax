@@ -29,7 +29,7 @@ Node also probes Core portability. Playwright runs under Bun. Open `artifacts/so
 
 `bun run core` builds the five JS exports and declarations without the demos. Full checks need Node, Playwright browsers and Python 3. See [current evidence](docs/evidence.md), [KDL and tokens](docs/interchange.md), [portable checks](docs/portable.md) and [qualification](docs/qualification.md).
 
-Run `bun pm pack --destination "$(mktemp -d)"` after building. Install the resulting private tarball with `bun add /absolute/path/to/xprax-0.5.0-experimental.1.tgz`. Existing Core imports still work. Rebuild and rerun qualification after upgrading. Solid examples and MCP run from this workspace. Qualification and atomic token writes require Linux `flock` (util-linux).
+Run `bun pm pack --destination "$(mktemp -d)"` after building. Install the resulting private tarball with `bun add /absolute/path/to/xprax-0.5.0-experimental.2.tgz`. Existing Core imports still work. Rebuild and rerun qualification after upgrading. Solid examples and MCP run from this workspace. Qualification and atomic token writes require Linux `flock` (util-linux). See [engineering decisions and verification](docs/ses.md).
 
 See [offline projects](docs/projects.md), [contrast and MCP proposals](docs/advanced-analyzer.md), and [Flutter](adapters/flutter/README.md). Export resolved values with `bun tools/catalog.ts kdl < fixtures/platform.kdl` or use `dtcg` for JSON. The CLI accepts up to 1 MiB of UTF-8. Catalog v1 discards descriptions and alias relationships. Keep original documents for edits.
 

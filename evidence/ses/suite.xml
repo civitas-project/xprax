@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="bun test" tests="62" assertions="678" failures="0" skipped="0" time="78.51558349">
+  <testsuite name="tests/analyzer.test.ts" file="tests/analyzer.test.ts" tests="1" assertions="8" failures="0" skipped="0" time="2.693647679" hostname="localhost.localdomain">
+    <testcase name="Chromium: named modal vs unnamed leaking dialog with wrong restoration" classname="" time="1.699419" file="tests/analyzer.test.ts" line="6" assertions="8" />
+  </testsuite>
+  <testsuite name="tests/context.test.ts" file="tests/context.test.ts" tests="6" assertions="51" failures="0" skipped="0" time="0.7308828" hostname="localhost.localdomain">
+    <testcase name="CLI binds checks to standalone Solid HTML" classname="" time="0.439812" file="tests/context.test.ts" line="15" assertions="1" />
+    <testcase name="callers cannot mutate subsequent rule snapshots" classname="" time="0.009867" file="tests/context.test.ts" line="22" assertions="2" />
+    <testcase name="evidence order does not affect verdict or sorted output" classname="" time="0.007934" file="tests/context.test.ts" line="28" assertions="18" />
+    <testcase name="registry and strict records" classname="" time="0.001719" file="tests/context.test.ts" line="39" assertions="14" />
+    <testcase name="dialog closure and evidence precedence" classname="" time="0.003587" file="tests/context.test.ts" line="62" assertions="11" />
+    <testcase name="Dialog cites exact RC3 definitions and all registry IDs match source" classname="" time="0.001911" file="tests/context.test.ts" line="84" assertions="5" />
+  </testsuite>
+  <testsuite name="tests/evidence.test.ts" file="tests/evidence.test.ts" tests="6" assertions="31" failures="0" skipped="0" time="0.03049254" hostname="localhost.localdomain">
+    <testcase name="failed publication removes staging file and permits retry" classname="" time="0.002202" file="tests/evidence.test.ts" line="25" assertions="2" />
+    <testcase name="corrupted UTF-8 cannot supply a passing observation" classname="" time="0.001102" file="tests/evidence.test.ts" line="37" assertions="1" />
+    <testcase name="requires each host and scenario; pure operation runs once" classname="" time="0.004294" file="tests/evidence.test.ts" line="49" assertions="8" />
+    <testcase name="failure survives missing case, conflicts and malformed rows rejected" classname="" time="0.004694" file="tests/evidence.test.ts" line="59" assertions="9" />
+    <testcase name="blocked host needs a reason and cannot count as tested" classname="" time="0.003" file="tests/evidence.test.ts" line="81" assertions="6" />
+    <testcase name="latest pending run masks success; replay cannot restore it" classname="" time="0.009351" file="tests/evidence.test.ts" line="107" assertions="5" />
+  </testsuite>
+  <testsuite name="tests/example.test.ts" file="tests/example.test.ts" tests="8" assertions="114" failures="0" skipped="0" time="31.487025455" hostname="localhost.localdomain">
+    <testcase name="solid isolated HTML keeps styling and interaction" classname="" time="0.41432" file="tests/example.test.ts" line="18" assertions="2" />
+    <testcase name="solid chromium light" classname="" time="3.026275" file="tests/example.test.ts" line="38" assertions="18" />
+    <testcase name="solid chromium dark" classname="" time="3.012176" file="tests/example.test.ts" line="38" assertions="18" />
+    <testcase name="solid firefox light" classname="" time="8.856455" file="tests/example.test.ts" line="38" assertions="18" />
+    <testcase name="solid firefox dark" classname="" time="8.447114" file="tests/example.test.ts" line="38" assertions="18" />
+    <testcase name="solid webkit light" classname="" time="3.574446" file="tests/example.test.ts" line="38" assertions="18" />
+    <testcase name="solid webkit dark" classname="" time="3.617492" file="tests/example.test.ts" line="38" assertions="18" />
+    <testcase name="Solid disposes a pending dialog and remounts after page restoration" classname="" time="0.536836" file="tests/example.test.ts" line="139" assertions="4" />
+  </testsuite>
+  <testsuite name="tests/interchange.test.ts" file="tests/interchange.test.ts" tests="5" assertions="44" failures="0" skipped="0" time="0.069248546" hostname="localhost.localdomain">
+    <testcase name="KDL v2 qualification" classname="" time="0.006028" file="tests/interchange.test.ts" line="29" assertions="4" />
+    <testcase name="canonical projection and origins" classname="" time="0.018996" file="tests/interchange.test.ts" line="37" assertions="12" />
+    <testcase name="both round trips preserve edges, precision and descriptions" classname="" time="0.017049" file="tests/interchange.test.ts" line="67" assertions="12" />
+    <testcase name="reject loss and invalid references" classname="" time="0.002633" file="tests/interchange.test.ts" line="84" assertions="10" />
+    <testcase name="preview refuses divergent changes and stale writes" classname="" time="0.011489" file="tests/interchange.test.ts" line="107" assertions="6" />
+  </testsuite>
+  <testsuite name="tests/mcp.test.ts" file="tests/mcp.test.ts" tests="1" assertions="60" failures="0" skipped="0" time="0.662547235" hostname="localhost.localdomain">
+    <testcase name="MCP stdio serves live CLI context and validates tool calls" classname="" time="0.661816" file="tests/mcp.test.ts" line="7" assertions="60" />
+  </testsuite>
+  <testsuite name="tests/modal.test.ts" file="tests/modal.test.ts" tests="3" assertions="15" failures="0" skipped="0" time="6.448133477" hostname="localhost.localdomain">
+    <testcase name="chromium owner can veto Escape and native close; disposal ends requests" classname="" time="0.385694" file="tests/modal.test.ts" line="5" assertions="5" />
+    <testcase name="firefox owner can veto Escape and native close; disposal ends requests" classname="" time="5.168839" file="tests/modal.test.ts" line="5" assertions="5" />
+    <testcase name="webkit owner can veto Escape and native close; disposal ends requests" classname="" time="0.892488" file="tests/modal.test.ts" line="5" assertions="5" />
+  </testsuite>
+  <testsuite name="tests/operation.test.ts" file="tests/operation.test.ts" tests="1" assertions="6" failures="0" skipped="0" time="0.001503664" hostname="localhost.localdomain">
+    <testcase name="only current request may settle; retry after failure only" classname="" time="0.000372" file="tests/operation.test.ts" line="6" assertions="6" />
+  </testsuite>
+  <testsuite name="tests/parity.test.ts" file="tests/parity.test.ts" tests="2" assertions="20" failures="0" skipped="0" time="1.765863605" hostname="localhost.localdomain">
+    <testcase name="no fixture is incomplete; malformed input and MCP file access rejected" classname="" time="0.591826" file="tests/parity.test.ts" line="21" assertions="4" />
+    <testcase name="Studio keyboard, local CLI fixture and MCP stdio agree before rounding" classname="" time="1.173095" file="tests/parity.test.ts" line="31" assertions="16" />
+  </testsuite>
+  <testsuite name="tests/portable.test.ts" file="tests/portable.test.ts" tests="1" assertions="72" failures="0" skipped="0" time="0.329716205" hostname="localhost.localdomain">
+    <testcase name="built Chromium and independent Python match portable oracle" classname="" time="0.328413" file="tests/portable.test.ts" line="24" assertions="72" />
+  </testsuite>
+  <testsuite name="tests/smoke.test.ts" file="tests/smoke.test.ts" tests="1" assertions="1" failures="0" skipped="0" time="0.346043314" hostname="localhost.localdomain">
+    <testcase name="native modal support" classname="" time="0.34519" file="tests/smoke.test.ts" line="4" assertions="1" />
+  </testsuite>
+  <testsuite name="tests/solid.test.ts" file="tests/solid.test.ts" tests="3" assertions="66" failures="0" skipped="0" time="13.370396202" hostname="localhost.localdomain">
+    <testcase name="chromium standalone themes and accessibility" classname="" time="1.94829" file="tests/solid.test.ts" line="7" assertions="22" />
+    <testcase name="firefox standalone themes and accessibility" classname="" time="8.322715" file="tests/solid.test.ts" line="7" assertions="22" />
+    <testcase name="webkit standalone themes and accessibility" classname="" time="3.098002" file="tests/solid.test.ts" line="7" assertions="22" />
+  </testsuite>
+  <testsuite name="tests/storage.test.ts" file="tests/storage.test.ts" tests="4" assertions="10" failures="0" skipped="0" time="0.320603761" hostname="localhost.localdomain">
+    <testcase name="old release cannot close a new writer&apos;s lock" classname="" time="0.007974" file="tests/storage.test.ts" line="14" assertions="1" />
+    <testcase name="retargeting source after preview invalidates approval" classname="" time="0.00393" file="tests/storage.test.ts" line="31" assertions="2" />
+    <testcase name="abrupt exit frees writer without erasing pending run" classname="" time="0.300173" file="tests/storage.test.ts" line="49" assertions="2" />
+    <testcase name="token commit replaces inode and preserves subsequent edits" classname="" time="0.007177" file="tests/storage.test.ts" line="65" assertions="5" />
+  </testsuite>
+  <testsuite name="tests/studio.test.ts" file="tests/studio.test.ts" tests="5" assertions="82" failures="0" skipped="0" time="10.095975527" hostname="localhost.localdomain">
+    <testcase name="normal text contrast uses raw ratio and rejects non-opaque colors" classname="" time="0.000786" file="tests/studio.test.ts" line="5" assertions="3" />
+    <testcase name="suggestion passes on both sides of middle gray" classname="" time="0.000556" file="tests/studio.test.ts" line="10" assertions="4" />
+    <testcase name="solid chromium offline contrast editor" classname="" time="1.126928" file="tests/studio.test.ts" line="15" assertions="25" />
+    <testcase name="solid firefox offline contrast editor" classname="" time="7.271789" file="tests/studio.test.ts" line="15" assertions="25" />
+    <testcase name="solid webkit offline contrast editor" classname="" time="1.694478" file="tests/studio.test.ts" line="15" assertions="25" />
+  </testsuite>
+  <testsuite name="tests/targets.test.ts" file="tests/targets.test.ts" tests="1" assertions="9" failures="0" skipped="0" time="0.002878945" hostname="localhost.localdomain">
+    <testcase name="target isolation and registration" classname="" time="0.001883" file="tests/targets.test.ts" line="5" assertions="9" />
+  </testsuite>
+  <testsuite name="tests/tokens.test.ts" file="tests/tokens.test.ts" tests="3" assertions="18" failures="0" skipped="0" time="0.007395746" hostname="localhost.localdomain">
+    <testcase name="stable Dialog CSS in both themes" classname="" time="0.002242" file="tests/tokens.test.ts" line="6" assertions="10" />
+    <testcase name="alias diagnostics" classname="" time="0.002627" file="tests/tokens.test.ts" line="31" assertions="4" />
+    <testcase name="reject unsupported data before emitting CSS" classname="" time="0.001037" file="tests/tokens.test.ts" line="43" assertions="4" />
+  </testsuite>
+  <testsuite name="tests/projects.test.ts" file="tests/projects.test.ts" tests="3" assertions="39" failures="0" skipped="0" time="9.675635641" hostname="localhost.localdomain">
+    <testcase name="chromium offline project keyboard and backup" classname="" time="0.904279" file="tests/projects.test.ts" line="5" assertions="13" />
+    <testcase name="firefox offline project keyboard and backup" classname="" time="7.130816" file="tests/projects.test.ts" line="5" assertions="13" />
+    <testcase name="webkit offline project keyboard and backup" classname="" time="1.639007" file="tests/projects.test.ts" line="5" assertions="13" />
+  </testsuite>
+  <testsuite name="tests/advanced.test.ts" file="tests/advanced.test.ts" tests="3" assertions="10" failures="0" skipped="0" time="0.004639306" hostname="localhost.localdomain">
+    <testcase name="alpha composites encoded sRGB without rounding" classname="" time="0.000693" file="tests/advanced.test.ts" line="9" assertions="3" />
+    <testcase name="gradient bounds cover interior even when both stops pass" classname="" time="0.000891" file="tests/advanced.test.ts" line="16" assertions="4" />
+    <testcase name="identity requires explicit exact colors" classname="" time="0.000483" file="tests/advanced.test.ts" line="29" assertions="3" />
+  </testsuite>
+  <testsuite name="tests/catalog.test.ts" file="tests/catalog.test.ts" tests="3" assertions="17" failures="0" skipped="0" time="0.450912987" hostname="localhost.localdomain">
+    <testcase name="long valid chains resolve without call stack overflow" classname="" time="0.254695" file="tests/catalog.test.ts" line="5" assertions="2" />
+    <testcase name="both formats resolve typed aliases and retain units and precise channels" classname="" time="0.069468" file="tests/catalog.test.ts" line="18" assertions="3" />
+    <testcase name="no partial output for ambiguous or oversized input" classname="" time="0.125422" file="tests/catalog.test.ts" line="33" assertions="12" />
+  </testsuite>
+  <testsuite name="tests/figma.test.ts" file="tests/figma.test.ts" tests="2" assertions="5" failures="0" skipped="0" time="0.008103217" hostname="localhost.localdomain">
+    <testcase name="Figma creation failure closes plugin with host error" classname="" time="0.003745" file="tests/figma.test.ts" line="4" assertions="1" />
+    <testcase name="Figma import uses resolved colors and explicit rem scale" classname="" time="0.003369" file="tests/figma.test.ts" line="20" assertions="4" />
+  </testsuite>
+</testsuites>

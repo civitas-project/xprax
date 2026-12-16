@@ -1,6 +1,22 @@
 import { expect, test } from "bun:test";
 import { runInNewContext } from "node:vm";
 
+test("Figma creation failure closes plugin with host error", async () => {
+	const { plugin } = await import("../tools/figma");
+	const messages: string[] = [];
+	runInNewContext(plugin("color ink 0 0 0", 16), {
+		figma: {
+			variables: {
+				createVariableCollection() {
+					throw Error("Read only");
+				},
+			},
+			closePlugin: (message: string) => messages.push(message),
+		},
+	});
+	expect(messages).toEqual(["Error: Read only"]);
+});
+
 test("Figma import uses resolved colors and explicit rem scale", async () => {
 	const { plugin } = await import("../tools/figma");
 	const code = plugin(await Bun.file("fixtures/platform.kdl").text(), 18);

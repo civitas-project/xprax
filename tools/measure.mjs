@@ -2,6 +2,7 @@ import {
 	mkdtempSync,
 	readdirSync,
 	readFileSync,
+	rmSync,
 	statSync,
 	writeFileSync,
 } from "node:fs";
@@ -9,7 +10,11 @@ import { cpus, release, tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { engines, launch } from "../tests/browsers.ts";
 
-const consumer = mkdtempSync(`${tmpdir()}/xprax-consumer-`);
+using cleanup = new DisposableStack();
+const consumer = cleanup.adopt(
+	mkdtempSync(`${tmpdir()}/xprax-consumer-`),
+	(path) => rmSync(path, { recursive: true, force: true }),
+);
 function run(cmd, cwd = process.cwd()) {
 	const p = Bun.spawnSync(cmd, { cwd });
 	if (p.exitCode !== 0)

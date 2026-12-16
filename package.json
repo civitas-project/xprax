@@ -1,6 +1,6 @@
 {
 	"name": "xprax",
-	"version": "0.5.0-experimental.1",
+	"version": "0.5.0-experimental.2",
 	"files": [
 		"THIRD_PARTY_NOTICES.md",
 		"dist/analyzer.js",
@@ -42,7 +42,7 @@
 		"check": "panda codegen && tsc --noEmit && biome check packages tests tools examples interchange specification panda.config.ts",
 		"solid": "panda codegen && panda cssgen --minify -o styled-system/styles.css && node tools/solid.ts",
 		"qualify": "bun tools/qualify.ts && bun tools/cli.ts check dialog",
-		"core": "bun build packages/*.ts --outdir dist --target browser && bun --bun tsc -p tsconfig.core.json --emitDeclarationOnly",
+		"core": "bun build packages/*.ts --minify-syntax --minify-whitespace --outdir dist --target browser && bun --bun tsc -p tsconfig.core.json --emitDeclarationOnly",
 		"build": "bun run core && bun run solid && tsc --emitDeclarationOnly"
 	},
 	"devDependencies": {

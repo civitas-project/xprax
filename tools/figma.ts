@@ -18,14 +18,15 @@ export function plugin(source: string, scale: number) {
 		},
 	);
 	if (!rows.length) throw Error("Empty collection");
-	return `const collection = figma.variables.createVariableCollection("XPRAX");
+	return `let collection;
 try {
+  collection = figma.variables.createVariableCollection("XPRAX");
   for (const [name,type,value] of ${JSON.stringify(rows)}) {
     figma.variables.createVariable(name,collection,type).setValueForMode(collection.defaultModeId,value);
   }
   figma.closePlugin();
 } catch (error) {
-  collection.remove();
+  if (collection) collection.remove();
   figma.closePlugin(String(error));
 }`;
 }

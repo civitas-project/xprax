@@ -50,6 +50,14 @@ for (const engine of engines)
 			await backup.fill(raw.replace("#123456", "bad"));
 			await press("Buka cadangan");
 			expect(await backup.getAttribute("aria-invalid")).toBe("true");
+			await name.fill("Draft 2");
+			expect(await backup.getAttribute("aria-describedby")).toBe(
+				"backup-error",
+			);
+			expect(await p.locator("#backup-error").textContent()).toContain(
+				"tidak valid",
+			);
+			await name.fill("Draft");
 			expect(await name.inputValue()).toBe("Draft");
 			await backup.fill(raw.replace("{", '{"da\\u0072k":false,'));
 			await press("Buka cadangan");

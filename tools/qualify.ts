@@ -24,7 +24,10 @@ async function qualify() {
 		);
 		const code = await child.exited;
 		const file = Bun.file(`${dir}/events.jsonl`);
-		const events = ((await file.exists()) ? await file.text() : "")
+		const decoder = new TextDecoder("utf-8", { fatal: true });
+		const events = (
+			(await file.exists()) ? decoder.decode(await file.bytes()) : ""
+		)
 			.split("\n")
 			.filter(Boolean)
 			.map((line) => JSON.parse(line));

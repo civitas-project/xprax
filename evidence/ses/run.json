@@ -1,0 +1,356 @@
+{
+  "version": 2,
+  "target": "dialog",
+  "run": 2,
+  "inputs": {
+    "artifact": "artifacts/solid/index.html:749bb6185fad2fc86e7a1e8b132fb0db1e5c36545a4289e10c176785f5af930f",
+    "source": "4412b0768c1f7df5e6ed2e0684bf45a73b5be6995be9edf714dbec017927c851",
+    "checker": "3c7845a79c1d89c64a0ad2f89e61848ce9df6ff8cd862f27b9d78dbe0821797c",
+    "rules": "[{\"id\":\"name\",\"version\":\"1\",\"source\":\"XPRAX_AGENT_PROTOCOL_6_3_ASTRA_LOW.md#M3\",\"concepts\":[\"A3\"],\"applicability\":\"dialog\",\"level\":\"required\",\"assertion\":\"Modal has a nonempty accessible name\",\"validation\":\"Open and inspect accessible name\",\"exception\":\"None\",\"dependencies\":[]},{\"id\":\"contain\",\"version\":\"1\",\"source\":\"XPRAX_AGENT_PROTOCOL_6_3_ASTRA_LOW.md#M3\",\"concepts\":[\"A3\",\"S5\"],\"applicability\":\"dialog\",\"level\":\"required\",\"assertion\":\"Focus stays inside until Escape closes\",\"validation\":\"Cycle Tab and Shift+Tab, then Escape\",\"exception\":\"None\",\"dependencies\":[\"name\"]},{\"id\":\"return\",\"version\":\"1\",\"source\":\"XPRAX_AGENT_PROTOCOL_6_3_ASTRA_LOW.md#M3\",\"concepts\":[\"A3\",\"S5\"],\"applicability\":\"dialog\",\"level\":\"required\",\"assertion\":\"Focus returns to trigger or fallback\",\"validation\":\"Close with and without trigger\",\"exception\":\"None\",\"dependencies\":[\"contain\"]},{\"id\":\"theme\",\"version\":\"1\",\"source\":\"XPRAX_AGENT_PROTOCOL_6_3_ASTRA_LOW.md#M4\",\"concepts\":[\"A3\"],\"applicability\":\"dialog\",\"level\":\"required\",\"assertion\":\"Keyboard focus remains visible in both themes\",\"validation\":\"Inspect keyboard focus in light and dark\",\"exception\":\"None\",\"dependencies\":[\"contain\"]},{\"id\":\"confirm\",\"version\":\"1\",\"source\":\"XPRAX_AGENT_PROTOCOL_6_3_ASTRA_LOW.md#M5\",\"concepts\":[\"S5\"],\"applicability\":\"dialog\",\"level\":\"required\",\"assertion\":\"Mock cancel submits nothing; explicit confirmation submits once per attempt\",\"validation\":\"Cancel, confirm twice while pending, then retry after failure\",\"exception\":\"None\",\"dependencies\":[\"return\",\"theme\"]}]"
+  },
+  "rows": [
+    {
+      "id": "isolated/chromium/default",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "isolated assertions completed"
+    },
+    {
+      "id": "initial-axe/chromium/light",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "initial-axe assertions completed"
+    },
+    {
+      "id": "name/chromium/light",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "name assertions completed"
+    },
+    {
+      "id": "theme/chromium/light",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "theme assertions completed"
+    },
+    {
+      "id": "contain/chromium/light",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "contain assertions completed"
+    },
+    {
+      "id": "return/chromium/light",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "return assertions completed"
+    },
+    {
+      "id": "confirm/chromium/light",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "confirm assertions completed"
+    },
+    {
+      "id": "fallback/chromium/light",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "fallback assertions completed"
+    },
+    {
+      "id": "initial-axe/chromium/dark",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "initial-axe assertions completed"
+    },
+    {
+      "id": "name/chromium/dark",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "name assertions completed"
+    },
+    {
+      "id": "theme/chromium/dark",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "theme assertions completed"
+    },
+    {
+      "id": "contain/chromium/dark",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "contain assertions completed"
+    },
+    {
+      "id": "return/chromium/dark",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "return assertions completed"
+    },
+    {
+      "id": "confirm/chromium/dark",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "confirm assertions completed"
+    },
+    {
+      "id": "fallback/chromium/dark",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "fallback assertions completed"
+    },
+    {
+      "id": "initial-axe/firefox/light",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "initial-axe assertions completed"
+    },
+    {
+      "id": "name/firefox/light",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "name assertions completed"
+    },
+    {
+      "id": "theme/firefox/light",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "theme assertions completed"
+    },
+    {
+      "id": "contain/firefox/light",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "contain assertions completed"
+    },
+    {
+      "id": "return/firefox/light",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "return assertions completed"
+    },
+    {
+      "id": "confirm/firefox/light",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "confirm assertions completed"
+    },
+    {
+      "id": "fallback/firefox/light",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "fallback assertions completed"
+    },
+    {
+      "id": "initial-axe/firefox/dark",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "initial-axe assertions completed"
+    },
+    {
+      "id": "name/firefox/dark",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "name assertions completed"
+    },
+    {
+      "id": "theme/firefox/dark",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "theme assertions completed"
+    },
+    {
+      "id": "contain/firefox/dark",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "contain assertions completed"
+    },
+    {
+      "id": "return/firefox/dark",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "return assertions completed"
+    },
+    {
+      "id": "confirm/firefox/dark",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "confirm assertions completed"
+    },
+    {
+      "id": "fallback/firefox/dark",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "fallback assertions completed"
+    },
+    {
+      "id": "initial-axe/webkit/light",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "initial-axe assertions completed"
+    },
+    {
+      "id": "name/webkit/light",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "name assertions completed"
+    },
+    {
+      "id": "theme/webkit/light",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "theme assertions completed"
+    },
+    {
+      "id": "contain/webkit/light",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "contain assertions completed"
+    },
+    {
+      "id": "return/webkit/light",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "return assertions completed"
+    },
+    {
+      "id": "confirm/webkit/light",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "confirm assertions completed"
+    },
+    {
+      "id": "fallback/webkit/light",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "fallback assertions completed"
+    },
+    {
+      "id": "initial-axe/webkit/dark",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "initial-axe assertions completed"
+    },
+    {
+      "id": "name/webkit/dark",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "name assertions completed"
+    },
+    {
+      "id": "theme/webkit/dark",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "theme assertions completed"
+    },
+    {
+      "id": "contain/webkit/dark",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "contain assertions completed"
+    },
+    {
+      "id": "return/webkit/dark",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "return assertions completed"
+    },
+    {
+      "id": "confirm/webkit/dark",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "confirm assertions completed"
+    },
+    {
+      "id": "fallback/webkit/dark",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "fallback assertions completed"
+    },
+    {
+      "id": "restore/chromium/default",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "restore assertions completed"
+    },
+    {
+      "id": "retry/bun/none",
+      "runtime": "1.4.5",
+      "status": "pass",
+      "outcome": "retry assertions completed"
+    },
+    {
+      "id": "index/chromium/light",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "index assertions completed"
+    },
+    {
+      "id": "index/chromium/dark",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "index assertions completed"
+    },
+    {
+      "id": "studio/chromium/light",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "studio assertions completed"
+    },
+    {
+      "id": "studio/chromium/dark",
+      "runtime": "160.0.8195.19",
+      "status": "pass",
+      "outcome": "studio assertions completed"
+    },
+    {
+      "id": "index/firefox/light",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "index assertions completed"
+    },
+    {
+      "id": "index/firefox/dark",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "index assertions completed"
+    },
+    {
+      "id": "studio/firefox/light",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "studio assertions completed"
+    },
+    {
+      "id": "studio/firefox/dark",
+      "runtime": "162.0",
+      "status": "pass",
+      "outcome": "studio assertions completed"
+    },
+    {
+      "id": "index/webkit/light",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "index assertions completed"
+    },
+    {
+      "id": "index/webkit/dark",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "index assertions completed"
+    },
+    {
+      "id": "studio/webkit/light",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "studio assertions completed"
+    },
+    {
+      "id": "studio/webkit/dark",
+      "runtime": "27.2",
+      "status": "pass",
+      "outcome": "studio assertions completed"
+    }
+  ],
+  "code": 0
+}

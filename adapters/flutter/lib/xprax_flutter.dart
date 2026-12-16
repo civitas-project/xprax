@@ -15,6 +15,13 @@ Map<String, Object> parseCatalog(String source, {double rem = 16}) {
 }
 
 Object _parse(String name, Object? token, double rem) {
+  if (name.split('.').any((part) =>
+      part.isEmpty ||
+      part.startsWith(r'$') ||
+      part.contains('{') ||
+      part.contains('}'))) {
+    throw FormatException('Invalid token path: $name');
+  }
   switch (token) {
     case {'type': 'color', 'value': [num r, num g, num b]}:
       if ([r, g, b].every((c) => c >= 0 && c <= 1)) {

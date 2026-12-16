@@ -31,8 +31,11 @@ test("MCP stdio serves live CLI context and validates tool calls", async () => {
 					capabilities: {},
 					clientInfo: { name: "test", version: "1" },
 				})
-			).result.capabilities.tools,
-		).toEqual({});
+			).result,
+		).toMatchObject({
+			capabilities: { tools: {} },
+			serverInfo: { version: (await Bun.file("package.json").json()).version },
+		});
 		server.stdin.write(
 			'{"jsonrpc":"2.0","method":"notifications/initialized"}\n',
 		);

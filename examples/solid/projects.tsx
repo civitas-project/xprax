@@ -72,18 +72,14 @@ export function Projects(props: {
 			project = parse(backup ? area.value : localStorage.getItem(key));
 		} catch {
 			if (backup) {
+				setStatus("");
 				setInvalid(true);
 				area.focus();
-			}
-			setStatus(
-				backup
-					? "Cadangan JSON tidak valid."
-					: "Simpanan tidak tersedia atau rusak.",
-			);
+			} else setStatus("Simpanan tidak tersedia atau rusak.");
 			return;
 		}
 		setError("");
-		setInvalid(false);
+		if (backup) setInvalid(false);
 		setName(project.name);
 		props.restore(project);
 		setStatus(`Dibuka: ${project.name}.`);
@@ -125,12 +121,15 @@ export function Projects(props: {
 					rows={4}
 					spellcheck={false}
 					aria-invalid={invalid() || undefined}
-					aria-describedby="project-status"
+					aria-describedby="backup-error"
 					onInput={() => {
 						setInvalid(false);
 						setStatus("");
 					}}
 				/>
+				<div id="backup-error" role="alert">
+					{invalid() && "Cadangan JSON tidak valid."}
+				</div>
 				<div class="actions">
 					<Button onClick={() => save(true)}>Buat cadangan</Button>
 					<Button onClick={() => open(true)}>Buka cadangan</Button>

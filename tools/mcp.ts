@@ -1,4 +1,5 @@
 import { createInterface } from "node:readline";
+import { version } from "../package.json";
 import {
 	alphaContrast,
 	contrast,
@@ -155,6 +156,7 @@ async function call({ name, arguments: args = {} }: Record<string, unknown>) {
 	if (name !== "dialog_context" || count)
 		return error(-32602, "Unknown tool or invalid arguments");
 	try {
+		// Load rules in a fresh process so their definitions match the files being hashed.
 		const run = Bun.spawnSync([
 			process.execPath,
 			`${import.meta.dir}/cli.ts`,
@@ -179,7 +181,7 @@ function dispatch(method: string, params: unknown = {}) {
 				result: {
 					protocolVersion: "2025-06-18",
 					capabilities: { tools: {} },
-					serverInfo: { name: "xprax", version: "1.0.0" },
+					serverInfo: { name: "xprax", version },
 				},
 			};
 		case "ping":

@@ -35,6 +35,18 @@ for (const engine of engines)
 			);
 			expect(await page.locator(":modal").count()).toBe(0);
 			expect(await page.evaluate("events.length")).toBe(2);
+			await page.evaluate(async (source) => {
+				const { mount } = await import(
+					URL.createObjectURL(new Blob([source], { type: "text/javascript" }))
+				);
+				const dialog = document.querySelector("dialog");
+				mount(dialog, { defaultOpen: true }).dispose();
+				mount(dialog, { defaultOpen: true });
+				await new Promise<void>((resolve) =>
+					dialog?.addEventListener("close", () => resolve(), { once: true }),
+				);
+			}, source);
+			expect(await page.locator(":modal").count()).toBe(1);
 		} finally {
 			await browser.close();
 		}

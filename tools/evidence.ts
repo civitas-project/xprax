@@ -1,15 +1,8 @@
-import {
-	existsSync,
-	mkdirSync,
-	readdirSync,
-	readFileSync,
-	renameSync,
-	writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { context } from "../packages/context";
 import type { Evidence } from "../specification/records";
-import { lockDirectory } from "./lock";
+import { lockDirectory, replaceFile } from "./lock";
 
 function required(
 	id: string,
@@ -158,10 +151,11 @@ export function start(root: string) {
 	}
 }
 export function publish(dir: string, value: unknown) {
-	writeFileSync(`${dir}/run.tmp`, JSON.stringify(value, null, 2), {
-		flag: "wx",
-	});
-	renameSync(`${dir}/run.tmp`, `${dir}/run.json`);
+	replaceFile(
+		`${dir}/run.tmp`,
+		`${dir}/run.json`,
+		JSON.stringify(value, null, 2),
+	);
 }
 export function latest(root: string, inputs: Inputs) {
 	try {
@@ -170,7 +164,8 @@ export function latest(root: string, inputs: Inputs) {
 		if (!run) return gap(inputs.artifact, "no current run");
 		if (!existsSync(file))
 			return gap(inputs.artifact, "pending or interrupted");
-		return assess(JSON.parse(readFileSync(file, "utf8")), run, inputs);
+		const decoder = new TextDecoder("utf-8", { fatal: true });
+		return assess(JSON.parse(decoder.decode(readFileSync(file))), run, inputs);
 	} catch {
 		return gap(inputs.artifact, "invalid evidence");
 	}

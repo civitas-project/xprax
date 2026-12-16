@@ -23,6 +23,11 @@ void main() {
   });
 
   test('rejects unsupported versions and invalid tokens', () {
+    for (final path in ['', 'a..b', r'a.$bad', '{ink}']) {
+      expect(() => parseCatalog('''{"version":1,"tokens":{
+            "$path":{"type":"color","value":[0,0,0]}}}'''),
+          throwsFormatException);
+    }
     expect(
         () => parseCatalog('{"version":2,"tokens":{}}'), throwsFormatException);
     for (final token in [

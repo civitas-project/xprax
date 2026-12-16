@@ -27,7 +27,7 @@ for (const engine of engines)
 			await field.fill("oops");
 			await p.keyboard.press("Enter");
 			expect(await field.getAttribute("aria-invalid")).toBe("true");
-			expect(await p.getByRole("alert").textContent()).toBe(
+			expect(await p.locator("#ink-error").textContent()).toBe(
 				"Masukkan # dan enam digit heksadesimal.",
 			);
 			expect(await p.locator("output").textContent()).toBe("");

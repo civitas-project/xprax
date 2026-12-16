@@ -1,5 +1,11 @@
 import { expect, test } from "bun:test";
-import { mkdtempSync, rmSync } from "node:fs";
+import {
+	mkdirSync,
+	mkdtempSync,
+	readdirSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { assess, cases, latest, publish, start } from "../tools/evidence";
 
@@ -16,6 +22,30 @@ const rows = cases.map(({ id }) => ({
 	runtime: "1",
 }));
 const run = { version: 2, target: "dialog", run: 1, inputs, rows, code: 0 };
+test("failed publication removes staging file and permits retry", () => {
+	const dir = mkdtempSync(`${tmpdir()}/publish-`);
+	try {
+		mkdirSync(`${dir}/run.json`);
+		expect(() => publish(dir, run)).toThrow();
+		expect(readdirSync(dir)).toEqual(["run.json"]);
+		rmSync(`${dir}/run.json`, { recursive: true });
+		publish(dir, run);
+	} finally {
+		rmSync(dir, { recursive: true });
+	}
+});
+test("corrupted UTF-8 cannot supply a passing observation", () => {
+	const root = mkdtempSync(`${tmpdir()}/run-`);
+	try {
+		mkdirSync(`${root}/1`);
+		const bytes = Buffer.from(JSON.stringify(run));
+		bytes[bytes.indexOf("observed")] = 255;
+		writeFileSync(`${root}/1/run.json`, bytes);
+		expect(latest(root, inputs).diagnostic).toBe("invalid evidence");
+	} finally {
+		rmSync(root, { recursive: true });
+	}
+});
 test("requires each host and scenario; pure operation runs once", () => {
 	expect(assess(run, 1, inputs).exit).toBe(0);
 	expect(cases.filter((c) => c.host === "bun")).toHaveLength(1);
