@@ -1,0 +1,8 @@
+bun audit v1.4.5 (a7733435c)
+
+No vulnerabilities found (checked 201 packages) [251.00ms]
+
+21a45876b67227b96c61efcd06c027e9f38df3d5b4320c805a5e1ace7ede51bf  bun.lock
+1.4.5
+v26.13.1
+Flutter 3.50.1 • channel stable • https://github.com/flutter/flutter.git

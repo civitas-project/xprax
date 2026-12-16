@@ -4,7 +4,7 @@ XPRAX adopts selected rules from [SES e131352](https://github.com/dzul-x64/softw
 
 ## Boundaries and ownership
 
-One modular monolith uses `package.json` for version identity, including the MCP handshake. Core exports remain independent of Solid, Flutter and Figma. Adapters consume the resolved catalogue. Release them with the same source revision. The private tarball distributes only Core. The SES frontend and schema-validation decisions remain unresolved. Retain Solid and Ajv based on local browser and schema tests. Panda CSS remains a local choice. No new runtime dependency.
+One modular monolith uses `package.json` for version identity, including the MCP handshake. Core exports remain independent of Solid, Flutter and Figma. Adapters consume the resolved catalogue. Release them with the same source revision. The private tarball distributes only Core. The SES frontend and schema-validation decisions remain unresolved. Solid and Ajv are retained provisionally under [the local selection record](software-selection.md), based on local browser and schema tests, not on an upstream approval. Panda CSS remains a local choice. No new runtime dependency.
 
 `context` returns detached rules and evidence. Sort keys are computed once per row. The CLI distinguishes failure (1) from incomplete or invalid input (2). MCP starts a fresh CLI for each dialog review to avoid stale rule definitions. Agents may propose changes; only local approval may replace a file. Keep project data and credentials out of diagnostics.
 

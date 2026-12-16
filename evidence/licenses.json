@@ -1,7 +1,7 @@
 {
-  "lockSha256": "749ab2fde5993479bce3001514557f65c16b202899ccb3f08b9e98fd01c497dd",
+  "lockSha256": "21a45876b67227b96c61efcd06c027e9f38df3d5b4320c805a5e1ace7ede51bf",
   "counts": {
-    "MIT": 109,
+    "MIT": 110,
     "MIT OR Apache-2.0": 2,
     "Apache-2.0": 6,
     "MPL-2.0": 3,
@@ -190,6 +190,16 @@
       "direct": false,
       "notices": [
         "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@bgotink/kdl/package.json",
+      "name": "@bgotink/kdl",
+      "version": "0.4.2",
+      "license": "MIT",
+      "direct": true,
+      "notices": [
+        "LICENSE.md"
       ]
     },
     {
