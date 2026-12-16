@@ -2,7 +2,8 @@ import { createMemo, createSignal, onMount } from "solid-js";
 import { render } from "solid-js/web";
 import { evaluatePair, suggestInk } from "../../packages/analyzer";
 import { css } from "../../styled-system/css";
-import { Button, ThemeSwitch } from "./controls";
+import { Button, TextField, ThemeSwitch } from "./controls";
+import { Projects } from "./projects";
 import { applyTheme } from "./theme";
 
 const token = (name: string) =>
@@ -56,6 +57,7 @@ function Studio() {
 		setInvalid(!valid);
 		setData(valid ? analyze(text()) : undefined);
 		if (!valid) field.focus();
+		return valid;
 	}
 	function changeTheme(value: boolean) {
 		setDark(value);
@@ -97,26 +99,26 @@ function Studio() {
 							run();
 						}}
 					>
-						<label for="ink">Warna teks</label>
-						<input
-							ref={field}
+						<TextField
+							label="Warna teks"
+							ref={(el) => {
+								field = el;
+							}}
 							id="ink"
-							spellcheck={false}
-							required
 							pattern="#[0-9a-fA-F]{6}"
-							aria-describedby="hint error"
-							aria-invalid={invalid() || undefined}
+							hint="Format HEX, misalnya #336699"
+							error={
+								invalid()
+									? "Masukkan # dan enam digit heksadesimal."
+									: undefined
+							}
 							value={text()}
-							onInput={(e) => {
-								setChoice(e.currentTarget.value);
+							onEdit={(value) => {
+								setChoice(value);
 								setInvalid(false);
 								setData(undefined);
 							}}
 						/>
-						<small id="hint">Format HEX, misalnya #336699</small>
-						<div id="error" role="alert">
-							{invalid() && "Masukkan # dan enam digit heksadesimal."}
-						</div>
 						<div class="actions">
 							<Button type="submit" tone="primary">
 								Uji warna
@@ -157,6 +159,15 @@ function Studio() {
 						)}
 					</form>
 				</section>
+				<Projects
+					current={() =>
+						run() ? { dark: dark(), text: choice() ?? null } : undefined
+					}
+					restore={(project) => {
+						setChoice(project.text ?? undefined);
+						changeTheme(project.dark);
+					}}
+				/>
 				<details>
 					<summary>Cara membaca hasil</summary>
 					<p>

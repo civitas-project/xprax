@@ -1,0 +1,5 @@
+group semantic {
+  alias text "ink"
+  dimension gap 0.5 rem
+}
+color ink 0 0.5 1

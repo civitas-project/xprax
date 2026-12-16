@@ -1,10 +1,13 @@
 import { resolve } from "./tokens";
 
-function luminance(hex: string) {
-	if (!/^#[\da-f]{6}$/i.test(hex))
+function rgb(hex: string) {
+	if (typeof hex !== "string" || !/^#[\da-f]{6}$/i.test(hex))
 		throw new TypeError("Expected opaque #RRGGBB");
+	return [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
+}
+function luminance(bytes: number[]) {
 	return [0.2126, 0.7152, 0.0722].reduce((sum, weight, i) => {
-		const channel = Number.parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255;
+		const channel = bytes[i] / 255;
 		return (
 			sum +
 			weight *
@@ -46,10 +49,60 @@ export function suggestInk(surface: string) {
 		: "#ffffff";
 }
 export function contrast(text: string, surface: string) {
-	const a = luminance(text),
-		b = luminance(surface);
+	return score(luminance(rgb(text)), luminance(rgb(surface)));
+}
+function score(a: number, b: number) {
 	const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 	return { ratio, minimum: 4.5, pass: ratio >= 4.5 };
+}
+export function alphaContrast(text: string, surface: string) {
+	if (typeof text !== "string" || !/^#[\da-f]{8}$/i.test(text))
+		throw TypeError("Expected #RRGGBBAA");
+	const alpha = Number.parseInt(text.slice(7), 16),
+		bg = rgb(surface);
+	const blended = rgb(text.slice(0, 7)).map(
+		(v, i) => (v * alpha + bg[i] * (255 - alpha)) / 255,
+	);
+	return score(luminance(blended), luminance(bg));
+}
+export function gradientContrast(text: string, stops: string[]) {
+	if (!Array.isArray(stops) || stops.length < 2)
+		throw TypeError("Expected at least two stops");
+	const ink = luminance(rgb(text));
+	let lower = Infinity,
+		upper = Infinity,
+		previous = rgb(stops[0]);
+	for (const stop of stops) {
+		const next = rgb(stop);
+		// Each encoded sRGB channel stays between its endpoints; luminance is monotone per channel.
+		const low = luminance(next.map((v, i) => Math.min(v, previous[i])));
+		const high = luminance(next.map((v, i) => Math.max(v, previous[i])));
+		lower = Math.min(
+			lower,
+			score(ink, Math.max(low, Math.min(high, ink))).ratio,
+		);
+		const a = luminance(previous),
+			b = luminance(next);
+		const crosses = ink >= Math.min(a, b) && ink <= Math.max(a, b);
+		upper = Math.min(upper, crosses ? 1 : score(ink, b).ratio);
+		previous = next;
+	}
+	const minimum = 4.5;
+	return {
+		lower,
+		upper,
+		minimum,
+		verdict: lower >= minimum ? "pass" : upper < minimum ? "fail" : "unknown",
+	};
+}
+export function identityPalette(color: string, palette: string[]) {
+	if (!Array.isArray(palette) || !palette.length)
+		throw TypeError("Expected explicit palette");
+	rgb(color);
+	for (const item of palette) rgb(item);
+	return {
+		pass: palette.some((item) => item.toLowerCase() === color.toLowerCase()),
+	};
 }
 
 const registry = {

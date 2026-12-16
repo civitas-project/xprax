@@ -212,30 +212,32 @@ function validated(data: unknown, origins: Origins) {
 	object(data, "root");
 	const ir = group(data);
 	const all = flatten(ir);
-	const types = new Map<string, Kind>();
-	const active = new Set<string>();
-	function visit(path: string): Kind {
-		const cached = types.get(path);
-		if (cached) return cached;
-		const token = all[path];
-		const where = path + location(origins[path]);
-		check(token.type !== "group" && !active.has(path), `alias cycle: ${where}`);
-		active.add(path);
-		let type: Kind;
-		if (token.type === "alias") {
-			check(all[token.value], `missing target ${token.value}: ${where}`);
-			type = visit(token.value);
-			check(
-				!token.declared || token.declared === type,
-				`wrong alias type: ${where}`,
-			);
-		} else type = token.type;
-		active.delete(path);
-		types.set(path, type);
-		return type;
-	}
-	for (const path of Object.keys(all)) visit(path);
+	resolveAll(all, origins);
 	return ir;
+}
+function resolveAll(all: Table, origins: Origins) {
+	for (const first of Object.keys(all)) {
+		let path = first;
+		const chain = new Set<string>();
+		while (true) {
+			const token = all[path];
+			if (token.type !== "alias") break;
+			const where = path + location(origins[path]);
+			check(!chain.has(path), `alias cycle: ${where}`);
+			check(all[token.value], `missing target ${token.value}: ${where}`);
+			chain.add(path);
+			path = token.value;
+		}
+		for (const id of chain) {
+			const alias = all[id];
+			check(
+				alias.type === "alias" &&
+					(!alias.declared || alias.declared === all[path].type),
+				`wrong alias type: ${id}${location(origins[id])}`,
+			);
+			all[id] = all[path];
+		}
+	}
 }
 export function fromDtcg(data: unknown) {
 	return validated(data, {});
@@ -388,6 +390,22 @@ async function fingerprint(source: string) {
 }
 export function hash(projection: ReturnType<typeof project>) {
 	return fingerprint(JSON.stringify(projection));
+}
+export function catalog(format: string, source: string) {
+	check(format === "kdl" || format === "dtcg", "invalid format");
+	const all = flatten(
+		format === "kdl" ? readTokens(source).ir : uniqueDocument(source),
+	);
+	const tokens: Table = Object.create(null);
+	resolveAll(all, {});
+	for (const path of Object.keys(all).sort()) {
+		const item = all[path];
+		if (item.type === "color")
+			tokens[path] = { type: item.type, value: item.value };
+		else if (item.type === "dimension")
+			tokens[path] = { type: item.type, value: item.value, unit: item.unit };
+	}
+	return { version: 1, tokens };
 }
 function uniqueDocument(source: string) {
 	const data: unknown = JSON.parse(source);

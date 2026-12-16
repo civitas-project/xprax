@@ -64,19 +64,18 @@ form {
 	border-radius: inherit;
 }
 input,
+textarea,
 summary {
 	cursor: pointer;
 	font: inherit;
 	accent-color: var(--focus);
 }
-#ink {
+.field {
 	border: 1px solid;
 	border-radius: 0.5rem;
 	background: var(--surface);
 	color: var(--text);
 	padding: 0.65rem 1rem;
-}
-#ink {
 	display: block;
 	width: 100%;
 	margin: 0.4rem 0;
@@ -102,7 +101,7 @@ pre {
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
 }
-#error,
+[role="alert"],
 output.fail {
 	color: var(--danger);
 }

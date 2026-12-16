@@ -1,5 +1,39 @@
 import { type JSX, splitProps } from "solid-js";
 import { button } from "./theme";
+export function TextField(props: {
+	id: string;
+	label: string;
+	hint: string;
+	error?: string;
+	value: string;
+	pattern?: string;
+	ref: (field: HTMLInputElement) => void;
+	onEdit: (value: string) => void;
+}) {
+	const hint = `${props.id}-hint`,
+		error = `${props.id}-error`;
+	return (
+		<>
+			<label for={props.id}>{props.label}</label>
+			<input
+				class="field"
+				id={props.id}
+				ref={props.ref}
+				required
+				spellcheck={false}
+				pattern={props.pattern}
+				aria-describedby={`${hint} ${error}`}
+				aria-invalid={props.error ? true : undefined}
+				value={props.value}
+				onInput={(e) => props.onEdit(e.currentTarget.value)}
+			/>
+			<small id={hint}>{props.hint}</small>
+			<div id={error} role="alert">
+				{props.error}
+			</div>
+		</>
+	);
+}
 
 type Props = Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "class"> & {
 	tone?: "primary" | "plain" | "danger";

@@ -1,4 +1,6 @@
-# XPRAX 0.4
+# XPRAX 0.5.0-experimental.1
+
+[Core-first evidence](evidence/core-first/): 55 Bun tests, 642 assertions, qualification 12/12. Flutter 3.50.1: 3 tests passed. Core 266,948 bytes vs M38 264,819. Median cold/warm checks 264.43/0.167 ms vs 260.62/0.170 ms. Figma generator tested with a simulated API only. M62 and stable release remain open.
 
 ## Post-M38 · 0.4.0-experimental.2
 
