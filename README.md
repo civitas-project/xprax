@@ -2,6 +2,25 @@
 
 Open [Solid Dialog](artifacts/solid/index.html) or [Solid Studio](artifacts/solid/XPRAX_Studio.html) offline. `bun run solid` rebuilds both from `examples/solid/` with PandaCSS and Vite. The build uses Node 26.13.1 to execute `tools/solid.ts`. See `PROGRESS.md` for evaluation and compatibility limits.
 
+## Dokumentasi
+
+| Dokumen | Isi |
+|---|---|
+| [agent.md](docs/agent.md) | Integrasi MCP baca-saja untuk agen, termasuk OpenCode. |
+| [analyzer.md](docs/analyzer.md) | Kontrak analyzer dan pemeriksaan deterministik. |
+| [advanced-analyzer.md](docs/advanced-analyzer.md) | Komposisi alpha, batas gradient, dan proposal MCP. |
+| [confirmation.md](docs/confirmation.md) | Profil konfirmasi C01–C08 dan relasi CONF-01 sampai CONF-05. |
+| [context.md](docs/context.md) | Konteks aturan dan bukti melalui CLI. |
+| [evaluation.md](docs/evaluation.md) | Benchmark, inventaris lisensi, dan evaluasi standar. |
+| [evidence.md](docs/evidence.md) | Format evidence v2 dan aturan qualification. |
+| [interchange.md](docs/interchange.md) | KDL, DTCG, dan pertukaran token. |
+| [portable.md](docs/portable.md) | Evaluator kontras portabel JavaScript dan Python. |
+| [projects.md](docs/projects.md) | Proyek Studio offline, penyimpanan, dan backup. |
+| [qualification.md](docs/qualification.md) | Batas qualification dan cara mereproduksinya. |
+| [ses.md](docs/ses.md) | Keputusan engineering dan verifikasi SES. |
+| [software-selection.md](docs/software-selection.md) | Catatan pemilihan software lokal dan gate SES. |
+| [tokens.md](docs/tokens.md) | Kontrak tema dan token DTCG. |
+
 ## Studio
 
 Enter `#777777` on the light theme and select **Uji warna**. Select **Gunakan #000000** to apply the higher-contrast black or white alternative. **Pulihkan** restores the theme default. **Konteks agen → Unduh JSON** exports the tested pair. Editing clears the result and download. See [OpenCode MCP](docs/agent.md) for direct agent access.
@@ -25,6 +44,38 @@ bun tools/cli.ts context dialog
 
 Node also probes Core portability. Playwright runs under Bun. Open `artifacts/solid/index.html` after building; append `?theme=dark` for dark mode. The root `artifacts/index.html` is a frozen benchmark fixture.
 
+## Core API
+
+| Ekspor | Kegunaan |
+|---|---|
+| [`xprax/dialog`](#dialog) | Memasang dialog native secara headless. |
+| [`xprax/tokens`](docs/tokens.md) | Me-resolve tema menjadi aturan CSS `:root`. |
+| [`xprax/operation`](#dialog) | Penjaga attempt konfirmasi yang dipakai simulasi Dialog. |
+| [`xprax/context`](docs/context.md) | Mengambil aturan dan bukti yang terpilih. |
+| [`xprax/analyzer`](docs/analyzer.md) | Menghitung kontras teks dan menyarankan warna tinta. |
+
+```ts
+import {mount} from "xprax/dialog";
+import {resolve} from "xprax/tokens";
+import {operation} from "xprax/operation";
+import {context} from "xprax/context";
+import {contrast, suggestInk} from "xprax/analyzer";
+```
+
+## CLI
+
+```sh
+bun tools/cli.ts context dialog
+bun tools/cli.ts check dialog
+bun tools/cli.ts report dialog
+bun tools/cli.ts check confirmation
+bun tools/cli.ts check text-contrast
+bun tools/catalog.ts kdl < fixtures/platform.kdl
+bun tools/catalog.ts dtcg < fixtures/platform.kdl
+```
+
+Exit `1` berarti kegagalan, `2` berarti bukti atau input belum lengkap atau tidak valid.
+
 ## Integration
 
 `bun run core` builds the five JS exports and declarations without the demos. Full checks need Node, Playwright browsers and Python 3. See [current evidence](docs/evidence.md), [KDL and tokens](docs/interchange.md), [portable checks](docs/portable.md) and [qualification](docs/qualification.md).
@@ -34,6 +85,8 @@ Run `bun pm pack --destination "$(mktemp -d)"` after building. Install the resul
 See [offline projects](docs/projects.md), [confirmation profile](docs/confirmation.md), [contrast and MCP proposals](docs/advanced-analyzer.md), and [Flutter](adapters/flutter/README.md). Export resolved values with `bun tools/catalog.ts kdl < fixtures/platform.kdl` or use `dtcg` for JSON. The CLI accepts up to 1 MiB of UTF-8. Catalog v1 discards descriptions and alias relationships. Keep original documents for edits.
 
 For Figma Desktop, create a development plugin for Figma Design without UI. Keep the generated manifest and replace its main JS file with output from `bun tools/figma.ts fixtures/platform.kdl 18`. The last argument is pixels per rem. Run once in a disposable document. Each run creates a new XPRAX collection. Verify `semantic/gap` equals 9 and `semantic/text` matches `ink` (RGB 0, 0.5, 1). Record host version and observed values before stable release.
+
+## Dialog
 
 Mount `mount(dialog, options)` from `xprax/dialog` on a connected, initially closed native dialog after rendering. Use a labelled heading, short description, live feedback and action footer as in the example. Put Cancel first. Bind triggers to `request(true)` and dismiss buttons to `request(false)`. Backdrop does nothing. Escape requests close. For uncontrolled mode use `defaultOpen`; for controlled mode supply `open` and accept `onOpenChange(next, reason)` with `update(next)` or veto by not updating. Native close is reconciled on its queued event. Supply a focusable fallback heading. Call `dispose()` before removing markup. Use one owner; do not mutate `open` attributes. Tab wrap covers ordinary light-DOM controls in document order, not shadow trees or positive tabindex.
 
