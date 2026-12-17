@@ -1,0 +1,3 @@
+$ panda codegen && tsc --noEmit && biome check packages tests tools examples interchange specification panda.config.ts
+codegen: wrote 74 files to /home/da578/Documents/Projects/TypeScript/xprax/styled-system
+Checked 64 files in 254ms. No fixes applied.

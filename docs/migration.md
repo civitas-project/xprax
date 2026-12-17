@@ -10,23 +10,28 @@ Panduan ini untuk proyek yang memakai XPRAX Core atau evidence dari 0.4.x. Kelim
 
 ## Upgrade paket
 
-Buat paket dari sumber yang sudah dibangun, lalu pasang di proyek konsumen:
+### Di workspace XPRAX
+
+Buat paket dari sumber yang sudah dibangun dan jalankan gate:
 
 ```sh
 bun run build
 bun pm pack --destination "$(mktemp -d)"
-bun add /absolute/path/to/xprax-0.5.0-experimental.2.tgz
-```
-
-Tarball tidak disimpan di repo; README menjelaskan alur ini. Setelah upgrade:
-
-```sh
-bun run build
 bun run qualify
 bun tools/cli.ts check dialog
 ```
 
-`check dialog` harus exit `0` terhadap evidence current yang baru. Rebuild dan ulangi qualification setiap kali paket berubah ([README](../README.md)).
+`check dialog` harus exit `0` terhadap evidence current yang baru. Rebuild dan ulangi qualification setiap kali paket berubah ([README](../README.md)). Tarball tidak disimpan di repo.
+
+### Di proyek konsumen
+
+Pasang tarball hasil pack di proyek konsumen, lalu jalankan build dan tes proyek itu sendiri:
+
+```sh
+bun add /absolute/path/to/xprax-0.5.0-experimental.2.tgz
+```
+
+Proyek konsumen tidak memuat `tools/`, `tests/` atau script workspace XPRAX; perintah qualification dan CLI hanya tersedia di workspace XPRAX. Kelima ekspor tetap `xprax/dialog`, `xprax/tokens`, `xprax/operation`, `xprax/context` dan `xprax/analyzer`.
 
 ## Evidence v1 ke v2
 

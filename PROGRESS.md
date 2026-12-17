@@ -8,7 +8,7 @@
 
 - [x] M67: README memuat indeks dokumentasi, tabel lima ekspor Core dan contoh CLI; tautan lokal diverifikasi.
 - [x] M68: [migration.md](docs/migration.md) mencakup upgrade paket, evidence v1 ke v2, HTML lama ke Solid, dokumen token dan rollback; [CHANGELOG.md](CHANGELOG.md) merangkum empat versi.
-- [x] M69: Build ulang, `bun run qualify` (12 tes, Chromium/Firefox/WebKit) dan `bun test` (70 lulus, 831 assertions) dijalankan dua kali; bukti di [evidence/m67-m70](evidence/m67-m70/). Satu timeout WebKit sempat muncul saat mesin berbeban dan lulus saat diulang.
+- [x] M69: Build ulang dan `bun run qualify` (12 tes, Chromium/Firefox/WebKit). `bun test` lulus 70 tes (831 assertions) pada dua run penuh; satu run sebelumnya timeout di `solid webkit dark` saat mesin berbeban, lalu lulus terisolasi. Bukti di [evidence/m67-m70](evidence/m67-m70/).
 - [x] M70: Tarball `0.5.0-experimental.2` berisi 13 file tanpa sumber, tes atau bukti yang bocor; probe lima ekspor lulus di Bun dan Node, `tsc` strict NodeNext bersih, dan checksum `artifacts/` cocok.
 
 M62 (Figma Desktop) dan rilis stabil tetap terbuka. Tidak ada version bump.

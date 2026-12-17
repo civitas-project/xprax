@@ -71,9 +71,9 @@ bun tools/cli.ts context dialog
 bun tools/cli.ts check dialog
 bun tools/cli.ts report dialog
 bun tools/cli.ts check confirmation
-bun tools/cli.ts check text-contrast
+bun tools/cli.ts check text-contrast fixtures/pair.json
 bun tools/catalog.ts kdl < fixtures/platform.kdl
-bun tools/catalog.ts dtcg < fixtures/platform.kdl
+bun tools/catalog.ts dtcg < themes/light.json
 ```
 
 Exit `1` berarti kegagalan, `2` berarti bukti atau input belum lengkap atau tidak valid.

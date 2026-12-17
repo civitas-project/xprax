@@ -1,13 +1,20 @@
 [
   ["build", "bun run build", 0],
   ["qualify", "bun run qualify", 0],
-  ["test", "bun test", 0],
+  ["test", "bun test (logs/03-test.log)", 0],
+  ["test-repeat", "bun test (logs/03b-test.log)", 0],
+  ["webkit-isolated", "bun test tests/example.test.ts -t \"solid webkit dark\"", 0],
   ["confirmation", "bun tools/cli.ts check confirmation", 0],
+  ["context-dialog", "bun tools/cli.ts context dialog", 0],
+  ["context-test", "bun test tests/context.test.ts", 0],
   ["pack", "bun pm pack --destination /tmp/opencode/xprax-pack", 0],
   ["package-contents", "required, forbidden and version check on tar listing", 0],
   ["consumer-add", "bun add /tmp/opencode/xprax-pack/xprax-0.5.0-experimental.2.tgz --ignore-scripts", 0],
   ["consumer-bun", "bun check.mts", 0],
   ["consumer-node", "node check.mts", 0],
   ["consumer-tsc", "tsc --ignoreConfig --strict --noEmit --module NodeNext --target es2023 check.mts", 0],
-  ["checksums", "sha256sum -c SHA256SUMS.txt in artifacts and artifacts/solid", 0]
+  ["package-verify", "bash evidence/m67-m70/package/verify.sh", 0],
+  ["checksums", "sha256sum -c SHA256SUMS.txt in artifacts and artifacts/solid", 0],
+  ["links", "python3 check-links.py (root, docs, adapter READMEs)", 0],
+  ["final-check", "bun run check", 0]
 ]

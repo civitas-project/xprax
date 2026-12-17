@@ -1,2 +1,3 @@
-OK
-OK
+bun: OK
+node: OK
+tsc: OK
