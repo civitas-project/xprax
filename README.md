@@ -14,6 +14,8 @@ Open [Solid Dialog](artifacts/solid/index.html) or [Solid Studio](artifacts/soli
 | [evaluation.md](docs/evaluation.md) | Benchmark, inventaris lisensi, dan evaluasi standar. |
 | [evidence.md](docs/evidence.md) | Format evidence v2 dan aturan qualification. |
 | [interchange.md](docs/interchange.md) | KDL, DTCG, dan pertukaran token. |
+| [migration.md](docs/migration.md) | Langkah upgrade paket, evidence, HTML, dan token ke 0.5.0. |
+| [CHANGELOG.md](CHANGELOG.md) | Ringkasan perubahan per versi. |
 | [portable.md](docs/portable.md) | Evaluator kontras portabel JavaScript dan Python. |
 | [projects.md](docs/projects.md) | Proyek Studio offline, penyimpanan, dan backup. |
 | [qualification.md](docs/qualification.md) | Batas qualification dan cara mereproduksinya. |
