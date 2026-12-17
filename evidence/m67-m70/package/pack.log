@@ -1,0 +1,23 @@
+bun pack v1.4.5 (a7733435c)
+
+packed 1.76KB package.json
+packed 8.13KB README.md
+packed 5.22KB THIRD_PARTY_NOTICES.md
+packed 6.33KB dist/analyzer.js
+packed 182.11KB dist/context.js
+packed 1.64KB dist/dialog.js
+packed 282B dist/operation.js
+packed 1.40KB dist/packages/analyzer.d.ts
+packed 1.63KB dist/packages/context.d.ts
+packed 412B dist/packages/dialog.d.ts
+packed 163B dist/packages/operation.d.ts
+packed 57B dist/packages/tokens.d.ts
+packed 2.45KB dist/tokens.js
+
+/tmp/opencode/xprax-pack/xprax-0.5.0-experimental.2.tgz
+
+Total files: 13
+Shasum: 0325b3b9bbc66ddc3bec900c536502b657a34920
+Integrity: sha512-O7SX6YwHR6Abg[...]dcN3HfuST7wNQ==
+Unpacked size: 211.58KB
+Packed size: 56.21KB

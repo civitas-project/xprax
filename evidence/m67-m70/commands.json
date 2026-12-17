@@ -2,5 +2,12 @@
   ["build", "bun run build", 0],
   ["qualify", "bun run qualify", 0],
   ["test", "bun test", 0],
-  ["confirmation", "bun tools/cli.ts check confirmation", 0]
+  ["confirmation", "bun tools/cli.ts check confirmation", 0],
+  ["pack", "bun pm pack --destination /tmp/opencode/xprax-pack", 0],
+  ["package-contents", "required, forbidden and version check on tar listing", 0],
+  ["consumer-add", "bun add /tmp/opencode/xprax-pack/xprax-0.5.0-experimental.2.tgz --ignore-scripts", 0],
+  ["consumer-bun", "bun check.mts", 0],
+  ["consumer-node", "node check.mts", 0],
+  ["consumer-tsc", "tsc --ignoreConfig --strict --noEmit --module NodeNext --target es2023 check.mts", 0],
+  ["checksums", "sha256sum -c SHA256SUMS.txt in artifacts and artifacts/solid", 0]
 ]
