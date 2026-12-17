@@ -1,0 +1,49 @@
+bun test v1.4.5 (a7733435c)
+
+tests/studio-dev.test.ts:
+11:22:57 AM [vite] (client) page reload App.tsx
+11:22:58 AM [vite] (client) page reload App.tsx
+11:22:58 AM [vite] Internal server error: /tmp/xprax-dev-a4gZsf/App.tsx: Unexpected token (1:6)
+
+> 1 | const = ;
+    |       ^
+  Plugin: solid
+  File: /tmp/xprax-dev-a4gZsf/App.tsx:1:6
+  1  |  const = ;
+     |        ^
+      at constructor (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:369:23)
+      at raise (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:3450:19)
+      at unexpected (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:3470:16)
+      at parseIdentifierName (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:9227:12)
+      at parseIdentifier (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:9205:23)
+      at parseVarId (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10462:21)
+      at parseVarId (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:13749:11)
+      at parseVar (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10443:12)
+      at parseVarStatement (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10289:10)
+      at parseVarStatement (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:13377:31)
+      at parseBlockOrModuleBlockBody (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10376:36)
+      at parseBlockBody (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10369:10)
+      at parseProgram (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:9652:10)
+      at parseTopLevel (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:9642:25)
+      at parse (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:14926:25)
+      at parser (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/parser/index.js:41:28)
+      at normalizeFile (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/transformation/normalize-file.js:51:11)
+      at run (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/transformation/index.js:22:16)
+      at transform (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/transform.js:22:10)
+      at step (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:261:32)
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:273:13)
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:223:11)
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:189:28)
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/gensync-utils/async.js:67:7)
+      at step (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:287:14)
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:273:13)
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:223:11)
+
+cli/tests/studio.test.ts:
+xprax studio: could not open a browser; visit http://127.0.0.1:40261/
+
+ 111 pass
+ 0 fail
+ 1082 expect() calls
+Ran 111 tests across 35 files. [121.46s]
+test exit=0

@@ -2,6 +2,62 @@
 
 Open [Solid Dialog](artifacts/solid/index.html) or [Solid Studio](artifacts/solid/XPRAX_Studio.html) offline. `bun run solid` rebuilds both from `examples/solid/` with PandaCSS and Vite. The build uses Node 26.13.1 to execute `tools/solid.ts`. See `PROGRESS.md` for evaluation and compatibility limits.
 
+## CLI lokal
+
+Pengguna tidak perlu checkout XPRAX. Dari checkout ini, build dan pack CLI sekali (Bun 1.4.5 atau lebih baru):
+
+```sh
+bun cli/build.ts
+(cd cli && bun pm pack --destination /tmp/xprax-cli)
+bun add -g /tmp/xprax-cli/xprax-cli-0.5.0-experimental.2.tgz
+```
+
+Lalu masuk ke proyek apa pun dan jalankan dua perintah pertama:
+
+```sh
+xprax --version
+xprax check .
+```
+
+Contoh nyata dengan satu `index.html` berisi teks 16px `#777777` di atas `#ffffff`:
+
+```text
+xprax check · static · /tmp/project
+
+web web:. · FAIL · 1 checked
+  FAIL web.text-contrast index.html:3:78
+       #777777 on #ffffff = 4.48:1 < 4.5:1
+       Text #777777 on #ffffff has contrast 4.48:1, below 4.5:1.
+       Use #767676 (4.54:1) for this text and re-run xprax check.
+
+1 finding(s), 0 gap(s), exit 1
+```
+
+Hanya warna teks yang diubah menjadi `#767676`: perintah yang sama keluar `0`.
+
+```text
+xprax check · static · /tmp/project
+
+web web:. · PASS · 1 checked
+
+0 finding(s), 0 gap(s), exit 0
+```
+
+Output ringkas di TTY, satu dokumen JSON saat dipipe, atau `--format json|ndjson`. Exit `0` lulus, `1` temuan terverifikasi (gap tetap dilaporkan), `2` input tidak valid, target tidak didukung atau bukti belum lengkap. Perintah lain: `inspect`, `fix`, `studio`, `mcp`, `init`, `capabilities`.
+
+Input yang didukung: HTML dengan style inline literal atau CSS lokal (termasuk custom property), proyek Flutter dengan `pubspec.yaml`, dan `xprax.json` dari `xprax init`. Pemeriksaan berjalan lokal tanpa unggahan, tidak menjalankan script proyek, tidak memasang dependensi dan tidak menulis di proyek. Media query, pseudo-class, layout browser dan state runtime tidak dievaluasi; alpha, gradient dan nilai tak terselesaikan dilaporkan sebagai gap, bukan ditebak. Rincian di [cli.md](docs/cli.md); pola Flutter di [flutter-static.md](docs/flutter-static.md); upgrade di [migration.md](docs/migration.md).
+
+### Studio maintainer
+
+```sh
+bun install --frozen-lockfile
+bun run studio
+bun run studio -- --no-open
+bun run studio -- path/to/project
+```
+
+`bun run studio` menjalankan `panda codegen`, `panda cssgen`, lalu Vite pada `studio/` dengan plugin Solid dan middleware yang memanggil `createStudioApi` yang sama dengan `xprax studio` (endpoint sama, bukan salinan server): HMR, source map, dan overlay error kompilasi. Argumen path memilih proyek yang diperiksa (default direktori saat ini). Studio terpasang tersedia lewat `xprax studio`; keduanya menyajikan UI yang sama.
+
 ## Dokumentasi
 
 | Dokumen | Isi |
@@ -9,10 +65,12 @@ Open [Solid Dialog](artifacts/solid/index.html) or [Solid Studio](artifacts/soli
 | [agent.md](docs/agent.md) | Integrasi MCP baca-saja untuk agen, termasuk OpenCode. |
 | [analyzer.md](docs/analyzer.md) | Kontrak analyzer dan pemeriksaan deterministik. |
 | [advanced-analyzer.md](docs/advanced-analyzer.md) | Komposisi alpha, batas gradient, dan proposal MCP. |
+| [cli.md](docs/cli.md) | Paket CLI lokal: perintah, format, Studio, MCP, repair, privasi dan batas. |
 | [confirmation.md](docs/confirmation.md) | Profil konfirmasi C01–C08 dan relasi CONF-01 sampai CONF-05. |
 | [context.md](docs/context.md) | Konteks aturan dan bukti melalui CLI. |
 | [evaluation.md](docs/evaluation.md) | Benchmark, inventaris lisensi, dan evaluasi standar. |
 | [evidence.md](docs/evidence.md) | Format evidence v2 dan aturan qualification. |
+| [flutter-static.md](docs/flutter-static.md) | Pola widget Dart yang didukung dan batas ekstraksi statis. |
 | [interchange.md](docs/interchange.md) | KDL, DTCG, dan pertukaran token. |
 | [migration.md](docs/migration.md) | Langkah upgrade paket, evidence, HTML, dan token ke 0.5.0. |
 | [CHANGELOG.md](CHANGELOG.md) | Ringkasan perubahan per versi. |
@@ -25,7 +83,7 @@ Open [Solid Dialog](artifacts/solid/index.html) or [Solid Studio](artifacts/soli
 
 ## Studio
 
-Enter `#777777` on the light theme and select **Uji warna**. Select **Gunakan #000000** to apply the higher-contrast black or white alternative. **Pulihkan** restores the theme default. **Konteks agen → Unduh JSON** exports the tested pair. Editing clears the result and download. See [OpenCode MCP](docs/agent.md) for direct agent access.
+Satu Studio ada di `studio/` dengan dua tab. **Proyek** menampilkan root, scope, proyek, ringkasan, temuan (rule, lokasi, rasio, pesan, verifikasi), gap, batasan dan status rescan, dengan pembaruan SSE dan tombol Rescan. **Kontras** berisi editor teks/latar: masukkan `#777777` pada tema terang lalu pilih **Uji warna**. Pilih **Gunakan #000000** untuk menerapkan alternatif hitam atau putih dengan kontras lebih tinggi. **Pulihkan** mengembalikan warna bawaan tema. **Konteks agen → Unduh JSON** mengekspor pasangan yang diuji; mengedit input menghapus hasil dan unduhan. `bun run studio` adalah dev harness Vite untuk UI yang sama; `xprax studio` menyajikannya dari CLI terpasang. See [OpenCode MCP](docs/agent.md) for direct agent access.
 
 `contrast(text, surface)` from `xprax/analyzer` accepts two opaque `#RRGGBB` colors and checks normal text against WCAG 2.2 SC 1.4.3 before rounding. `suggestInk(surface)` returns black or white.
 

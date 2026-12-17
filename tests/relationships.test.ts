@@ -24,3 +24,17 @@ test("five isolated defects map to their relationship rules", async () => {
 	}
 	expect(analyse(model, [], true, "empty").length).toBeGreaterThan(0);
 });
+test("a missing middle observation stays CONF-02", async () => {
+	const { analyse } = await import("../interchange/relationships");
+	const rows = oracle.filter((_, index) => index !== 1);
+	const findings = analyse(model, rows, true, "control");
+	expect(findings.map((f) => String(f.rule))).toEqual(["CONF-02"]);
+	expect(findings[0].kind).toBe("incomplete");
+});
+test("repeated steps are compared in order", async () => {
+	const { analyse } = await import("../interchange/relationships");
+	const rows = structuredClone(oracle);
+	rows[3][6] = 2;
+	const findings = analyse(model, rows, true, "control");
+	expect(findings.map((f) => String(f.rule))).toEqual(["CONF-03"]);
+});

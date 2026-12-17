@@ -1,0 +1,21 @@
+{
+	"name": "@xprax/cli",
+	"version": "0.5.0-experimental.2",
+	"description": "Local XPRAX command line: static Web and Flutter checks, Studio, MCP and guarded repair.",
+	"private": true,
+	"type": "module",
+	"bin": {
+		"xprax": "./dist/xprax.js"
+	},
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"engines": {
+		"bun": ">=1.4.5"
+	},
+	"scripts": {
+		"build": "bun build.ts",
+		"pack": "bun pm pack"
+	}
+}

@@ -1,0 +1,58 @@
+{
+	"assignment": "XPRAX_M79-M88_SubQ_Savant_1.4.md",
+	"baselineRevision": "a663c97853a7ee19890181a703b2ea77c89660ff",
+	"finalRevision": "working tree on a663c97; no commits, pushes or publication per the assignment",
+	"trackedDiffSha256": "bbc425eadfd929f7c8e1653057cc40354f14346d0fbb5d1006c55ee767877466",
+	"toolchain": {
+		"bun": "1.4.5",
+		"node": "v26.13.1",
+		"typescript": "7.0.2",
+		"flutter": "3.50.1",
+		"playwright": "1.66.0"
+	},
+	"package": {
+		"name": "@xprax/cli",
+		"version": "0.5.0-experimental.2",
+		"tarballSha256": "6f0cd515db4a965787399d03ec03f7f77ced5c4273b4d41b516f98f6ab89c2b9",
+		"contents": [
+			"README.md",
+			"dist/xprax.js",
+			"dist/assets/app.css",
+			"dist/assets/app.js",
+			"dist/assets/index.html",
+			"package.json"
+		]
+	},
+	"outcomes": {
+		"M79": "PASS",
+		"M80": "PASS",
+		"M81": "PASS",
+		"M82": "PASS",
+		"M83": "PASS",
+		"M84": "PASS",
+		"M85": "PASS",
+		"M86": "PASS",
+		"M87": "PASS",
+		"M88": "PASS"
+	},
+	"evidence": {
+		"commands": "commands.json",
+		"workflow": "logs/04-workflow.log",
+		"finalGate": "logs/05-final.log",
+		"tests": "logs/07-test-final.log",
+		"resources": "resources.json"
+	},
+	"limitations": [
+		"Studio UI click-through in a real browser was not run in this headless environment; HTTP endpoints, SSE rescan and the Vite dev server with HMR were verified.",
+		"Static Web checks do not evaluate browser layout, media queries, pseudo-classes or runtime state; alpha colors and gradients are gaps, never guesses.",
+		"Flutter static extraction supports the documented constant Text/TextStyle pattern only; widget-host evidence still comes from adapters/flutter tests.",
+		"M62 Figma Desktop verification remains blocked because the host is unavailable; no stable release is claimed.",
+		"No standalone runtime-free binary is built or claimed."
+	],
+	"deferred": [
+		"Public adapter SDK",
+		"npm or registry publication",
+		"Remote service integration",
+		"Empirical effectiveness claims"
+	]
+}

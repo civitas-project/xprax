@@ -9,6 +9,21 @@ const cases = {
 	"CONF-04": ["C04", "C05", "C06"],
 	"CONF-05": ["C08"],
 };
+type Row = unknown[];
+/** Rows are [case, element id, action, visible, state, attempt, effect count, feedback]. */
+function comparable(row: Row | undefined) {
+	return Array.isArray(row) && row.length === 8 && typeof row[0] === "string";
+}
+function group(rows: Row[]) {
+	const map = new Map<string, Row[]>();
+	for (const row of rows) {
+		if (!Array.isArray(row) || typeof row[0] !== "string") continue;
+		const list = map.get(row[0]) ?? [];
+		list.push(row);
+		map.set(row[0], list);
+	}
+	return map;
+}
 export function analyse(
 	model: typeof atlas,
 	rows: unknown[][],
@@ -29,27 +44,46 @@ export function analyse(
 			feedback.operation === id ? null : [feedback.id, feedback.operation],
 		"CONF-05": null,
 	};
+	const actual = group(Array.isArray(rows) ? rows : []);
+	const expected = group(oracle as Row[]);
 	const findings = [];
 	for (const rule of Object.keys(cases) as (keyof typeof cases)[]) {
-		const mismatch = oracle.findIndex(
-			(row, i) =>
-				cases[rule].includes(String(row[0])) &&
-				JSON.stringify(row) !== JSON.stringify(rows[i]),
-		);
+		let mismatch:
+			| { actual: Row | undefined; expected: Row | undefined }
+			| undefined;
+		for (const scenario of cases[rule]) {
+			const observed = actual.get(scenario) ?? [];
+			const required = expected.get(scenario) ?? [];
+			for (let i = 0; i < Math.max(observed.length, required.length); i++)
+				if (
+					!comparable(observed[i]) ||
+					JSON.stringify(observed[i]) !== JSON.stringify(required[i])
+				) {
+					mismatch = { actual: observed[i], expected: required[i] };
+					break;
+				}
+			if (mismatch) break;
+		}
 		const path = graph[rule];
-		if (!path && mismatch < 0 && (rule !== "CONF-05" || fallback)) continue;
-		const row = rows[mismatch];
+		if (!path && !mismatch && (rule !== "CONF-05" || fallback)) continue;
+		const row = mismatch?.actual;
+		const kind = path
+			? "predicted"
+			: mismatch
+				? !row || !comparable(row)
+					? "incomplete"
+					: "observed"
+				: "observed";
 		findings.push({
 			rule,
 			version: "1",
-			kind: path
-				? "predicted"
-				: mismatch >= 0 && !row
-					? "incomplete"
-					: "observed",
-			affected: path ?? [id, String(oracle[mismatch]?.[1] ?? trigger.id)],
+			kind,
+			affected: path ?? [id, String(mismatch?.expected?.[1] ?? trigger.id)],
 			expected: confirmationChecks[rule],
-			observed: path ?? row ?? (mismatch < 0 ? "focus lost" : "missing"),
+			observed:
+				path ??
+				row ??
+				(mismatch ? "missing" : rule === "CONF-05" ? "focus lost" : "missing"),
 			path: path ?? cases[rule],
 			severity:
 				rule === "CONF-05"

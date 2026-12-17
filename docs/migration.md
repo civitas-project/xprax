@@ -33,6 +33,19 @@ bun add /absolute/path/to/xprax-0.5.0-experimental.2.tgz
 
 Proyek konsumen tidak memuat `tools/`, `tests/` atau script workspace XPRAX; perintah qualification dan CLI hanya tersedia di workspace XPRAX. Kelima ekspor tetap `xprax/dialog`, `xprax/tokens`, `xprax/operation`, `xprax/context` dan `xprax/analyzer`.
 
+### CLI lokal
+
+`@xprax/cli` adalah paket terpisah dengan bin `xprax`. Core tetap privat dan kelima ekspornya tidak berubah.
+
+```sh
+bun cli/build.ts
+(cd cli && bun pm pack --destination /tmp/xprax-cli)
+bun add -g /tmp/xprax-cli/xprax-cli-0.5.0-experimental.2.tgz
+xprax check .
+```
+
+Hapus dengan `bun remove -g @xprax/cli`. Perintah `bun tools/cli.ts ...` lama tetap bekerja. Lihat [cli.md](cli.md).
+
 ## Evidence v1 ke v2
 
 - Baris v1 tetap historis dan tidak pernah dianggap current; `context` masih dapat membacanya.

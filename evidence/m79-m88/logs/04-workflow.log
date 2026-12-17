@@ -1,0 +1,145 @@
+XPRAX_Studio.html: OK
+index.html: OK
+solid-checksums exit=0
+index.html: OK
+artifacts-checksums exit=0
+bun test v1.4.5 (a7733435c)
+
+tests/studio-dev.test.ts:
+Failed to resolve dependency: solid-js, present in client 'optimizeDeps.include'
+Failed to resolve dependency: solid-js/web, present in client 'optimizeDeps.include'
+Failed to resolve dependency: solid-js/store, present in client 'optimizeDeps.include'
+Failed to resolve dependency: solid-js/html, present in client 'optimizeDeps.include'
+Failed to resolve dependency: solid-js/h, present in client 'optimizeDeps.include'
+10:47:42 AM [vite] (client) page reload App.tsx
+10:47:42 AM [vite] (client) page reload App.tsx
+10:47:42 AM [vite] Internal server error: /tmp/xprax-dev-KjBw83/App.tsx: Unexpected token (1:6)
+
+> 1 | const = ;
+    |       ^
+  Plugin: solid
+  File: /tmp/xprax-dev-KjBw83/App.tsx:1:6
+  1  |  const = ;
+     |        ^
+      at constructor (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:369:23)
+      at raise (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:3450:19)
+      at unexpected (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:3470:16)
+      at parseIdentifierName (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:9227:12)
+      at parseIdentifier (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:9205:23)
+      at parseVarId (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10462:21)
+      at parseVarId (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:13749:11)
+      at parseVar (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10443:12)
+      at parseVarStatement (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10289:10)
+      at parseVarStatement (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:13377:31)
+      at parseBlockOrModuleBlockBody (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10376:36)
+      at parseBlockBody (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10369:10)
+      at parseProgram (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:9652:10)
+      at parseTopLevel (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:9642:25)
+      at parse (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:14926:25)
+      at parser (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/parser/index.js:41:28)
+      at normalizeFile (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/transformation/normalize-file.js:51:11)
+      at run (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/transformation/index.js:22:16)
+      at transform (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/transform.js:22:10)
+      at step (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:261:32)
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:273:13)
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:223:11)
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:189:28)
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/gensync-utils/async.js:67:7)
+      at step (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:287:14)
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:273:13)
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:223:11)
+10:47:42 AM [vite] (client) page reload App.tsx
+
+cli/tests/studio.test.ts:
+xprax studio: could not open a browser; visit http://127.0.0.1:34243/
+
+ 110 pass
+ 0 fail
+ 1077 expect() calls
+Ran 110 tests across 35 files. [127.98s]
+test exit=0
+$ bun tools/qualify.ts && bun tools/cli.ts check dialog
+bun test v1.4.5 (a7733435c)
+
+ 12 pass
+ 0 fail
+ 186 expect() calls
+Ran 12 tests across 3 files. [52.90s]
+complete
+{"exit":0,"gaps":[],"provenance":"XPRAX Core 0.1.0-rc3 artifacts/XPRAX-rc3/01_SPECIFICATION.md sha256:b3cfd21299a682af2bddeecf83a832f6dd0c31fe2621f56a30bddec6cc56a5a3","artifact":"artifacts/solid/index.html:749bb6185fad2fc86e7a1e8b132fb0db1e5c36545a4289e10c176785f5af930f","diagnostic":"complete"}
+qualify exit=0
+{
+  "os": "6.18.68_1",
+  "cpu": "Intel(R) Core(TM) i5-3320M CPU @ 2.60GHz",
+  "bun": "1.4.5",
+  "node": "v26.13.1",
+  "ts": "Version 7.0.2",
+  "browsers": {
+    "chromium": "160.0.8195.19",
+    "firefox": "162.0",
+    "webkit": "27.2"
+  },
+  "lock": "3d07ecd2ca7e33b61b11946047754759f094f27bcf8bf288850b859be5abe979",
+  "probes": [
+    "OK",
+    "OK"
+  ],
+  "strictNodeNext": true,
+  "bytes": 196474,
+  "samples": [
+    {
+      "coldMs": 342.37762999999995,
+      "warmMs": 0.25216508400000004,
+      "peakKiB": 100304
+    },
+    {
+      "coldMs": 332.1605300000001,
+      "warmMs": 0.19839087499999994,
+      "peakKiB": 100304
+    },
+    {
+      "coldMs": 470.8835280000003,
+      "warmMs": 0.20864117699999998,
+      "peakKiB": 100304
+    },
+    {
+      "coldMs": 358.61793000000034,
+      "warmMs": 0.21784074099999998,
+      "peakKiB": 100304
+    },
+    {
+      "coldMs": 339.7694219999994,
+      "warmMs": 0.21224935999999997,
+      "peakKiB": 100304
+    }
+  ]
+}
+measure exit=0
+Resolving dependencies...
+Downloading packages...
+  cupertino_ui 1.1.7 (1.1.8 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.11.1 (1.14.0 available)
+  test_api 0.7.14 (0.7.16 available)
+Got dependencies!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing flutter...                                            
+No issues found! (ran in 23.1s)
+00:00 +0: loading /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/catalog_test.dart
+00:00 +0: /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/catalog_test.dart: generated aliases retain sRGB precision and scale rem
+00:00 +1: /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/catalog_test.dart: px maps directly to logical pixels
+00:00 +2: /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/catalog_test.dart: rejects unsupported versions and invalid tokens
+00:00 +3: /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/atlas_test.dart: (setUpAll)
+00:00 +3: /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/atlas_test.dart: C01-C08 native confirmation matches the shared oracle
+00:04 +4: /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/atlas_test.dart: a doubled effect is detected against the oracle
+00:04 +5: /home/da578/Documents/Projects/TypeScript/xprax/adapters/flutter/test/atlas_test.dart: (tearDownAll)
+00:04 +5: All tests passed!
+flutter exit=0
+{"target":"confirmation","exit":0,"gaps":[],"hosts":[{"host":"chromium","status":"pass"},{"host":"firefox","status":"pass"},{"host":"webkit","status":"pass"},{"host":"flutter","status":"pass"}],"findings":[],"diagnostic":"complete"}
+confirmation exit=0
+bun: OK
+node: OK
+tsc: OK
+package-verify exit=0
+diff-check exit=0

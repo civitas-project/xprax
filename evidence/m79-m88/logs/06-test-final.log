@@ -1,0 +1,32 @@
+bun test v1.4.5 (a7733435c)
+
+tests/studio-dev.test.ts:
+Failed to resolve dependency: solid-js, present in client 'optimizeDeps.include'
+Failed to resolve dependency: solid-js/web, present in client 'optimizeDeps.include'
+Failed to resolve dependency: solid-js/store, present in client 'optimizeDeps.include'
+Failed to resolve dependency: solid-js/html, present in client 'optimizeDeps.include'
+Failed to resolve dependency: solid-js/h, present in client 'optimizeDeps.include'
+10:55:37 AM [vite] (client) page reload App.tsx
+57 | 		expect(
+58 | 			await until(
+59 | 				async () =>
+60 | 					(await fetchText(new URL("App.tsx", studio.url).href)).status === 500,
+61 | 			),
+62 | 		).toBe(true);
+         ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/tests/studio-dev.test.ts:62:5)
+(fail) dev studio serves the Solid entry with HMR and recovers from compile errors [30589.62ms]
+
+cli/tests/studio.test.ts:
+xprax studio: could not open a browser; visit http://127.0.0.1:46447/
+
+ 109 pass
+ 1 fail
+ 1076 expect() calls
+Ran 110 tests across 35 files. [141.67s]
+test exit=1

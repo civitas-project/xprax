@@ -39,8 +39,10 @@
 		"packages/*"
 	],
 	"scripts": {
-		"check": "panda codegen && tsc --noEmit && biome check packages tests tools examples interchange specification panda.config.ts",
+		"check": "panda codegen && tsc --noEmit && biome check packages tests tools examples interchange specification cli/src cli/tests studio cli/build.ts cli/measure.ts panda.config.ts",
 		"solid": "panda codegen && panda cssgen --minify -o styled-system/styles.css && node tools/solid.ts",
+		"studio": "bun tools/studio.ts",
+		"cli": "bun cli/build.ts",
 		"qualify": "bun tools/qualify.ts && bun tools/cli.ts check dialog",
 		"core": "bun build packages/*.ts --minify-syntax --minify-whitespace --outdir dist --target browser && bun --bun tsc -p tsconfig.core.json --emitDeclarationOnly",
 		"build": "bun run core && bun run solid && tsc --emitDeclarationOnly"
@@ -53,6 +55,7 @@
 		"@types/bun": "1.4.5",
 		"ajv": "8.20.0",
 		"axe-core": "4.14.1",
+		"parse5": "7.3.0",
 		"playwright": "1.66.0",
 		"solid-js": "1.9.21",
 		"typescript": "7.0.2",

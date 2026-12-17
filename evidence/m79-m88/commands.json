@@ -1,0 +1,18 @@
+[
+	["install", "bun install --frozen-lockfile", 0],
+	["check", "bun run check", 0],
+	["build", "bun run build", 0],
+	["solid-checksums", "(cd artifacts/solid && sha256sum -c SHA256SUMS.txt)", 0],
+	["artifacts-checksums", "(cd artifacts && sha256sum -c SHA256SUMS.txt)", 0],
+	["test", "bun test (111 tests, 35 files; logs/08-test-final.log)", 0],
+	["qualify", "bun run qualify", 0],
+	["measure", "bun tools/measure.mjs", 0],
+	["flutter", "(cd adapters/flutter && flutter pub get && flutter analyze && flutter test)", 0],
+	["confirmation", "bun tools/cli.ts check confirmation", 0],
+	["package-verify", "bash evidence/m67-m70/package/verify.sh", 0],
+	["diff-check", "git diff --check", 0],
+	["cli-build", "bun cli/build.ts", 0],
+	["cli-pack", "cd cli && bun pm pack --destination /tmp/opencode/xprax-cli-final", 0],
+	["cli-measure", "bun cli/measure.ts (resources.json)", 0],
+	["studio-dev", "bun run studio -- --no-open --port 5197 (dev.html 200, HMR client present; stopped with SIGTERM)", 143]
+]

@@ -1,12 +1,35 @@
-type Counts = { activations?: number; handlers?: number; effects: number };
+type Counts = {
+	activations?: number;
+	handlers?: number;
+	effects: number;
+	attempt?: string;
+};
 export function recommend(before: Counts, after?: Counts) {
-	const cause =
-		before.activations === 1 && before.handlers === 2
+	const counts =
+		before.effects === 2 &&
+		typeof before.activations === "number" &&
+		typeof before.handlers === "number";
+	const cause = !counts
+		? "unknown"
+		: before.activations === 1 && before.handlers === 2
 			? "binding"
 			: before.activations === 2 && before.handlers === 2
 				? "guard"
 				: "unknown";
-	const verified = after?.effects === 1;
+	const comparable =
+		after !== undefined &&
+		typeof before.attempt === "string" &&
+		after.attempt === before.attempt &&
+		after.activations === before.activations &&
+		after.handlers === before.handlers;
+	const verification =
+		after === undefined
+			? "not tested"
+			: !comparable
+				? "not verified: attempt or counts not comparable"
+				: after.effects === 1
+					? "C03 passes after repair"
+					: "C03 still fails";
 	return {
 		observation: "Two effects from one pending confirmation attempt",
 		rule: "CONF-03",
@@ -36,17 +59,14 @@ export function recommend(before: Counts, after?: Counts) {
 					: "Keep both causes open",
 		regressionRisk:
 			"Removing a needed listener could block retry after failure",
-		verification:
-			after === undefined
-				? "not tested"
-				: verified
-					? "C03 passes after repair"
-					: "C03 still fails",
+		verification,
 		before,
 		after: after ?? null,
 		nextCheck:
 			cause === "unknown"
 				? "Count activations and handler invocations in one attempt"
-				: null,
+				: after !== undefined && !comparable
+					? "Repeat the repaired activation in the same pending attempt"
+					: null,
 	};
 }

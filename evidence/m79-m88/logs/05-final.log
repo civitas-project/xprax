@@ -1,0 +1,66 @@
+$ panda codegen && tsc --noEmit && biome check packages tests tools examples interchange specification cli/src cli/tests cli/build.ts cli/measure.ts panda.config.ts
+codegen: wrote 74 files to /home/da578/Documents/Projects/TypeScript/xprax/styled-system
+cli/src/flutter.ts:9:2 lint/correctness/noUnusedImports  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Several of these imports are unused.
+  
+     7 │ 	type Fact,
+     8 │ 	type Gap,
+   > 9 │ 	type Target,
+       │ 	^^^^^^^^^^^
+    10 │ } from "./contract";
+    11 │ 
+  
+  i Unused imports might be the result of an incomplete refactoring.
+  
+  i Unsafe fix: Remove the unused imports.
+  
+      7   7 │     type Fact,
+      8   8 │     type Gap,
+      9     │ - → type·Target,
+     10   9 │   } from "./contract";
+     11  10 │   
+  
+
+Checked 100 files in 286ms. No fixes applied.
+Found 1 warning.
+check exit=0
+bun test v1.4.5 (a7733435c)
+
+tests/studio-dev.test.ts:
+Failed to resolve dependency: solid-js, present in client 'optimizeDeps.include'
+Failed to resolve dependency: solid-js/web, present in client 'optimizeDeps.include'
+Failed to resolve dependency: solid-js/store, present in client 'optimizeDeps.include'
+Failed to resolve dependency: solid-js/html, present in client 'optimizeDeps.include'
+Failed to resolve dependency: solid-js/h, present in client 'optimizeDeps.include'
+10:52:00 AM [vite] (client) page reload App.tsx
+57 | 		expect(
+58 | 			await until(
+59 | 				async () =>
+60 | 					(await fetchText(new URL("App.tsx", studio.url).href)).status === 500,
+61 | 			),
+62 | 		).toBe(true);
+         ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/home/da578/Documents/Projects/TypeScript/xprax/tests/studio-dev.test.ts:62:5)
+(fail) dev studio serves the Solid entry with HMR and recovers from compile errors [10510.09ms]
+
+cli/tests/studio.test.ts:
+xprax studio: could not open a browser; visit http://127.0.0.1:34749/
+
+ 109 pass
+ 1 fail
+ 1076 expect() calls
+Ran 110 tests across 35 files. [112.08s]
+test exit=1
+Bundled 66 modules in 39ms
+
+  xprax.js  0.34 MB  (entry point)
+
+built /home/da578/Documents/Projects/TypeScript/xprax/cli/dist/xprax.js
+cli-build exit=0
+measure exit=0

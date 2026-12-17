@@ -1,0 +1,72 @@
+{
+  "method": "Cold start: spawn the built CLI for --version. First finding and total: spawn check --format ndjson and timestamp the first finding line. Incremental: warm in-process rerun with the session cache. CPU: process.cpuUsage around the warm runs. Peak RSS: process.resourceUsage().maxRSS.",
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) i5-3320M CPU @ 2.60GHz",
+    "cores": 4,
+    "os": "6.18.68_1",
+    "arch": "x64"
+  },
+  "runtime": {
+    "bun": "1.4.5",
+    "node": "v26.13.1"
+  },
+  "fixture": {
+    "files": 40,
+    "bytes": 21560,
+    "textNodes": 400,
+    "repeats": 5
+  },
+  "repeats": 5,
+  "medians": {
+    "coldStartMs": 76.14655300000001,
+    "firstFindingMs": 190.51388200000008,
+    "totalCheckMs": 195.3662270000001,
+    "incrementalRerunMs": 9.292413000000124,
+    "peakRssKiB": 65540,
+    "cpuMs": 21.06
+  },
+  "raw": {
+    "coldStartMs": [
+      71.96455199999998,
+      62.120363999999995,
+      76.14655300000001,
+      126.27858099999997,
+      98.76471600000002
+    ],
+    "firstFindingMs": [
+      207.28945,
+      182.97274500000003,
+      190.51388200000008,
+      186.28950599999985,
+      334.9990540000001
+    ],
+    "totalCheckMs": [
+      211.61845000000005,
+      186.79722000000004,
+      195.3662270000001,
+      191.35046199999988,
+      344.21471900000006
+    ],
+    "incrementalRerunMs": [
+      6.31896299999994,
+      7.691360999999915,
+      9.714630999999827,
+      12.486008000000083,
+      9.292413000000124
+    ],
+    "peakRssKiB": [
+      65540
+    ],
+    "cpuMs": [
+      8.141,
+      11.311,
+      21.06,
+      24.641,
+      21.111
+    ]
+  },
+  "unsupported": {
+    "browserLayout": "Not measured: static source analysis has no browser rendering stage.",
+    "fieldWebVitals": "Not measured: no real-user data."
+  }
+}

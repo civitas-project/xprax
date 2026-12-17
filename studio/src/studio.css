@@ -1,0 +1,224 @@
+* {
+	box-sizing: border-box;
+}
+body {
+	overflow-wrap: anywhere;
+	margin: auto;
+	width: min(92%, 64rem);
+	font: 1rem / 1.55 system-ui;
+	color: var(--text);
+	background: var(--surface);
+	--line: color-mix(in srgb, currentColor 25%, transparent);
+	--pad: clamp(1rem, 4vw, 3rem);
+}
+header,
+header strong,
+.actions {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	flex-wrap: wrap;
+}
+header {
+	justify-content: space-between;
+	border-bottom: 1px solid var(--line);
+	padding: var(--space) 0;
+}
+.tabs {
+	display: flex;
+	gap: 0.4rem;
+}
+.tabs button {
+	font: inherit;
+	cursor: pointer;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	padding: 0.4rem 0.9rem;
+	background: transparent;
+	color: var(--text);
+}
+.tabs button[aria-selected="true"] {
+	background: var(--focus);
+	border-color: var(--focus);
+	color: var(--surface);
+}
+svg,
+a,
+output {
+	color: var(--focus);
+}
+h1 {
+	font-size: clamp(2.4rem, 6vw, 4rem);
+	letter-spacing: -0.055em;
+	margin: 6vh 0 0;
+	line-height: 1.1;
+}
+.view-head {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+	margin-bottom: 1rem;
+}
+.view-head h1 {
+	margin-top: 2rem;
+}
+.editor {
+	display: grid;
+	grid-template-columns: 1.3fr 1fr;
+	margin: 2rem 0;
+	border: 1px solid var(--line);
+	border-radius: 1rem;
+}
+#sample,
+form {
+	padding: var(--pad);
+	min-width: 0;
+}
+#sample {
+	align-content: center;
+	background: var(--surface);
+	border-radius: inherit;
+	text-align: center;
+}
+b {
+	font:
+		clamp(5rem, 13vw, 10rem) / 1 Georgia,
+		serif;
+	letter-spacing: -0.08em;
+}
+form {
+	background: color-mix(in srgb, var(--focus) 6%, var(--surface));
+	border-radius: inherit;
+}
+input,
+textarea,
+summary {
+	cursor: pointer;
+	font: inherit;
+	accent-color: var(--focus);
+}
+.field {
+	border: 1px solid;
+	border-radius: 0.5rem;
+	background: var(--surface);
+	color: var(--text);
+	padding: 0.65rem 1rem;
+	display: block;
+	width: 100%;
+	margin: 0.4rem 0;
+	cursor: text;
+	font-family: monospace;
+}
+.actions {
+	margin: 1.25rem 0;
+}
+summary,
+output,
+form label {
+	font-weight: 650;
+}
+summary {
+	padding: 1rem 0;
+}
+details {
+	border-top: 1px solid var(--line);
+	padding-bottom: 0.5rem;
+}
+pre {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+[role="alert"],
+output.fail {
+	color: var(--danger);
+}
+.muted {
+	color: color-mix(in srgb, var(--text) 65%, transparent);
+}
+.panel {
+	border: 1px solid var(--line);
+	border-radius: 1rem;
+	padding: 1.25rem var(--pad);
+	margin: 1.5rem 0;
+}
+.panel h2 {
+	margin: 0 0 0.75rem;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	color: color-mix(in srgb, var(--text) 65%, transparent);
+}
+.facts {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.25rem 1rem;
+	margin: 0;
+}
+.facts dt {
+	color: color-mix(in srgb, var(--text) 65%, transparent);
+}
+.facts dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+	font-variant-numeric: tabular-nums;
+}
+.plain {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: grid;
+	gap: 0.75rem;
+}
+.finding,
+.gap {
+	padding-left: 0.75rem;
+}
+.finding {
+	border-left: 3px solid var(--danger);
+}
+.gap {
+	border-left: 3px solid var(--focus);
+}
+.where {
+	margin: 0;
+	font-family: ui-monospace, monospace;
+	font-size: 0.85rem;
+	color: var(--focus);
+}
+.ratio {
+	margin: 0.2rem 0;
+	font-variant-numeric: tabular-nums;
+}
+.badge {
+	border: 1px solid;
+	border-radius: 999px;
+	padding: 0.05rem 0.5rem;
+	font-size: 0.8rem;
+}
+.state {
+	min-width: 12ch;
+}
+.action {
+	font: inherit;
+	cursor: pointer;
+	border: 1px solid;
+	border-radius: 0.5rem;
+	padding: 0.6em 0.9em;
+	background: var(--surface);
+	color: var(--text);
+}
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 4px;
+}
+@media (max-width: 46rem) {
+	.editor {
+		grid-template-columns: 1fr;
+	}
+	h1 {
+		margin-top: 2rem;
+		font-size: min(2.4rem, 18vw);
+	}
+}
