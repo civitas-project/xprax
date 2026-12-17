@@ -4,6 +4,15 @@
 
 [Core-first evidence](evidence/core-first/): 55 Bun tests, 642 assertions, qualification 12/12. Flutter 3.50.1: 3 tests passed. Core 266,948 bytes vs M38 264,819. Median cold/warm checks 264.43/0.167 ms vs 260.62/0.170 ms. Figma generator tested with a simulated API only. M62 and stable release remain open.
 
+## M67–M70 · delivery
+
+- [x] M67: README memuat indeks dokumentasi, tabel lima ekspor Core dan contoh CLI; tautan lokal diverifikasi.
+- [x] M68: [migration.md](docs/migration.md) mencakup upgrade paket, evidence v1 ke v2, HTML lama ke Solid, dokumen token dan rollback; [CHANGELOG.md](CHANGELOG.md) merangkum empat versi.
+- [x] M69: Build ulang, `bun run qualify` (12 tes, Chromium/Firefox/WebKit) dan `bun test` (70 lulus, 831 assertions) dijalankan dua kali; bukti di [evidence/m67-m70](evidence/m67-m70/). Satu timeout WebKit sempat muncul saat mesin berbeban dan lulus saat diulang.
+- [x] M70: Tarball `0.5.0-experimental.2` berisi 13 file tanpa sumber, tes atau bukti yang bocor; probe lima ekspor lulus di Bun dan Node, `tsc` strict NodeNext bersih, dan checksum `artifacts/` cocok.
+
+M62 (Figma Desktop) dan rilis stabil tetap terbuka. Tidak ada version bump.
+
 ## Post-M78 · pembersihan repo
 
 - `XPRAX_Review_Ready_RC3.zip` dihapus karena isinya identik dengan `artifacts/XPRAX-rc3/` yang terverifikasi.

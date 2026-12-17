@@ -1,0 +1,20 @@
+{
+  "baselineRevision": "d3b840cf95019f5ca9bf5e1f251ac493b6f0f870",
+  "finalRevision": "commit containing this evidence; see git log -- evidence/m67-m70",
+  "package": "0.5.0-experimental.2",
+  "commands": "commands.json",
+  "outcomes": {
+    "usage": "pass",
+    "migration": "pass",
+    "qualification": "pass",
+    "package": "pass"
+  },
+  "flakes": [
+    "solid webkit dark: 3s click timeout on one full-suite run under load; passed isolated and on two subsequent full runs"
+  ],
+  "open": [
+    "M62 Figma Desktop host verification",
+    "stable release",
+    "SES registry decisions unresolved"
+  ]
+}
