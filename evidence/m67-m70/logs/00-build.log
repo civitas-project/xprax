@@ -1,0 +1,23 @@
+$ bun run core && bun run solid && tsc --emitDeclarationOnly
+$ bun build packages/*.ts --minify-syntax --minify-whitespace --outdir dist --target browser && bun --bun tsc -p tsconfig.core.json --emitDeclarationOnly
+Bundled 74 modules in 65ms
+
+  analyzer.js   6.33 KB    (entry point)
+  context.js    182.11 KB  (entry point)
+  dialog.js     1.64 KB    (entry point)
+  operation.js  282 bytes  (entry point)
+  tokens.js     2.45 KB    (entry point)
+
+$ panda codegen && panda cssgen --minify -o styled-system/styles.css && node tools/solid.ts
+codegen: wrote 74 files to /home/da578/Documents/Projects/TypeScript/xprax/styled-system
+cssgen: parsed 5 files, wrote 2047 bytes to /home/da578/Documents/Projects/TypeScript/xprax/styled-system/styles.css, diagnostics: 0
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 22 modules transformed.
+rendering chunks...
+✓ built in 706ms
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 22 modules transformed.
+rendering chunks...
+✓ built in 332ms

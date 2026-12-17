@@ -1,0 +1,103 @@
+[
+  {
+    "observation": "Two effects from one pending confirmation attempt",
+    "rule": "CONF-03",
+    "concepts": [
+      "A3",
+      "S5"
+    ],
+    "cause": "guard",
+    "causes": [
+      "absent pending guard",
+      "duplicate event binding"
+    ],
+    "evidence": {
+      "for": [
+        "two activations",
+        "one handler each"
+      ],
+      "against": [
+        "no duplicate binding observed"
+      ]
+    },
+    "recommendation": "Reuse the operation pending guard",
+    "regressionRisk": "Removing a needed listener could block retry after failure",
+    "verification": "C03 passes after repair",
+    "before": {
+      "activations": 2,
+      "handlers": 2,
+      "effects": 2
+    },
+    "after": {
+      "activations": 2,
+      "handlers": 2,
+      "effects": 1
+    },
+    "nextCheck": null
+  },
+  {
+    "observation": "Two effects from one pending confirmation attempt",
+    "rule": "CONF-03",
+    "concepts": [
+      "A3",
+      "S5"
+    ],
+    "cause": "binding",
+    "causes": [
+      "absent pending guard",
+      "duplicate event binding"
+    ],
+    "evidence": {
+      "for": [
+        "one activation",
+        "two handlers"
+      ],
+      "against": [
+        "pending guard not exercised"
+      ]
+    },
+    "recommendation": "Remove the duplicate listener binding",
+    "regressionRisk": "Removing a needed listener could block retry after failure",
+    "verification": "C03 passes after repair",
+    "before": {
+      "activations": 1,
+      "handlers": 2,
+      "effects": 2
+    },
+    "after": {
+      "activations": 1,
+      "handlers": 1,
+      "effects": 1
+    },
+    "nextCheck": null
+  },
+  {
+    "observation": "Two effects from one pending confirmation attempt",
+    "rule": "CONF-03",
+    "concepts": [
+      "A3",
+      "S5"
+    ],
+    "cause": "unknown",
+    "causes": [
+      "absent pending guard",
+      "duplicate event binding"
+    ],
+    "evidence": {
+      "for": [
+        "two effects"
+      ],
+      "against": [
+        "counts do not separate the causes"
+      ]
+    },
+    "recommendation": "Keep both causes open",
+    "regressionRisk": "Removing a needed listener could block retry after failure",
+    "verification": "not tested",
+    "before": {
+      "effects": 2
+    },
+    "after": null,
+    "nextCheck": "Count activations and handler invocations in one attempt"
+  }
+]

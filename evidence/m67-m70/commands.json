@@ -1,0 +1,6 @@
+[
+  ["build", "bun run build", 0],
+  ["qualify", "bun run qualify", 0],
+  ["test", "bun test", 0],
+  ["confirmation", "bun tools/cli.ts check confirmation", 0]
+]

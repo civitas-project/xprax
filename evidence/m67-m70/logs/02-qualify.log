@@ -1,0 +1,9 @@
+$ bun tools/qualify.ts && bun tools/cli.ts check dialog
+bun test v1.4.5 (a7733435c)
+
+ 12 pass
+ 0 fail
+ 186 expect() calls
+Ran 12 tests across 3 files. [60.63s]
+complete
+{"exit":0,"gaps":[],"provenance":"XPRAX Core 0.1.0-rc3 artifacts/XPRAX-rc3/01_SPECIFICATION.md sha256:b3cfd21299a682af2bddeecf83a832f6dd0c31fe2621f56a30bddec6cc56a5a3","artifact":"artifacts/solid/index.html:749bb6185fad2fc86e7a1e8b132fb0db1e5c36545a4289e10c176785f5af930f","diagnostic":"complete"}

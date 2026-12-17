@@ -1,0 +1,98 @@
+{
+  "command": "PORTABLE_EVIDENCE=1 bun test tests/portable.test.ts",
+  "checker": "python3 tools/contrast.py < fixtures/portable.json",
+  "versions": {
+    "bun": "1.4.5",
+    "chromium": "160.0.8195.19",
+    "python": "Python 3.14.10"
+  },
+  "roundedMutantRejected": true,
+  "js": [
+    {
+      "id": "black",
+      "status": "pass",
+      "diagnostic": null,
+      "ratio": 21
+    },
+    {
+      "id": "white",
+      "status": "fail",
+      "diagnostic": null,
+      "ratio": 1
+    },
+    {
+      "id": "gray77",
+      "status": "fail",
+      "diagnostic": null,
+      "ratio": 4.478089453577214
+    },
+    {
+      "id": "gray76",
+      "status": "pass",
+      "diagnostic": null,
+      "ratio": 4.542224959605253
+    },
+    {
+      "id": "unknown",
+      "status": "incomplete",
+      "diagnostic": "unknown-role",
+      "ratio": null
+    },
+    {
+      "id": "gradient",
+      "status": "unsupported",
+      "diagnostic": "gradient",
+      "ratio": null
+    },
+    {
+      "id": "cycle",
+      "status": "invalid",
+      "diagnostic": "alias-cycle",
+      "ratio": null
+    }
+  ],
+  "python": [
+    {
+      "id": "black",
+      "status": "pass",
+      "diagnostic": null,
+      "ratio": 21
+    },
+    {
+      "id": "white",
+      "status": "fail",
+      "diagnostic": null,
+      "ratio": 1
+    },
+    {
+      "id": "gray77",
+      "status": "fail",
+      "diagnostic": null,
+      "ratio": 4.478089453577215
+    },
+    {
+      "id": "gray76",
+      "status": "pass",
+      "diagnostic": null,
+      "ratio": 4.542224959605253
+    },
+    {
+      "id": "unknown",
+      "status": "incomplete",
+      "diagnostic": "unknown-role",
+      "ratio": null
+    },
+    {
+      "id": "gradient",
+      "status": "unsupported",
+      "diagnostic": "gradient",
+      "ratio": null
+    },
+    {
+      "id": "cycle",
+      "status": "invalid",
+      "diagnostic": "alias-cycle",
+      "ratio": null
+    }
+  ]
+}
