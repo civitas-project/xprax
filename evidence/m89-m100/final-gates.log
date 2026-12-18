@@ -1,0 +1,351 @@
+=== bun-install: bun install --frozen-lockfile
+bun install v1.4.5 (a7733435c)
+
+Checked 131 installs across 220 packages (no changes) [15.00ms]
+PASS bun-install 0s
+=== bun-check: bun run check
+$ panda codegen && tsc --noEmit && biome check packages tests tools examples interchange specification cli/src cli/tests studio cli/build.ts cli/measure.ts panda.config.ts
+codegen: wrote 74 files to <HOME>/Documents/Projects/TypeScript/xprax/styled-system
+cli/src/flutter.ts:9:2 lint/correctness/noUnusedImports  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Several of these imports are unused.
+  
+     7 │ 	type Fact,
+     8 │ 	type Gap,
+   > 9 │ 	type Target,
+       │ 	^^^^^^^^^^^
+    10 │ } from "./contract";
+    11 │ 
+  
+  i Unused imports might be the result of an incomplete refactoring.
+  
+  i Unsafe fix: Remove the unused imports.
+  
+      7   7 │     type Fact,
+      8   8 │     type Gap,
+      9     │ - → type·Target,
+     10   9 │   } from "./contract";
+     11  10 │   
+  
+
+Checked 115 files in 545ms. No fixes applied.
+Found 1 warning.
+PASS bun-check 5s
+=== bun-build: bun run build
+$ bun run core && bun run solid && tsc --emitDeclarationOnly
+$ bun build packages/*.ts --minify-syntax --minify-whitespace --outdir dist --target browser && bun --bun tsc -p tsconfig.core.json --emitDeclarationOnly
+Bundled 74 modules in 64ms
+
+  analyzer.js   6.33 KB    (entry point)
+  context.js    182.11 KB  (entry point)
+  dialog.js     1.64 KB    (entry point)
+  operation.js  282 bytes  (entry point)
+  tokens.js     2.45 KB    (entry point)
+
+$ panda codegen && panda cssgen --minify -o styled-system/styles.css && node tools/solid.ts
+codegen: wrote 74 files to <HOME>/Documents/Projects/TypeScript/xprax/styled-system
+cssgen: parsed 16 files, wrote 2047 bytes to <HOME>/Documents/Projects/TypeScript/xprax/styled-system/styles.css, diagnostics: 0
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 22 modules transformed.
+rendering chunks...
+✓ built in 716ms
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 22 modules transformed.
+rendering chunks...
+✓ built in 501ms
+PASS bun-build 8s
+=== studio-asset-sync: cp cli/dist/assets/index.html cli/dist/assets/app.js cli/dist/assets/app.css python/src/xprax/assets/
+PASS studio-asset-sync 0s
+=== bun-tests: bun test tests
+bun test v1.4.5 (a7733435c)
+
+tests/studio-dev.test.ts:
+The request id "/tmp/xprax-dev-project-xrNQQ1/index.html" is outside of Vite serving allow list.
+
+- <HOME>/Documents/Projects/TypeScript/xprax
+- /tmp/xprax-dev-ui-FXAZWi
+
+Refer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.
+
+8:07:22 PM [vite] (client) page reload entry.tsx
+8:07:22 PM [vite] (client) page reload entry.tsx
+8:07:22 PM [vite] Internal server error: /tmp/xprax-dev-ui-FXAZWi/entry.tsx: Unexpected token (1:6)
+
+> 1 | const = ;
+    |       ^
+  Plugin: solid
+  File: /tmp/xprax-dev-ui-FXAZWi/entry.tsx:1:6
+  1  |  const = ;
+     |        ^
+      at constructor (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:369:23)
+      at raise (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:3450:19)
+      at unexpected (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:3470:16)
+      at parseIdentifierName (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:9227:12)
+      at parseIdentifier (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:9205:23)
+      at parseVarId (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10462:21)
+      at parseVarId (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:13749:11)
+      at parseVar (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10443:12)
+      at parseVarStatement (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10289:10)
+      at parseVarStatement (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:13377:31)
+      at parseBlockOrModuleBlockBody (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10376:36)
+      at parseBlockBody (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:10369:10)
+      at parseProgram (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:9652:10)
+      at parseTopLevel (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:9642:25)
+      at parse (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/parser/lib/index.js:14926:25)
+      at parser (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/parser/index.js:41:28)
+      at normalizeFile (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/transformation/normalize-file.js:51:11)
+      at run (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/transformation/index.js:22:16)
+      at transform (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/transform.js:22:10)
+      at step (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:261:32)
+      at <anonymous> (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:273:13)
+      at <anonymous> (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:223:11)
+      at <anonymous> (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:189:28)
+      at <anonymous> (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/@babel/core/lib/gensync-utils/async.js:67:7)
+      at step (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:287:14)
+      at <anonymous> (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:273:13)
+      at <anonymous> (<HOME>/Documents/Projects/TypeScript/xprax/node_modules/gensync/index.js:223:11)
+
+cli/tests/studio.test.ts:
+xprax studio: could not open a browser; visit http://127.0.0.1:36849/
+
+ 122 pass
+ 0 fail
+ 1139 expect() calls
+Ran 122 tests across 38 files. [151.16s]
+PASS bun-tests 152s
+=== bun-qualify: bun run qualify
+$ bun tools/qualify.ts && bun tools/cli.ts check dialog
+bun test v1.4.5 (a7733435c)
+
+ 12 pass
+ 0 fail
+ 186 expect() calls
+Ran 12 tests across 3 files. [67.24s]
+complete
+{"exit":0,"gaps":[],"provenance":"XPRAX Core 0.1.0-rc3 artifacts/XPRAX-rc3/01_SPECIFICATION.md sha256:b3cfd21299a682af2bddeecf83a832f6dd0c31fe2621f56a30bddec6cc56a5a3","artifact":"artifacts/solid/index.html:749bb6185fad2fc86e7a1e8b132fb0db1e5c36545a4289e10c176785f5af930f","diagnostic":"complete"}
+PASS bun-qualify 68s
+=== bun-measure: bun tools/measure.mjs
+{
+  "os": "6.18.68_1",
+  "cpu": "Intel(R) Core(TM) i5-3320M CPU @ 2.60GHz",
+  "bun": "1.4.5",
+  "node": "v26.13.1",
+  "ts": "Version 7.0.2",
+  "browsers": {
+    "chromium": "160.0.8195.19",
+    "firefox": "162.0",
+    "webkit": "27.2"
+  },
+  "lock": "3d07ecd2ca7e33b61b11946047754759f094f27bcf8bf288850b859be5abe979",
+  "probes": [
+    "OK",
+    "OK"
+  ],
+  "strictNodeNext": true,
+  "bytes": 196474,
+  "samples": [
+    {
+      "coldMs": 434.98198599999887,
+      "warmMs": 0.24414770000000005,
+      "peakKiB": 99184
+    },
+    {
+      "coldMs": 409.2442490000012,
+      "warmMs": 0.21490407800000008,
+      "peakKiB": 99184
+    },
+    {
+      "coldMs": 433.31517200000053,
+      "warmMs": 0.26499125,
+      "peakKiB": 99184
+    },
+    {
+      "coldMs": 401.42757899999924,
+      "warmMs": 0.232804504,
+      "peakKiB": 99184
+    },
+    {
+      "coldMs": 442.96207700000014,
+      "warmMs": 0.21972505999999997,
+      "peakKiB": 99184
+    }
+  ]
+}
+PASS bun-measure 13s
+=== checksum-solid (in artifacts/solid): sha256sum -c SHA256SUMS.txt
+XPRAX_Studio.html: OK
+index.html: OK
+PASS checksum-solid 0s
+=== checksum-artifacts (in artifacts): sha256sum -c SHA256SUMS.txt
+index.html: OK
+PASS checksum-artifacts 0s
+=== flutter-analyze (in adapters/flutter): flutter analyze
+Analyzing flutter...                                            
+No issues found! (ran in 16.1s)
+PASS flutter-analyze 20s
+=== flutter-test (in adapters/flutter): flutter test
+00:00 +0: loading <HOME>/Documents/Projects/TypeScript/xprax/adapters/flutter/test/catalog_test.dart
+00:00 +0: <HOME>/Documents/Projects/TypeScript/xprax/adapters/flutter/test/catalog_test.dart: generated aliases retain sRGB precision and scale rem
+00:00 +1: <HOME>/Documents/Projects/TypeScript/xprax/adapters/flutter/test/catalog_test.dart: px maps directly to logical pixels
+00:00 +2: <HOME>/Documents/Projects/TypeScript/xprax/adapters/flutter/test/catalog_test.dart: rejects unsupported versions and invalid tokens
+00:01 +3: <HOME>/Documents/Projects/TypeScript/xprax/adapters/flutter/test/atlas_test.dart: (setUpAll)
+00:01 +3: <HOME>/Documents/Projects/TypeScript/xprax/adapters/flutter/test/atlas_test.dart: C01-C08 native confirmation matches the shared oracle
+00:06 +4: <HOME>/Documents/Projects/TypeScript/xprax/adapters/flutter/test/atlas_test.dart: a doubled effect is detected against the oracle
+00:06 +5: <HOME>/Documents/Projects/TypeScript/xprax/adapters/flutter/test/atlas_test.dart: (tearDownAll)
+00:06 +5: All tests passed!
+PASS flutter-test 18s
+=== confirmation: bun tools/cli.ts check confirmation
+{"target":"confirmation","exit":0,"gaps":[],"hosts":[{"host":"chromium","status":"pass"},{"host":"firefox","status":"pass"},{"host":"webkit","status":"pass"},{"host":"flutter","status":"pass"}],"findings":[],"diagnostic":"complete"}
+PASS confirmation 0s
+=== package-verify: bash evidence/m67-m70/package/verify.sh
+bun: OK
+node: OK
+tsc: OK
+PASS package-verify 3s
+=== bun-cli-build: bun run cli
+$ bun cli/build.ts
+Bundled 67 modules in 56ms
+
+  xprax.js  0.35 MB  (entry point)
+
+built <HOME>/Documents/Projects/TypeScript/xprax/cli/dist/xprax.js
+PASS bun-cli-build 4s
+=== bun-cli-tests: bun test cli/tests
+bun test v1.4.5 (a7733435c)
+
+cli/tests/studio.test.ts:
+xprax studio: could not open a browser; visit http://127.0.0.1:39949/
+
+ 42 pass
+ 0 fail
+ 221 expect() calls
+Ran 42 tests across 10 files. [10.27s]
+PASS bun-cli-tests 11s
+=== uv-sync (in python): uv sync --locked
+Resolved 13 packages in 2ms
+Checked 12 packages in 0.60ms
+PASS uv-sync 0s
+=== ruff-check (in python): uv run --frozen ruff check .
+All checks passed!
+PASS ruff-check 0s
+=== ruff-format (in python): uv run --frozen ruff format --check .
+38 files already formatted
+PASS ruff-format 0s
+=== pyright (in python): uv run --frozen pyright
+0 errors, 0 warnings, 0 informations
+PASS pyright 17s
+=== pytest (in python): uv run --frozen pytest
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: <HOME>/Documents/Projects/TypeScript/xprax/python
+configfile: pyproject.toml
+testpaths: tests
+collected 83 items
+
+tests/test_cli.py .......                                                [  8%]
+tests/test_compare.py .....                                              [ 14%]
+tests/test_discovery.py .......                                          [ 22%]
+tests/test_domain.py ..........                                          [ 34%]
+tests/test_evidence.py ...                                               [ 38%]
+tests/test_external.py ......                                            [ 45%]
+tests/test_fix.py ..........                                             [ 57%]
+tests/test_flutter.py ........                                           [ 67%]
+tests/test_mcp.py .....                                                  [ 73%]
+tests/test_setup.py ......                                               [ 80%]
+tests/test_streaming.py ..                                               [ 83%]
+tests/test_studio.py .....                                               [ 89%]
+tests/test_web.py .........                                              [100%]
+
+============================== 83 passed in 3.93s ==============================
+PASS pytest 5s
+=== uv-build (in python): uv build
+Building source distribution...
+Building wheel from source distribution...
+Successfully built dist/xprax-0.6.0.dev0.tar.gz
+Successfully built dist/xprax-0.6.0.dev0-py3-none-any.whl
+PASS uv-build 3s
+=== consumer-install (in /tmp/opencode/m91/consumer): uv pip install --python .venv/bin/python --force-reinstall --no-deps <HOME>/Documents/Projects/TypeScript/xprax/python/dist/xprax-0.6.0.dev0-py3-none-any.whl
+Resolved 1 package in 3ms
+Prepared 1 package in 27ms
+Uninstalled 1 package in 1ms
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 1 package in 12ms
+ ~ xprax==0.6.0.dev0 (from file://<HOME>/Documents/Projects/TypeScript/xprax/python/dist/xprax-0.6.0.dev0-py3-none-any.whl)
+PASS consumer-install 0s
+=== consumer-check: bash evidence/m89-m100/consumer-check.sh
+0.6.0.dev0
+consumer ok: installed wheel, no Bun/Node, exits 1 then 0
+PASS consumer-check 1s
+=== baseline-self-test: python3 evidence/m89-m100/baseline/runner.py --xprax /tmp/opencode/m89/consumer/node_modules/.bin/xprax --self-test
+self-test OK: mutated crlf detected
+PASS           pass (exit 0)
+PASS           fail (exit 1)
+PASS           incomplete (exit 2)
+PASS           mixed (exit 1)
+PASS           malformed (exit 2)
+PASS           repair (exit 0)
+PASS           stream (exit 1)
+PASS           unicode (exit 1)
+PASS           crlf (exit 1)
+PASS           nested (exit 1)
+PASS           duplicate (exit 1)
+PASS           missing (exit 2)
+PASS           unrelated (exit 2)
+PASS           mcp (exit 0)
+PASS baseline-self-test 2s
+=== parity: python3 evidence/m89-m100/parity.py --typescript /tmp/opencode/m89/consumer/node_modules/.bin/xprax --python /tmp/opencode/m91/consumer/.venv/bin/xprax
+PASS       crlf
+PASS       duplicate
+PASS       fail
+PASS       incomplete
+PASS       malformed
+PASS       mcp
+           additive: new MCP tools: a11y_check, changed_only_review, design_check, evidence_lookup, interaction_check, project_context, visual_check
+PASS       missing
+PASS       mixed
+PASS       nested
+PASS       pass
+PASS       repair
+PASS       stream
+PASS       unicode
+           documented: repair spans are UTF-16 indices in the TypeScript string API and byte offsets in Python; both resolve to the same literal
+PASS       unrelated
+PASS parity 4s
+GATES_FAILED=0
+=== measure: python3 evidence/m89-m100/measure.py
+<HOME>/Documents/Projects/TypeScript/xprax/evidence/m89-m100/resources.json
+typescript:fixture40x10: total 309.1 ms [250.2, 345.0] rss 58996 KiB
+typescript:mixedWorkspace: total 139.7 ms [126.2, 211.0] rss 44864 KiB
+typescript:externalProject: total 174.4 ms [152.1, 235.7] rss 45972 KiB
+python:fixture40x10: total 527.1 ms [486.9, 595.8] rss 21324 KiB
+python:mixedWorkspace: total 314.8 ms [262.1, 387.0] rss 20576 KiB
+python:externalProject: total 277.8 ms [263.3, 295.4] rss 20132 KiB
+warmEdit:typescript: total 330.9 ms [246.7, 398.3]
+warmEdit:python: total 571.4 ms [439.6, 621.3]
+PASS measure 15s
+=== rollback: python3 evidence/m89-m100/rollback.py
+{
+  "brokenExit": 127,
+  "configCommand": "/tmp/opencode/m89/consumer/node_modules/.bin/xprax",
+  "evidenceFindings": 1,
+  "evidenceSaved": true,
+  "evidenceStillReadable": true,
+  "noIrreversibleMigration": true,
+  "priorExit": 1,
+  "priorFinding": "web.text-contrast",
+  "setup": "written"
+}
+PASS rollback 1s
+=== studio-browser: bun evidence/m89-m100/studio-browser.mjs
+{"url":"http://127.0.0.1:<PORT>/","serverPathWithoutBunOrNode":true,"steps":{"projectLoaded":true,"assetsLoaded":true,"contrastTab":true,"contrastEvaluation":true,"changeDetected":true,"obsoleteRunRejected":true,"finalExit":0,"shutdownExit":0,"shutdown":true},"generations":[1,3]}
+PASS studio-browser 20s
+=== maintainer-hmr: bun evidence/m89-m100/maintainer-hmr.mjs
+{"steps":{"viteClientReferenced":true,"hmrSocketClient":true,"moduleTransformed":true,"apiScoped":true,"liveHmrApplied":true,"sourceRestored":true},"url":"http://localhost:35905/"}
+PASS maintainer-hmr 9s
+=== whitespace: git diff --check
+PASS whitespace 0s
+GATES_FAILED=0

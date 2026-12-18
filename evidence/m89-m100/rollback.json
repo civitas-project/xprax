@@ -1,0 +1,11 @@
+{
+  "brokenExit": 127,
+  "configCommand": "/tmp/opencode/m89/consumer/node_modules/.bin/xprax",
+  "evidenceFindings": 1,
+  "evidenceSaved": true,
+  "evidenceStillReadable": true,
+  "noIrreversibleMigration": true,
+  "priorExit": 1,
+  "priorFinding": "web.text-contrast",
+  "setup": "written"
+}

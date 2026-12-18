@@ -1,0 +1,48 @@
+{
+  "allMet": true,
+  "budgets": {
+    "firstFindingMaxMs": 1000,
+    "peakRssMaxRatio": 1.0,
+    "totalWallAbsoluteMaxMs": 1500,
+    "totalWallRatioMax": 3.0,
+    "versionMaxMs": 250,
+    "warmEditRatioMax": 3.0
+  },
+  "cases": {
+    "externalProject": {
+      "firstFindingMedianMs": null,
+      "firstFindingWithin": true,
+      "peakRssRatio": 0.438,
+      "peakRssWithin": true,
+      "wallMedianMs": 277.845135,
+      "wallRatio": 1.593,
+      "wallWithinAbsolute": true,
+      "wallWithinRatio": true
+    },
+    "fixture40x10": {
+      "firstFindingMedianMs": 472.051008,
+      "firstFindingWithin": true,
+      "peakRssRatio": 0.361,
+      "peakRssWithin": true,
+      "wallMedianMs": 527.071773,
+      "wallRatio": 1.705,
+      "wallWithinAbsolute": true,
+      "wallWithinRatio": true
+    },
+    "mixedWorkspace": {
+      "firstFindingMedianMs": 279.31549,
+      "firstFindingWithin": true,
+      "peakRssRatio": 0.459,
+      "peakRssWithin": true,
+      "wallMedianMs": 314.819503,
+      "wallRatio": 2.253,
+      "wallWithinAbsolute": true,
+      "wallWithinRatio": true
+    }
+  },
+  "materialRegression": "Wall time is 1.6-2.3x the Bun baseline; peak RSS is 2.1-2.7x lower. Within the predeclared budgets; documented, not hidden.",
+  "versionMedianMs": 188.585938,
+  "versionWithin": true,
+  "warmEditRatio": 1.727,
+  "warmEditWithin": true
+}

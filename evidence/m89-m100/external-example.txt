@@ -1,0 +1,43 @@
+# Real external project · before/after
+
+Project: a real external TypeScript portfolio site, copied to a disposable
+directory (`<EXTERNAL_PROJECT_A>`, path redacted). The original was never
+modified. Its existing styles are dynamic or rely on external CSS, so the
+untouched project reports a gap rather than a static finding; one real inline
+edit was added to exercise the documented workflow.
+
+Edit (appended before `</body>`):
+
+```html
+<section style="background-color:#ffffff"><p style="font-size:16px;color:#777777">Hubungi saya</p></section>
+```
+
+Before, with the installed Python wheel:
+
+```text
+$ xprax check . --format human
+xprax check · static · /tmp/opencode/external-demo
+
+web web:. · FAIL · 1 checked
+  FAIL web.text-contrast index.html:58:83
+       #777777 on #ffffff = 4.48:1 < 4.5:1
+       Text #777777 on #ffffff has contrast 4.48:1, below 4.5:1.
+       Use #767676 (4.54:1) for this text and re-run xprax check.
+
+1 finding(s), 0 gap(s), exit 1
+```
+
+Repair preview planned exactly one guarded edit:
+
+```json
+{"finding": "web.text-contrast:index.html:58:83", "file": "index.html", "line": 58, "before": "#777777", "after": "#767676"}
+```
+
+`xprax fix . --apply` reported `applied: true`, `remaining.exit: 0`. After:
+
+```text
+$ xprax check . --format human | tail -3
+web web:. · PASS · 1 checked
+
+0 finding(s), 0 gap(s), exit 0
+```

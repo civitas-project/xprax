@@ -1,5 +1,7 @@
 # Local CLI
 
+The documented local default is now the Python CLI in `python/` (`xprax` console entry point, Python 3.12+). It implements the same commands, formats, exits, `xprax.json` and MCP contracts described here, plus `context`, `baseline`, `compare`, `review`, `evidence`, `design`, `a11y`, `interaction`, `visual`, `setup`, `doctor` and `uninstall`. The TypeScript CLI in `cli/` remains the fallback and rollback target; avoid two `xprax` executables on `PATH` by calling absolute paths or installing only one. See the repository README for verified install commands and `evidence/m89-m100/compatibility.md` for the compatibility matrix.
+
 `cli/` is a separate package, `@xprax/cli`, with the `xprax` bin. It bundles the Core code it uses, so the installed command needs no XPRAX checkout and no network access. The private Core package and its five exports are unchanged.
 
 ## Install

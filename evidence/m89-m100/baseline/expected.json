@@ -1,0 +1,997 @@
+{
+  "crlf": {
+    "args": [
+      "check",
+      ".",
+      "--format",
+      "json"
+    ],
+    "exit": 1,
+    "stderr": [],
+    "stdout": {
+      "exit": 1,
+      "findings": [
+        {
+          "applicability": "Normal text on an opaque solid background",
+          "cause": {
+            "confidence": "unknown",
+            "summary": "Colors come from inherited or cascaded rules; the source rule is the cause"
+          },
+          "certainty": "verified",
+          "consequence": "Low-vision users may be unable to read this text.",
+          "evidenceOrigin": "static-source",
+          "expected": {
+            "minimum": 4.5,
+            "standard": "WCAG 2.2 SC 1.4.3"
+          },
+          "id": "web.text-contrast:index.html:2:45",
+          "message": "Text #777777 on #ffffff has contrast 4.48:1, below 4.5:1.",
+          "observed": {
+            "ratio": 4.478089453577214,
+            "surface": "#ffffff",
+            "text": "#777777"
+          },
+          "repair": {
+            "before": "#777777",
+            "end": 34,
+            "start": 27
+          },
+          "ruleId": "web.text-contrast",
+          "ruleVersion": "1",
+          "severity": "error",
+          "target": "web:.",
+          "verification": "Use #767676 (4.54:1) for this text and re-run xprax check."
+        }
+      ],
+      "gaps": [],
+      "schemaVersion": "1",
+      "summary": {
+        "checked": 2,
+        "findings": 1,
+        "gaps": 0
+      },
+      "target": "all"
+    }
+  },
+  "duplicate": {
+    "args": [
+      "check",
+      ".",
+      "--format",
+      "json"
+    ],
+    "exit": 1,
+    "stderr": [],
+    "stdout": {
+      "exit": 1,
+      "findings": [
+        {
+          "applicability": "Normal text on an opaque solid background",
+          "cause": {
+            "confidence": "unknown",
+            "summary": "Colors come from inherited or cascaded rules; the source rule is the cause"
+          },
+          "certainty": "verified",
+          "consequence": "Low-vision users may be unable to read this text.",
+          "evidenceOrigin": "static-source",
+          "expected": {
+            "minimum": 4.5,
+            "standard": "WCAG 2.2 SC 1.4.3"
+          },
+          "id": "web.text-contrast:index.html:1:45",
+          "message": "Text #777777 on #ffffff has contrast 4.48:1, below 4.5:1.",
+          "observed": {
+            "ratio": 4.478089453577214,
+            "surface": "#ffffff",
+            "text": "#777777"
+          },
+          "repair": {
+            "before": "#777777",
+            "end": 23,
+            "start": 16
+          },
+          "ruleId": "web.text-contrast",
+          "ruleVersion": "1",
+          "severity": "error",
+          "target": "web:one",
+          "verification": "Use #767676 (4.54:1) for this text and re-run xprax check."
+        },
+        {
+          "applicability": "Normal text on an opaque solid background",
+          "cause": {
+            "confidence": "unknown",
+            "summary": "Colors come from inherited or cascaded rules; the source rule is the cause"
+          },
+          "certainty": "verified",
+          "consequence": "Low-vision users may be unable to read this text.",
+          "evidenceOrigin": "static-source",
+          "expected": {
+            "minimum": 4.5,
+            "standard": "WCAG 2.2 SC 1.4.3"
+          },
+          "id": "web.text-contrast:index.html:1:45",
+          "message": "Text #777777 on #ffffff has contrast 4.48:1, below 4.5:1.",
+          "observed": {
+            "ratio": 4.478089453577214,
+            "surface": "#ffffff",
+            "text": "#777777"
+          },
+          "repair": {
+            "before": "#777777",
+            "end": 23,
+            "start": 16
+          },
+          "ruleId": "web.text-contrast",
+          "ruleVersion": "1",
+          "severity": "error",
+          "target": "web:two",
+          "verification": "Use #767676 (4.54:1) for this text and re-run xprax check."
+        }
+      ],
+      "gaps": [],
+      "schemaVersion": "1",
+      "summary": {
+        "checked": 2,
+        "findings": 2,
+        "gaps": 0
+      },
+      "target": "all"
+    }
+  },
+  "fail": {
+    "args": [
+      "check",
+      ".",
+      "--format",
+      "json"
+    ],
+    "exit": 1,
+    "stderr": [],
+    "stdout": {
+      "exit": 1,
+      "findings": [
+        {
+          "applicability": "Normal text on an opaque solid background",
+          "cause": {
+            "confidence": "unknown",
+            "summary": "Colors come from inherited or cascaded rules; the source rule is the cause"
+          },
+          "certainty": "verified",
+          "consequence": "Low-vision users may be unable to read this text.",
+          "evidenceOrigin": "static-source",
+          "expected": {
+            "minimum": 4.5,
+            "standard": "WCAG 2.2 SC 1.4.3"
+          },
+          "id": "web.text-contrast:index.html:1:45",
+          "message": "Text #777777 on #ffffff has contrast 4.48:1, below 4.5:1.",
+          "observed": {
+            "ratio": 4.478089453577214,
+            "surface": "#ffffff",
+            "text": "#777777"
+          },
+          "repair": {
+            "before": "#777777",
+            "end": 23,
+            "start": 16
+          },
+          "ruleId": "web.text-contrast",
+          "ruleVersion": "1",
+          "severity": "error",
+          "target": "web:.",
+          "verification": "Use #767676 (4.54:1) for this text and re-run xprax check."
+        }
+      ],
+      "gaps": [],
+      "schemaVersion": "1",
+      "summary": {
+        "checked": 1,
+        "findings": 1,
+        "gaps": 0
+      },
+      "target": "all"
+    }
+  },
+  "incomplete": {
+    "args": [
+      "check",
+      ".",
+      "--format",
+      "json"
+    ],
+    "exit": 2,
+    "stderr": [],
+    "stdout": {
+      "exit": 2,
+      "findings": [],
+      "gaps": [
+        {
+          "consequence": "Contrast for this text is unverified.",
+          "id": "web:index.html:1:52:dynamic",
+          "kind": "dynamic",
+          "ruleId": "web.text-contrast",
+          "summary": "Background is not a provable opaque solid color",
+          "target": "web:.",
+          "verification": "Resolve the value or provide runtime evidence."
+        }
+      ],
+      "schemaVersion": "1",
+      "summary": {
+        "checked": 1,
+        "findings": 0,
+        "gaps": 1
+      },
+      "target": "all"
+    }
+  },
+  "malformed": {
+    "args": [
+      "check",
+      ".",
+      "--format",
+      "json"
+    ],
+    "exit": 2,
+    "stderr": [
+      "{\"exit\":2,\"diagnostic\":\"xprax.json is not valid JSON\"}"
+    ],
+    "stdout": ""
+  },
+  "mcp": {
+    "args": [
+      "mcp",
+      "."
+    ],
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+      {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "capabilities": {
+            "tools": {}
+          },
+          "protocolVersion": "2025-06-18",
+          "serverInfo": {
+            "name": "xprax",
+            "version": "0.5.0-experimental.2"
+          }
+        }
+      },
+      {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "result": {
+          "tools": [
+            {
+              "annotations": {
+                "readOnlyHint": true
+              },
+              "description": "Read current dialog evidence, rules and gaps.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object"
+              },
+              "name": "dialog_context"
+            },
+            {
+              "annotations": {
+                "readOnlyHint": true
+              },
+              "description": "Check opaque text and surface colors against 4.5:1.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "surface": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
+                  },
+                  "text": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "surface"
+                ],
+                "type": "object"
+              },
+              "name": "contrast"
+            },
+            {
+              "annotations": {
+                "readOnlyHint": true
+              },
+              "description": "Review normal text contrast with input identity and unrounded verdict.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "surface": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
+                  },
+                  "text": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "surface"
+                ],
+                "type": "object"
+              },
+              "name": "text_contrast_v1"
+            },
+            {
+              "annotations": {
+                "readOnlyHint": true
+              },
+              "description": "Composite #RRGGBBAA text over opaque sRGB.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "surface": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
+                  },
+                  "text": {
+                    "pattern": "^#[0-9a-fA-F]{8}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "surface"
+                ],
+                "type": "object"
+              },
+              "name": "alpha_contrast"
+            },
+            {
+              "annotations": {
+                "readOnlyHint": true
+              },
+              "description": "Bound contrast over continuous encoded sRGB segments.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "stops": {
+                    "items": {
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "type": "string"
+                    },
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "text": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "stops"
+                ],
+                "type": "object"
+              },
+              "name": "gradient_contrast"
+            },
+            {
+              "annotations": {
+                "readOnlyHint": true
+              },
+              "description": "Test exact membership in supplied palette.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "color": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
+                  },
+                  "palette": {
+                    "items": {
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "color",
+                  "palette"
+                ],
+                "type": "object"
+              },
+              "name": "identity_palette"
+            },
+            {
+              "annotations": {
+                "readOnlyHint": true
+              },
+              "description": "Preview token conversion from document strings, never paths.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "authority": {
+                    "enum": [
+                      "kdl",
+                      "dtcg"
+                    ],
+                    "type": "string"
+                  },
+                  "baseDtcg": {
+                    "type": "string"
+                  },
+                  "destination": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "authority",
+                  "source",
+                  "destination",
+                  "baseDtcg"
+                ],
+                "type": "object"
+              },
+              "name": "propose_tokens"
+            },
+            {
+              "annotations": {
+                "readOnlyHint": true
+              },
+              "description": "Review local Atlas confirmation observations.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              },
+              "name": "confirmation_context"
+            },
+            {
+              "description": "Read-only XPRAX check of a project inside the served root.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path"
+                ],
+                "type": "object"
+              },
+              "name": "project_check"
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": {
+                "exit": 1,
+                "findings": [
+                  {
+                    "applicability": "Normal text on an opaque solid background",
+                    "cause": {
+                      "confidence": "unknown",
+                      "summary": "Colors come from inherited or cascaded rules; the source rule is the cause"
+                    },
+                    "certainty": "verified",
+                    "consequence": "Low-vision users may be unable to read this text.",
+                    "evidenceOrigin": "static-source",
+                    "expected": {
+                      "minimum": 4.5,
+                      "standard": "WCAG 2.2 SC 1.4.3"
+                    },
+                    "id": "web.text-contrast:index.html:1:45",
+                    "message": "Text #777777 on #ffffff has contrast 4.48:1, below 4.5:1.",
+                    "observed": {
+                      "ratio": 4.478089453577214,
+                      "surface": "#ffffff",
+                      "text": "#777777"
+                    },
+                    "repair": {
+                      "before": "#777777",
+                      "end": 23,
+                      "start": 16
+                    },
+                    "ruleId": "web.text-contrast",
+                    "ruleVersion": "1",
+                    "severity": "error",
+                    "source": {
+                      "column": 45,
+                      "element": "body[1] > p[1]",
+                      "file": "index.html",
+                      "line": 1
+                    },
+                    "target": "web:.",
+                    "verification": "Use #767676 (4.54:1) for this text and re-run xprax check."
+                  }
+                ],
+                "gaps": [],
+                "limitations": [
+                  "Static source only: no browser layout, cascade layers, media queries, pseudo-classes or runtime state.",
+                  "External stylesheets and web fonts are not fetched.",
+                  "Colors with alpha or gradients are reported as gaps, never guessed."
+                ],
+                "profile": "static",
+                "projects": [
+                  {
+                    "exit": 1,
+                    "files": [
+                      "<ROOT>/index.html"
+                    ],
+                    "findings": [
+                      {
+                        "applicability": "Normal text on an opaque solid background",
+                        "cause": {
+                          "confidence": "unknown",
+                          "summary": "Colors come from inherited or cascaded rules; the source rule is the cause"
+                        },
+                        "certainty": "verified",
+                        "consequence": "Low-vision users may be unable to read this text.",
+                        "evidenceOrigin": "static-source",
+                        "expected": {
+                          "minimum": 4.5,
+                          "standard": "WCAG 2.2 SC 1.4.3"
+                        },
+                        "id": "web.text-contrast:index.html:1:45",
+                        "message": "Text #777777 on #ffffff has contrast 4.48:1, below 4.5:1.",
+                        "observed": {
+                          "ratio": 4.478089453577214,
+                          "surface": "#ffffff",
+                          "text": "#777777"
+                        },
+                        "repair": {
+                          "before": "#777777",
+                          "end": 23,
+                          "start": 16
+                        },
+                        "ruleId": "web.text-contrast",
+                        "ruleVersion": "1",
+                        "severity": "error",
+                        "source": {
+                          "column": 45,
+                          "element": "body[1] > p[1]",
+                          "file": "index.html",
+                          "line": 1
+                        },
+                        "target": "web:.",
+                        "verification": "Use #767676 (4.54:1) for this text and re-run xprax check."
+                      }
+                    ],
+                    "gaps": [],
+                    "id": "web:.",
+                    "inputs": [
+                      "<ROOT>/index.html"
+                    ],
+                    "kind": "web",
+                    "profile": "static",
+                    "root": "<ROOT>",
+                    "summary": {
+                      "checked": 1,
+                      "findings": 1,
+                      "gaps": 0
+                    }
+                  }
+                ],
+                "run": {
+                  "id": "<RUN>"
+                },
+                "schemaVersion": "1",
+                "source": {
+                  "files": [
+                    "<ROOT>/index.html"
+                  ],
+                  "root": "<ROOT>"
+                },
+                "summary": {
+                  "checked": 1,
+                  "findings": 1,
+                  "gaps": 0,
+                  "projects": 1
+                },
+                "target": "all"
+              },
+              "type": "text"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "error": {
+          "code": -32602,
+          "message": "Path escapes the served root"
+        },
+        "id": 4,
+        "jsonrpc": "2.0"
+      }
+    ]
+  },
+  "missing": {
+    "args": [
+      "check",
+      "does-not-exist",
+      "--format",
+      "json"
+    ],
+    "exit": 2,
+    "stderr": [
+      "{\"exit\":2,\"diagnostic\":\"Path does not exist: <ROOT>/does-not-exist\"}"
+    ],
+    "stdout": ""
+  },
+  "mixed": {
+    "args": [
+      "check",
+      ".",
+      "--format",
+      "json"
+    ],
+    "exit": 1,
+    "stderr": [],
+    "stdout": {
+      "exit": 1,
+      "findings": [
+        {
+          "applicability": "Normal text on an opaque solid background",
+          "cause": {
+            "confidence": "unknown",
+            "summary": "Colors come from inherited or cascaded rules; the source rule is the cause"
+          },
+          "certainty": "verified",
+          "consequence": "Low-vision users may be unable to read this text.",
+          "evidenceOrigin": "static-source",
+          "expected": {
+            "minimum": 4.5,
+            "standard": "WCAG 2.2 SC 1.4.3"
+          },
+          "id": "web.text-contrast:index.html:1:45",
+          "message": "Text #777777 on #ffffff has contrast 4.48:1, below 4.5:1.",
+          "observed": {
+            "ratio": 4.478089453577214,
+            "surface": "#ffffff",
+            "text": "#777777"
+          },
+          "repair": {
+            "before": "#777777",
+            "end": 23,
+            "start": 16
+          },
+          "ruleId": "web.text-contrast",
+          "ruleVersion": "1",
+          "severity": "error",
+          "target": "web:site",
+          "verification": "Use #767676 (4.54:1) for this text and re-run xprax check."
+        }
+      ],
+      "gaps": [
+        {
+          "consequence": "Contrast for this widget is unverified.",
+          "id": "flutter:lib/main.dart:1:39:dynamic",
+          "kind": "dynamic",
+          "ruleId": "flutter.text-contrast",
+          "summary": "Text style uses a dynamic theme value",
+          "target": "flutter:app",
+          "verification": "Use a constant TextStyle or provide widget-host evidence."
+        }
+      ],
+      "schemaVersion": "1",
+      "summary": {
+        "checked": 1,
+        "findings": 1,
+        "gaps": 1
+      },
+      "target": "all"
+    }
+  },
+  "nested": {
+    "args": [
+      "check",
+      ".",
+      "--format",
+      "json"
+    ],
+    "exit": 1,
+    "stderr": [],
+    "stdout": {
+      "exit": 1,
+      "findings": [
+        {
+          "applicability": "Normal text on an opaque solid background",
+          "cause": {
+            "confidence": "unknown",
+            "summary": "Colors come from inherited or cascaded rules; the source rule is the cause"
+          },
+          "certainty": "verified",
+          "consequence": "Low-vision users may be unable to read this text.",
+          "evidenceOrigin": "static-source",
+          "expected": {
+            "minimum": 4.5,
+            "standard": "WCAG 2.2 SC 1.4.3"
+          },
+          "id": "web.text-contrast:index.html:1:45",
+          "message": "Text #777777 on #ffffff has contrast 4.48:1, below 4.5:1.",
+          "observed": {
+            "ratio": 4.478089453577214,
+            "surface": "#ffffff",
+            "text": "#777777"
+          },
+          "repair": {
+            "before": "#777777",
+            "end": 23,
+            "start": 16
+          },
+          "ruleId": "web.text-contrast",
+          "ruleVersion": "1",
+          "severity": "error",
+          "target": "web:a",
+          "verification": "Use #767676 (4.54:1) for this text and re-run xprax check."
+        }
+      ],
+      "gaps": [],
+      "schemaVersion": "1",
+      "summary": {
+        "checked": 2,
+        "findings": 1,
+        "gaps": 0
+      },
+      "target": "all"
+    }
+  },
+  "pass": {
+    "args": [
+      "check",
+      ".",
+      "--format",
+      "json"
+    ],
+    "exit": 0,
+    "stderr": [],
+    "stdout": {
+      "exit": 0,
+      "findings": [],
+      "gaps": [],
+      "schemaVersion": "1",
+      "summary": {
+        "checked": 1,
+        "findings": 0,
+        "gaps": 0
+      },
+      "target": "all"
+    }
+  },
+  "repair": {
+    "args": [
+      "fix",
+      ".",
+      "--format",
+      "json"
+    ],
+    "exit": 0,
+    "stderr": [],
+    "stdout": {
+      "applied": [],
+      "exit": 0,
+      "mode": "preview",
+      "plans": [
+        {
+          "after": "#767676",
+          "before": "#777777",
+          "file": "index.html",
+          "finding": "web.text-contrast:index.html:1:45",
+          "line": 1
+        }
+      ],
+      "refused": [],
+      "remaining": {
+        "exit": 1,
+        "findings": [
+          "web.text-contrast:index.html:1:45"
+        ],
+        "gaps": 0
+      }
+    }
+  },
+  "stream": {
+    "args": [
+      "check",
+      ".",
+      "--format",
+      "ndjson"
+    ],
+    "exit": 1,
+    "framing": {
+      "monotonic": true,
+      "seq": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "single_finished": true,
+      "single_run": true,
+      "types": [
+        "started",
+        "finding",
+        "progress",
+        "finished"
+      ]
+    },
+    "stderr": [],
+    "stdout": [
+      {
+        "root": "<ROOT>",
+        "runId": "<RUN>",
+        "schemaVersion": "1",
+        "seq": 0,
+        "target": "all",
+        "type": "started"
+      },
+      {
+        "finding": {
+          "applicability": "Normal text on an opaque solid background",
+          "cause": {
+            "confidence": "unknown",
+            "summary": "Colors come from inherited or cascaded rules; the source rule is the cause"
+          },
+          "certainty": "verified",
+          "consequence": "Low-vision users may be unable to read this text.",
+          "evidenceOrigin": "static-source",
+          "expected": {
+            "minimum": 4.5,
+            "standard": "WCAG 2.2 SC 1.4.3"
+          },
+          "id": "web.text-contrast:index.html:1:45",
+          "message": "Text #777777 on #ffffff has contrast 4.48:1, below 4.5:1.",
+          "observed": {
+            "ratio": 4.478089453577214,
+            "surface": "#ffffff",
+            "text": "#777777"
+          },
+          "repair": {
+            "before": "#777777",
+            "end": 23,
+            "start": 16
+          },
+          "ruleId": "web.text-contrast",
+          "ruleVersion": "1",
+          "severity": "error",
+          "source": {
+            "column": 45,
+            "element": "body[1] > p[1]",
+            "file": "index.html",
+            "line": 1
+          },
+          "target": "web:.",
+          "verification": "Use #767676 (4.54:1) for this text and re-run xprax check."
+        },
+        "runId": "<RUN>",
+        "schemaVersion": "1",
+        "seq": 1,
+        "type": "finding"
+      },
+      {
+        "checked": 1,
+        "phase": "evaluated",
+        "runId": "<RUN>",
+        "schemaVersion": "1",
+        "seq": 2,
+        "type": "progress"
+      },
+      {
+        "exit": 1,
+        "runId": "<RUN>",
+        "schemaVersion": "1",
+        "seq": 3,
+        "summary": {
+          "checked": 1,
+          "findings": 1,
+          "gaps": 0,
+          "projects": 1
+        },
+        "type": "finished"
+      }
+    ]
+  },
+  "unicode": {
+    "args": [
+      "check",
+      ".",
+      "--format",
+      "json"
+    ],
+    "exit": 1,
+    "stderr": [],
+    "stdout": {
+      "exit": 1,
+      "findings": [
+        {
+          "applicability": "Normal text on an opaque solid background",
+          "cause": {
+            "confidence": "unknown",
+            "summary": "Colors come from inherited or cascaded rules; the source rule is the cause"
+          },
+          "certainty": "verified",
+          "consequence": "Low-vision users may be unable to read this text.",
+          "evidenceOrigin": "static-source",
+          "expected": {
+            "minimum": 4.5,
+            "standard": "WCAG 2.2 SC 1.4.3"
+          },
+          "id": "web.text-contrast:index.html:2:45",
+          "message": "Text #777777 on #ffffff has contrast 4.48:1, below 4.5:1.",
+          "observed": {
+            "ratio": 4.478089453577214,
+            "surface": "#ffffff",
+            "text": "#777777"
+          },
+          "repair": {
+            "before": "#777777",
+            "end": 55,
+            "start": 48
+          },
+          "ruleId": "web.text-contrast",
+          "ruleVersion": "1",
+          "severity": "error",
+          "target": "web:.",
+          "verification": "Use #767676 (4.54:1) for this text and re-run xprax check."
+        }
+      ],
+      "gaps": [],
+      "schemaVersion": "1",
+      "summary": {
+        "checked": 2,
+        "findings": 1,
+        "gaps": 0
+      },
+      "target": "all"
+    }
+  },
+  "unrelated": {
+    "args": [
+      "check",
+      ".",
+      "--format",
+      "json"
+    ],
+    "exit": 2,
+    "stderr": [],
+    "stdout": {
+      "exit": 2,
+      "findings": [],
+      "gaps": [
+        {
+          "id": "discovery:none",
+          "kind": "unsupported",
+          "summary": "No supported project found under <ROOT>. Add an HTML file or pubspec.yaml, or pass --target.",
+          "target": "discovery",
+          "verification": "Create a supported project or select one with --target."
+        }
+      ],
+      "schemaVersion": "1",
+      "summary": {
+        "checked": 0,
+        "findings": 0,
+        "gaps": 1
+      },
+      "target": "all"
+    }
+  }
+}

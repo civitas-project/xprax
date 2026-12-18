@@ -1,10 +1,31 @@
-# XPRAX Dialog & Studio — experimental
+# XPRAX - bukti UI lokal untuk pengembang dan agen coding
 
-Open [Solid Dialog](artifacts/solid/index.html) or [Solid Studio](artifacts/solid/XPRAX_Studio.html) offline. `bun run solid` rebuilds both from `examples/solid/` with PandaCSS and Vite. The build uses Node 26.13.1 to execute `tools/solid.ts`. See `PROGRESS.md` for evaluation and compatibility limits.
+Anda mengubah satu warna, satu label, atau satu layout, lalu UI rusak di tempat yang tidak terlihat di diff. XPRAX memeriksa proyek Web dan Flutter dari sumbernya, menunjukkan lokasi dan bukti yang relevan, dan membantu memverifikasi koreksi. Pemeriksaan normal berjalan lokal, offline setelah instalasi, read-only dan tanpa konfigurasi; Studio bersifat opsional.
 
-## CLI lokal
+Alur kerja mengikuti prinsip TERSE: setup singkat, bantuan otomatis, konteks ringkas dan pemulihan yang tepat. XPRAX memiliki bukti dan evaluasi UI; ia tidak menggantikan proxy, kompresi atau indeks kode TERSE.
 
-Pengguna tidak perlu checkout XPRAX. Dari checkout ini, build dan pack CLI sekali (Bun 1.4.5 atau lebih baru):
+Belum ada rilis di package index mana pun. Instalasi di bawah berasal dari checkout ini.
+
+## Instalasi lokal yang terverifikasi
+
+Jalur utama adalah wheel Python (Python 3.12 atau lebih baru, tanpa Bun, Node, Flutter SDK, browser, kredensial model atau instalasi XPRAX kedua):
+
+```sh
+cd python
+uv sync --locked
+uv build
+uv venv /tmp/xprax
+uv pip install --python /tmp/xprax/bin/python dist/xprax-0.6.0.dev0-py3-none-any.whl
+```
+
+Lalu dari proyek apa pun:
+
+```sh
+/tmp/xprax/bin/xprax --version
+/tmp/xprax/bin/xprax check .
+```
+
+Fallback TypeScript yang lama tetap tersedia dan menjadi target rollback (Bun 1.4.5 atau lebih baru):
 
 ```sh
 bun cli/build.ts
@@ -12,20 +33,17 @@ bun cli/build.ts
 bun add -g /tmp/xprax-cli/xprax-cli-0.5.0-experimental.2.tgz
 ```
 
-Lalu masuk ke proyek apa pun dan jalankan dua perintah pertama:
+Hindari dua `xprax` yang saling menimpa di `PATH`: panggil executable absolut (`/tmp/xprax/bin/xprax` untuk Python, `~/.bun/bin/xprax` untuk fallback), atau pasang hanya salah satu secara global. Rollback: `uv pip uninstall xprax` lalu pakai tarball TypeScript; tidak ada migrasi data yang ireversibel.
 
-```sh
-xprax --version
-xprax check .
-```
+## Check pertama
 
-Contoh nyata dengan satu `index.html` berisi teks 16px `#777777` di atas `#ffffff`:
+Satu `index.html` berisi teks 16px `#777777` di atas `#ffffff`:
 
 ```text
 xprax check · static · /tmp/project
 
-web web:. · FAIL · 1 checked
-  FAIL web.text-contrast index.html:3:78
+web web:. · FAIL · 2 checked
+  FAIL web.text-contrast index.html:1:42
        #777777 on #ffffff = 4.48:1 < 4.5:1
        Text #777777 on #ffffff has contrast 4.48:1, below 4.5:1.
        Use #767676 (4.54:1) for this text and re-run xprax check.
@@ -33,44 +51,86 @@ web web:. · FAIL · 1 checked
 1 finding(s), 0 gap(s), exit 1
 ```
 
-Hanya warna teks yang diubah menjadi `#767676`: perintah yang sama keluar `0`.
+Hanya warna teks yang diubah menjadi `#767676`: perintah yang sama keluar `0`. Output ringkas di TTY, satu dokumen JSON saat dipipe, atau `--format json|ndjson`. Exit `0` lulus, `1` temuan terverifikasi (gap tetap dilaporkan), `2` input tidak valid, target tidak didukung atau bukti belum lengkap.
 
-```text
-xprax check · static · /tmp/project
+## Review hanya yang berubah
 
-web web:. · PASS · 1 checked
-
-0 finding(s), 0 gap(s), exit 0
-```
-
-Output ringkas di TTY, satu dokumen JSON saat dipipe, atau `--format json|ndjson`. Exit `0` lulus, `1` temuan terverifikasi (gap tetap dilaporkan), `2` input tidak valid, target tidak didukung atau bukti belum lengkap. Perintah lain: `inspect`, `fix`, `studio`, `mcp`, `init`, `capabilities`.
-
-Input yang didukung: HTML dengan style inline literal atau CSS lokal (termasuk custom property), proyek Flutter dengan `pubspec.yaml`, dan `xprax.json` dari `xprax init`. Pemeriksaan berjalan lokal tanpa unggahan, tidak menjalankan script proyek, tidak memasang dependensi dan tidak menulis di proyek. Media query, pseudo-class, layout browser dan state runtime tidak dievaluasi; alpha, gradient dan nilai tak terselesaikan dilaporkan sebagai gap, bukan ditebak. Rincian di [cli.md](docs/cli.md); pola Flutter di [flutter-static.md](docs/flutter-static.md); upgrade di [migration.md](docs/migration.md).
-
-### Studio maintainer
+Simpan baseline yang portabel (tanpa path absolut, run id atau timestamp), lalu bandingkan:
 
 ```sh
-bun install --frozen-lockfile
-bun run studio
-bun run studio -- --no-open
-bun run studio -- path/to/project
+xprax baseline . --out baseline.json
+# ... edit proyek ...
+xprax compare . --baseline baseline.json
+xprax review . --baseline baseline.json
 ```
 
-`bun run studio` menjalankan `panda codegen`, `panda cssgen`, lalu Vite pada `studio/` dengan plugin Solid dan middleware yang memanggil `createStudioApi` yang sama dengan `xprax studio` (endpoint sama, bukan salinan server): HMR, source map, dan overlay error kompilasi. Argumen path memilih proyek yang diperiksa (default direktori saat ini). Studio terpasang tersedia lewat `xprax studio`; keduanya menyajikan UI yang sama.
+Comparison melaporkan `introduced`, `persistent`, `resolved` dan `unverified`. Identitas memakai rule, file relatif, elemen dan pasangan warna yang diamati, bukan nomor baris, sehingga penyisipan baris lain tidak mengubahnya. Bila target/file hilang atau temuan berubah menjadi gap, item menjadi `unverified`, bukan `resolved`. Exit comparison: `0` tidak ada temuan baru, `1` ada temuan baru terverifikasi, `2` perbandingan belum dapat dipercaya (baseline tidak valid atau ada item unverified). Exit full check tetap tersimpan di `current.exit`.
+
+## Setup agen (OpenCode)
+
+Setup hanya menulis konfigurasi proyek, tidak pernah konfigurasi global. Untuk OpenCode V2 entri berada di `mcp.servers`:
+
+```sh
+xprax setup .            # pratinjau diff, tidak menulis
+xprax setup . --apply    # tulis entri milik XPRAX
+xprax doctor .           # lapor apa yang benar-benar bekerja (termasuk handshake MCP)
+xprax uninstall . --apply
+```
+
+Setup mempertahankan setting lain, menolak menimpa entri yang bukan miliknya, dan menyimpan kepemilikan di `.xprax/host.json` dengan digest entri. Uninstall hanya menghapus entri yang tidak diubah pengguna. MCP stdio menyediakan tool lama (`dialog_context`, `contrast`, `text_contrast_v1`, `alpha_contrast`, `gradient_contrast`, `identity_palette`, `propose_tokens`, `confirmation_context`), `project_check`, dan tambahan `project_context`, `evidence_lookup`, `changed_only_review`, `design_check`, `a11y_check`, `interaction_check`, `visual_check`.
+
+`propose_tokens` masih memerlukan implementasi interchange TypeScript; kandidat Python mengembalikan error eksplisit, bukan hasil palsu.
+
+## Inspect
+
+```sh
+xprax check . --format json          # salin id temuan
+xprax inspect web.text-contrast:index.html:1:42 .
+```
+
+Inspect menjelaskan rule dan versi, lokasi, certainty, nilai observed/expected, cause, konsekuensi, verifikasi dan gap yang relevan. Referensi bisa berupa id penuh, prefix atau rule id; prefix yang ambigu ditolak.
+
+## Perbaikan: pratinjau lalu verifikasi
+
+```sh
+xprax fix .            # diff saja, tidak menulis
+xprax fix . --apply    # tulis hanya literal foreground inline yang unik
+```
+
+`--apply` hanya menerima literal `color` unik yang ditulis langsung di style inline HTML. Range adalah offset byte pada file asli; sebelum penggantian atomik, digest, range, teks yang diharapkan, mode file dan scope root diperiksa ulang. Token bersama, rencana basi, sumber ambigu, symlink yang keluar root dan aksi destruktif ditolak. Proyek dievaluasi ulang dan hasil sebenarnya dilaporkan.
+
+## Batas per platform
+
+- Linux x86_64: jalur Python, Studio, MCP, OpenCode setup dan seluruh tes terverifikasi.
+- macOS dan Windows: wheel bersifat portabel, tetapi belum diuji; jalur file dan watcher belum diverifikasi.
+- Bun, Node, Flutter SDK dan browser tidak diperlukan untuk check statis Python. Flutter widget-host dan browser hanya untuk bukti runtime opsional.
+- Media query, pseudo-class, cascade layer, layout browser dan state runtime tidak dievaluasi secara statis; alpha, gradient dan nilai tak terselesaikan menjadi gap, bukan tebakan.
+- Figma Desktop, migrasi Rust, layanan remote dan rilis publik di luar cakupan.
+
+## Studio
+
+Satu UI Solid di `studio/` dengan dua tab. **Proyek** menampilkan root, scope, proyek, ringkasan, temuan (rule, lokasi, rasio, pesan, verifikasi), gap, batasan dan status rescan, dengan pembaruan SSE dan tombol Rescan. **Kontras** berisi editor teks/latar: masukkan `#777777` pada tema terang lalu pilih **Uji warna**. **Gunakan #000000** menerapkan alternatif dengan kontras lebih tinggi, **Pulihkan** mengembalikan warna bawaan tema, dan **Konteks agen → Unduh JSON** mengekspor pasangan yang diuji. Mengedit input menghapus hasil dan unduhan.
+
+Dua host menyajikan UI yang sama:
+
+- `xprax studio [path]` menyajikan aset Solid yang sudah dibangun dan API di loopback (`--port`, `--no-open`). Host Python memakai aset yang sama tanpa Bun atau Node.
+- `bun run studio [path]` adalah harness maintainer: `panda codegen`, `panda cssgen`, lalu Vite + Solid HMR dengan middleware API yang sama.
+
+API: `/api/result`, `/api/events` (SSE), `POST /api/rescan`, `/api/capabilities` (`{schemaVersion, api, version}`), dengan `cache-control: no-store` pada JSON. Kedua host bind loopback, menolak traversal, dan hanya menyajikan tiga aset build. Tidak ada shell, pembaca file arbitrer atau endpoint penulis sumber.
 
 ## Dokumentasi
 
 | Dokumen | Isi |
 |---|---|
+| [cli.md](docs/cli.md) | Paket CLI lokal: perintah, format, Studio, MCP, repair, privasi dan batas. |
+| [flutter-static.md](docs/flutter-static.md) | Pola widget Dart yang didukung dan batas ekstraksi statis. |
 | [agent.md](docs/agent.md) | Integrasi MCP baca-saja untuk agen, termasuk OpenCode. |
 | [analyzer.md](docs/analyzer.md) | Kontrak analyzer dan pemeriksaan deterministik. |
 | [advanced-analyzer.md](docs/advanced-analyzer.md) | Komposisi alpha, batas gradient, dan proposal MCP. |
-| [cli.md](docs/cli.md) | Paket CLI lokal: perintah, format, Studio, MCP, repair, privasi dan batas. |
 | [confirmation.md](docs/confirmation.md) | Profil konfirmasi C01–C08 dan relasi CONF-01 sampai CONF-05. |
 | [context.md](docs/context.md) | Konteks aturan dan bukti melalui CLI. |
 | [evaluation.md](docs/evaluation.md) | Benchmark, inventaris lisensi, dan evaluasi standar. |
 | [evidence.md](docs/evidence.md) | Format evidence v2 dan aturan qualification. |
-| [flutter-static.md](docs/flutter-static.md) | Pola widget Dart yang didukung dan batas ekstraksi statis. |
 | [interchange.md](docs/interchange.md) | KDL, DTCG, dan pertukaran token. |
 | [migration.md](docs/migration.md) | Langkah upgrade paket, evidence, HTML, dan token ke 0.5.0. |
 | [CHANGELOG.md](CHANGELOG.md) | Ringkasan perubahan per versi. |
@@ -80,29 +140,37 @@ bun run studio -- path/to/project
 | [ses.md](docs/ses.md) | Keputusan engineering dan verifikasi SES. |
 | [software-selection.md](docs/software-selection.md) | Catatan pemilihan software lokal dan gate SES. |
 | [tokens.md](docs/tokens.md) | Kontrak tema dan token DTCG. |
+| [evidence-inputs.md](docs/evidence-inputs.md) | Cara memperoleh input policy, trace konfirmasi dan snapshot layout (opt-in). |
+| [m89-m100 compatibility](evidence/m89-m100/compatibility.md) | Matriks kompatibilitas, perbedaan dan budget resource. |
 
-## Studio
-
-Satu Studio ada di `studio/` dengan dua tab. **Proyek** menampilkan root, scope, proyek, ringkasan, temuan (rule, lokasi, rasio, pesan, verifikasi), gap, batasan dan status rescan, dengan pembaruan SSE dan tombol Rescan. **Kontras** berisi editor teks/latar: masukkan `#777777` pada tema terang lalu pilih **Uji warna**. Pilih **Gunakan #000000** untuk menerapkan alternatif hitam atau putih dengan kontras lebih tinggi. **Pulihkan** mengembalikan warna bawaan tema. **Konteks agen → Unduh JSON** mengekspor pasangan yang diuji; mengedit input menghapus hasil dan unduhan. `bun run studio` adalah dev harness Vite untuk UI yang sama; `xprax studio` menyajikannya dari CLI terpasang. See [OpenCode MCP](docs/agent.md) for direct agent access.
-
-`contrast(text, surface)` from `xprax/analyzer` accepts two opaque `#RRGGBB` colors and checks normal text against WCAG 2.2 SC 1.4.3 before rounding. `suggestInk(surface)` returns black or white.
-
-Run from this directory with Bun 1.4.5 on Linux x86_64:
+## Maintainer
 
 ```sh
+# Python (jalur utama)
+cd python
+uv sync --locked
+uv run --frozen ruff check .
+uv run --frozen ruff format --check .
+uv run --frozen pyright
+uv run --frozen pytest
+uv build
+
+# TypeScript fallback dan Studio
 bun install --frozen-lockfile
-bun --bun playwright install chromium --only-shell
-bun --bun playwright install firefox webkit
 bun run check
 bun run build
 bun test
 bun run qualify
-bun tools/hosts.mjs
-node tools/hosts.mjs
-bun tools/cli.ts context dialog
+bun run studio
 ```
 
-Node also probes Core portability. Playwright runs under Bun. Open `artifacts/solid/index.html` after building; append `?theme=dark` for dark mode. The root `artifacts/index.html` is a frozen benchmark fixture.
+CI menjalankan workflow `Verify` dan `cli` yang lama ditambah workflow Python dengan dependensi terkunci dan konsumen wheel bersih. Evidence M89–M100, termasuk baseline beku, parity, resource dan rollback, ada di [evidence/m89-m100](evidence/m89-m100/).
+
+## Demo Solid dan Dialog
+
+Buka [Solid Dialog](artifacts/solid/index.html) atau [Solid Studio](artifacts/solid/XPRAX_Studio.html) offline. `bun run solid` membangun ulang keduanya dari `examples/solid/` dengan PandaCSS dan Vite (Node 26.13.1 untuk `tools/solid.ts`). Lihat `PROGRESS.md` untuk evaluasi dan batas kompatibilitas.
+
+`contrast(text, surface)` dari `xprax/analyzer` menerima dua warna opaque `#RRGGBB` dan memeriksa teks normal terhadap WCAG 2.2 SC 1.4.3 sebelum pembulatan. `suggestInk(surface)` mengembalikan hitam atau putih.
 
 ## Core API
 
@@ -122,7 +190,7 @@ import {context} from "xprax/context";
 import {contrast, suggestInk} from "xprax/analyzer";
 ```
 
-## CLI
+## CLI lama
 
 ```sh
 bun tools/cli.ts context dialog

@@ -54,6 +54,33 @@ export function encode(result: EvaluationResult): string {
 	return `${events.map((event) => JSON.stringify(event)).join("\n")}\n`;
 }
 
+/**
+ * Incremental encoder: a record is written and flushed as soon as it exists,
+ * so a consumer can read a finding while later targets are still blocked.
+ */
+export function writer(runId: string, write: (line: string) => void) {
+	let seq = 0;
+	const base = () => ({ schemaVersion: "1" as const, runId });
+	return {
+		event(
+			event: StreamEvent extends infer E
+				? E extends StreamEvent
+					? Omit<E, "schemaVersion" | "runId" | "seq">
+					: never
+				: never,
+		) {
+			write(JSON.stringify({ ...base(), seq: seq++, ...event }));
+		},
+		finish(result: EvaluationResult) {
+			this.event({
+				type: "finished",
+				summary: result.summary,
+				exit: result.exit,
+			});
+		},
+	};
+}
+
 export type Validation =
 	| { complete: true; events: StreamEvent[] }
 	| { complete: false; reason: string; events: StreamEvent[] };

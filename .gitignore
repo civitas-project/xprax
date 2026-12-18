@@ -3,3 +3,9 @@ dist/
 styled-system/
 evidence/current/
 artifacts/solid/build.json
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+python/dist/

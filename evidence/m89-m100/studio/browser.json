@@ -1,0 +1,19 @@
+{
+  "url": "http://127.0.0.1:<PORT>/",
+  "serverPathWithoutBunOrNode": true,
+  "steps": {
+    "projectLoaded": true,
+    "assetsLoaded": true,
+    "contrastTab": true,
+    "contrastEvaluation": true,
+    "changeDetected": true,
+    "obsoleteRunRejected": true,
+    "finalExit": 0,
+    "shutdownExit": 0,
+    "shutdown": true
+  },
+  "generations": [
+    1,
+    3
+  ]
+}

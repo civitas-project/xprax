@@ -1,0 +1,65 @@
+{
+  "branch": "main",
+  "fixtures": {
+    "baseline": "evidence/m89-m100/baseline/expected.json",
+    "measurement": "40 files x 10 text nodes, mixed Web+Flutter workspace, external project <EXTERNAL_PROJECT_A>",
+    "studio": "temporary project with one failing paragraph"
+  },
+  "gateLog": "evidence/m89-m100/final-gates.log",
+  "packageDigests": {
+    "pythonSdist": {
+      "path": "xprax-0.6.0.dev0.tar.gz",
+      "sha256": "7a1ad06a24b90313f44976c32343ed64ce2e7ead869c545e7184a040ccb46c5a"
+    },
+    "pythonWheel": {
+      "path": "xprax-0.6.0.dev0-py3-none-any.whl",
+      "sha256": "53bba39832a9dce7a542cb05239fdf269a8b2d14db098d291d2d07a0ddcaac08"
+    },
+    "typescriptTarball": {
+      "path": "xprax-cli-0.5.0-experimental.2.tgz",
+      "sha256": "bc5c08f0051cc5b2dd585554f8b8880d681b05e8bd5be39472fbc1c9e26fc78b"
+    }
+  },
+  "reproducibleCommands": [
+    "bash evidence/m89-m100/final-gates.sh core",
+    "bash evidence/m89-m100/final-gates.sh e2e",
+    "python3 evidence/m89-m100/parity.py --typescript <ts-xprax> --python <py-xprax>",
+    "bun evidence/m89-m100/studio-browser.mjs",
+    "bun evidence/m89-m100/maintainer-hmr.mjs"
+  ],
+  "revision": "1c0a14fd79e28469c3a893299511519587f7f96c",
+  "skippedOrUnverified": [
+    "macOS and Windows file paths and watchers",
+    "propose_tokens KDL/DTCG interchange in the Python candidate (explicit isError)",
+    "Figma Desktop (M62)",
+    "manual screen-reader and participant studies",
+    "Studio browser qualification outside Chromium (the shared Solid build is qualified on Chromium/Firefox/WebKit by the existing suite)",
+    "public registry release"
+  ],
+  "testCountsPerHost": {
+    "baselineParityCases": "14 passed (2 documented differences)",
+    "bunCli": "42 pass, 0 fail (10 files)",
+    "bunCore": "122 pass, 0 fail (38 files)",
+    "flutterWidgetHost": "5 passed",
+    "python": "83 passed",
+    "qualification": "12 pass, 0 fail"
+  },
+  "toolVersions": {
+    "bun": "1.4.5",
+    "flutter": "Flutter 3.50.1 \u2022 channel stable \u2022 https://github.com/flutter/flutter.git",
+    "node": "v26.13.1",
+    "playwright": "1.66.0",
+    "pyright": "pyright 1.1.414",
+    "pytest": "pytest 9.2.0",
+    "python": "Python 3.13.16",
+    "ruff": "ruff 0.17.8",
+    "tinycss2": "1.5.1",
+    "uv": "uv 0.13.9 (x86_64-unknown-linux-gnu)"
+  },
+  "workingDiffIdentity": {
+    "method": "sha256(git diff) + sha256(sorted untracked paths, excluding this file)",
+    "trackedDiffSha256": "95f5cd6380259b19c98a344b3ace5899206cc8b1f04b5b8fc47a2bbf16bb77a9",
+    "untrackedCount": 107,
+    "untrackedPathsSha256": "e2516970d07daf2e01ff16e48b1b0863cd6378a90719eb5ba10d79f3144d235b"
+  }
+}

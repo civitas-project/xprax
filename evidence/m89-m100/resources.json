@@ -1,0 +1,512 @@
+{
+  "cases": {
+    "python:externalProject": {
+      "coldStartMs": {
+        "max": 247.434128,
+        "median": 239.436752,
+        "min": 226.717493,
+        "raw": [
+          247.434128,
+          226.717493,
+          227.715635,
+          239.436752,
+          240.263859
+        ]
+      },
+      "cpuMs": {
+        "max": 279.13300000000004,
+        "median": 262.126,
+        "min": 254.932,
+        "raw": [
+          279.13300000000004,
+          254.932,
+          262.726,
+          262.126,
+          256.837
+        ]
+      },
+      "firstFindingMs": {
+        "max": null,
+        "median": null,
+        "min": null,
+        "raw": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "peakRssKiB": {
+        "max": 20352,
+        "median": 20132,
+        "min": 20036,
+        "raw": [
+          20132,
+          20296,
+          20104,
+          20036,
+          20352
+        ]
+      },
+      "totalMs": {
+        "max": 295.420884,
+        "median": 277.845135,
+        "min": 263.307033,
+        "raw": [
+          295.420884,
+          263.307033,
+          270.776966,
+          287.007198,
+          277.845135
+        ]
+      }
+    },
+    "python:fixture40x10": {
+      "coldStartMs": {
+        "max": 276.286504,
+        "median": 230.579311,
+        "min": 223.85417,
+        "raw": [
+          257.379523,
+          227.778541,
+          223.85417,
+          276.286504,
+          230.579311
+        ]
+      },
+      "cpuMs": {
+        "max": 512.558,
+        "median": 492.99199999999996,
+        "min": 446.449,
+        "raw": [
+          512.558,
+          446.449,
+          466.24399999999997,
+          492.99199999999996,
+          498.316
+        ]
+      },
+      "firstFindingMs": {
+        "max": 552.222496,
+        "median": 472.051008,
+        "min": 426.575489,
+        "raw": [
+          552.222496,
+          426.575489,
+          428.562973,
+          490.136349,
+          472.051008
+        ]
+      },
+      "peakRssKiB": {
+        "max": 21408,
+        "median": 21324,
+        "min": 21092,
+        "raw": [
+          21324,
+          21260,
+          21408,
+          21092,
+          21328
+        ]
+      },
+      "totalMs": {
+        "max": 595.812042,
+        "median": 527.071773,
+        "min": 486.93996,
+        "raw": [
+          595.812042,
+          486.93996,
+          497.827626,
+          535.179571,
+          527.071773
+        ]
+      }
+    },
+    "python:mixedWorkspace": {
+      "coldStartMs": {
+        "max": 345.121496,
+        "median": 276.834237,
+        "min": 218.405994,
+        "raw": [
+          218.405994,
+          276.834237,
+          255.887065,
+          345.121496,
+          306.538827
+        ]
+      },
+      "cpuMs": {
+        "max": 297.83299999999997,
+        "median": 280.298,
+        "min": 241.85799999999998,
+        "raw": [
+          241.85799999999998,
+          280.298,
+          243.596,
+          297.83299999999997,
+          285.818
+        ]
+      },
+      "firstFindingMs": {
+        "max": 350.378029,
+        "median": 279.31549,
+        "min": 222.482241,
+        "raw": [
+          222.482241,
+          279.31549,
+          260.084932,
+          350.378029,
+          310.344703
+        ]
+      },
+      "peakRssKiB": {
+        "max": 20640,
+        "median": 20576,
+        "min": 20448,
+        "raw": [
+          20640,
+          20600,
+          20448,
+          20504,
+          20576
+        ]
+      },
+      "totalMs": {
+        "max": 387.01625,
+        "median": 314.819503,
+        "min": 262.112295,
+        "raw": [
+          262.112295,
+          314.819503,
+          290.08357,
+          387.01625,
+          351.573998
+        ]
+      }
+    },
+    "typescript:externalProject": {
+      "coldStartMs": {
+        "max": 232.172153,
+        "median": 172.017195,
+        "min": 147.460407,
+        "raw": [
+          189.90273,
+          232.172153,
+          158.626602,
+          147.460407,
+          172.017195
+        ]
+      },
+      "cpuMs": {
+        "max": 195.17,
+        "median": 175.36499999999998,
+        "min": 174.013,
+        "raw": [
+          175.36499999999998,
+          195.17,
+          174.48699999999997,
+          174.013,
+          188.82599999999996
+        ]
+      },
+      "firstFindingMs": {
+        "max": null,
+        "median": null,
+        "min": null,
+        "raw": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "peakRssKiB": {
+        "max": 46868,
+        "median": 45972,
+        "min": 44892,
+        "raw": [
+          45972,
+          46868,
+          46852,
+          44892,
+          45052
+        ]
+      },
+      "totalMs": {
+        "max": 235.710359,
+        "median": 174.420706,
+        "min": 152.127431,
+        "raw": [
+          194.213402,
+          235.710359,
+          161.266812,
+          152.127431,
+          174.420706
+        ]
+      }
+    },
+    "typescript:fixture40x10": {
+      "coldStartMs": {
+        "max": 330.091868,
+        "median": 302.927682,
+        "min": 244.69561,
+        "raw": [
+          316.120342,
+          255.44886,
+          302.927682,
+          330.091868,
+          244.69561
+        ]
+      },
+      "cpuMs": {
+        "max": 422.46099999999996,
+        "median": 398.026,
+        "min": 362.491,
+        "raw": [
+          422.46099999999996,
+          365.816,
+          418.259,
+          398.026,
+          362.491
+        ]
+      },
+      "firstFindingMs": {
+        "max": 330.100427,
+        "median": 302.934544,
+        "min": 244.702251,
+        "raw": [
+          316.130347,
+          255.457606,
+          302.934544,
+          330.100427,
+          244.702251
+        ]
+      },
+      "peakRssKiB": {
+        "max": 59820,
+        "median": 58996,
+        "min": 57740,
+        "raw": [
+          59820,
+          59180,
+          58996,
+          57740,
+          57972
+        ]
+      },
+      "totalMs": {
+        "max": 345.038367,
+        "median": 309.072419,
+        "min": 250.218706,
+        "raw": [
+          327.10338,
+          263.547098,
+          309.072419,
+          345.038367,
+          250.218706
+        ]
+      }
+    },
+    "typescript:mixedWorkspace": {
+      "coldStartMs": {
+        "max": 203.281798,
+        "median": 135.746911,
+        "min": 124.009831,
+        "raw": [
+          124.009831,
+          136.257955,
+          128.385789,
+          203.281798,
+          135.746911
+        ]
+      },
+      "cpuMs": {
+        "max": 161.89999999999998,
+        "median": 130.813,
+        "min": 126.39799999999998,
+        "raw": [
+          128.479,
+          145.27200000000002,
+          126.39799999999998,
+          161.89999999999998,
+          130.813
+        ]
+      },
+      "firstFindingMs": {
+        "max": 203.291196,
+        "median": 135.757434,
+        "min": 124.017358,
+        "raw": [
+          124.017358,
+          136.265763,
+          128.393587,
+          203.291196,
+          135.757434
+        ]
+      },
+      "peakRssKiB": {
+        "max": 45112,
+        "median": 44864,
+        "min": 44572,
+        "raw": [
+          45052,
+          44828,
+          45112,
+          44864,
+          44572
+        ]
+      },
+      "totalMs": {
+        "max": 210.960697,
+        "median": 139.728708,
+        "min": 126.222667,
+        "raw": [
+          126.222667,
+          142.720511,
+          137.54814,
+          210.960697,
+          139.728708
+        ]
+      }
+    },
+    "warmEdit:python": {
+      "totalMs": {
+        "max": 621.292312,
+        "median": 571.420057,
+        "min": 439.626233,
+        "raw": [
+          605.462981,
+          621.292312,
+          517.600815,
+          571.420057,
+          439.626233
+        ]
+      }
+    },
+    "warmEdit:typescript": {
+      "totalMs": {
+        "max": 398.311183,
+        "median": 330.896604,
+        "min": 246.691559,
+        "raw": [
+          330.896604,
+          246.691559,
+          325.408932,
+          398.311183,
+          383.61313
+        ]
+      }
+    }
+  },
+  "commands": {
+    "external": "<EXTERNAL_PROJECT_A>",
+    "python": "/tmp/opencode/m91/consumer/.venv/bin/xprax",
+    "typescript": "/tmp/opencode/m89/consumer/node_modules/.bin/xprax"
+  },
+  "fixture": {
+    "external": "<EXTERNAL_PROJECT_A> (path redacted)",
+    "files": 40,
+    "mixed": "one Web target with linked shared CSS and one Flutter target",
+    "textNodes": 400
+  },
+  "footprintBytes": {
+    "note": "TypeScript excludes the Bun runtime and the Core checkout; Python includes tinycss2 and webencodings but excludes the interpreter.",
+    "pythonSitePackages": 721371,
+    "typescriptInstalled": 411748
+  },
+  "hardware": {
+    "arch": "x86_64",
+    "cores": 4,
+    "cpu": "Intel(R) Core(TM) i5-3320M CPU @ 2.60GHz",
+    "os": "Linux-6.18.68_1-x86_64-with-glibc2.41",
+    "python": "3.14.10"
+  },
+  "method": "Each sample spawns the installed executable by absolute path in a neutral directory. First line and first finding are timestamped while reading the NDJSON stream; total ends at process exit. Peak RSS and CPU come from os.wait4 on that process. The versions and all cases are interleaved per repetition. Warm edit appends one comment to one fixture file and reruns.",
+  "repeats": 5,
+  "unsupported": {
+    "browserLayout": "Not measured: static analysis has no rendering stage.",
+    "fieldWebVitals": "Not measured: no real-user data.",
+    "processTreeRss": "Measured for the CLI process itself; neither engine spawns children during a static check."
+  },
+  "versionProbe": {
+    "python": {
+      "cpuMs": {
+        "max": 178.221,
+        "median": 163.678,
+        "min": 152.18099999999998,
+        "raw": [
+          178.221,
+          154.421,
+          163.678,
+          152.18099999999998,
+          167.186
+        ]
+      },
+      "peakRssKiB": {
+        "max": 17200,
+        "median": 17092,
+        "min": 16936,
+        "raw": [
+          16936,
+          17088,
+          17200,
+          17092,
+          17124
+        ]
+      },
+      "totalMs": {
+        "max": 218.427469,
+        "median": 188.585938,
+        "min": 162.254496,
+        "raw": [
+          188.585938,
+          176.805143,
+          192.491456,
+          162.254496,
+          218.427469
+        ]
+      }
+    },
+    "typescript": {
+      "cpuMs": {
+        "max": 108.36699999999999,
+        "median": 105.327,
+        "min": 95.482,
+        "raw": [
+          99.41199999999999,
+          95.482,
+          108.36699999999999,
+          105.327,
+          105.992
+        ]
+      },
+      "peakRssKiB": {
+        "max": 40908,
+        "median": 40772,
+        "min": 40504,
+        "raw": [
+          40576,
+          40772,
+          40908,
+          40832,
+          40504
+        ]
+      },
+      "totalMs": {
+        "max": 138.944282,
+        "median": 105.925552,
+        "min": 97.73147,
+        "raw": [
+          102.15236,
+          97.73147,
+          106.492829,
+          138.944282,
+          105.925552
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "baseline": {
+    "product": "@xprax/cli 0.5.0-experimental.2",
+    "revision": "1c0a14fd79e28469c3a893299511519587f7f96c",
+    "revisionUrl": "https://github.com/civitas-project/xprax/tree/1c0a14fd79e28469c3a893299511519587f7f96c",
+    "dirtyDiffIdentity": "sha256 of `git status --porcelain` = 46ab4d4ab6caa159a61a091a05b97328cc5ff24c621d6fc2bee92bb3325710c2 (two untracked milestone briefs only)",
+    "archive": "/tmp/opencode/m89/pack/xprax-cli-0.5.0-experimental.2.tgz",
+    "archiveSha256": "bc5c08f0051cc5b2dd585554f8b8880d681b05e8bd5be39472fbc1c9e26fc78b",
+    "archiveShasum1": "479b8f9fff6c7db60d4ef0f466c76811c109266a",
+    "unpackedSize": "0.41MB",
+    "packedSize": "109.66KB",
+    "files": 6,
+    "platforms": {
+      "tested": "Linux x86_64 (Void Linux), Bun 1.4.5",
+      "runtime": "Bun >= 1.4.5",
+      "other": "Not verified on macOS or Windows"
+    },
+    "cleanInstallCommands": [
+      "cd <CHECKOUT> && bun cli/build.ts",
+      "cd cli && bun pm pack --destination /tmp/opencode/m89/pack",
+      "mkdir -p /tmp/opencode/m89/consumer && cd /tmp/opencode/m89/consumer && printf '{\"name\":\"m89-consumer\",\"private\":true}\\n' > package.json",
+      "cd /tmp/opencode/m89/consumer && bun add /tmp/opencode/m89/pack/xprax-cli-0.5.0-experimental.2.tgz",
+      "/tmp/opencode/m89/consumer/node_modules/.bin/xprax --version"
+    ],
+    "runnerCommand": "python3 evidence/m89-m100/baseline/runner.py --xprax /tmp/opencode/m89/consumer/node_modules/.bin/xprax --self-test",
+    "cases": [
+      "pass",
+      "fail",
+      "incomplete",
+      "mixed",
+      "malformed",
+      "repair",
+      "stream",
+      "unicode",
+      "crlf",
+      "nested",
+      "duplicate",
+      "missing",
+      "unrelated",
+      "mcp"
+    ],
+    "frozenExpectations": "expected.json stores normalized stdout/stderr/exit: run ids, roots and volatile fields removed; source coordinates, rules, thresholds, identifiers, effects and exits kept.",
+    "harnessSensitivity": "The --self-test run mutates one expected verdict in memory and requires the comparator to detect it; it does not touch the checkout."
+  }
+}

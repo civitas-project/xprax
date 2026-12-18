@@ -6,7 +6,7 @@ import { configFile, readConfig, UsageError, writeConfig } from "./discover";
 import { fixProject, planDiff } from "./fix";
 import { explain, explainText } from "./inspect";
 import { startMcp } from "./mcp";
-import { encode } from "./ndjson";
+import { writer } from "./ndjson";
 import { defaultRegistry } from "./registry";
 import { human } from "./report";
 import { startStudio } from "./studio";
@@ -211,17 +211,21 @@ export async function run(argv: string[], io: Io): Promise<number> {
 			const format = flag(rest, "--format") ?? (io.isTTY ? "human" : "json");
 			if (!["human", "json", "ndjson"].includes(format))
 				throw new UsageError(`Unknown format: ${format}`);
+			const runId = `run-${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}`;
+			const stream = format === "ndjson" ? writer(runId, io.stdout) : undefined;
 			const result = await checkProject({
 				root: resolve(io.cwd, path),
 				target: flag(rest, "--target"),
 				lowResource: rest.includes("--low-resource"),
+				runId,
+				emit: stream ? (event) => stream.event(event) : undefined,
 			});
+			if (stream) {
+				stream.finish(result);
+				return result.exit;
+			}
 			io.stdout(
-				format === "json"
-					? JSON.stringify(result, null, 2)
-					: format === "ndjson"
-						? encode(result).trimEnd()
-						: human(result),
+				format === "json" ? JSON.stringify(result, null, 2) : human(result),
 			);
 			return result.exit;
 		}

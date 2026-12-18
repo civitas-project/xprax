@@ -1,0 +1,49 @@
+name: Python
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      # uv manages the interpreter; no Python action pin is needed.
+      - name: Install uv
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+      - name: Sync locked dependencies
+        working-directory: python
+        run: uv sync --locked
+      - name: Lint
+        working-directory: python
+        run: uv run --frozen ruff check .
+      - name: Format
+        working-directory: python
+        run: uv run --frozen ruff format --check .
+      - name: Types
+        working-directory: python
+        run: uv run --frozen pyright
+      - name: Tests
+        working-directory: python
+        run: uv run --frozen pytest
+      - name: Build
+        working-directory: python
+        run: uv build
+      - name: Clean wheel consumer
+        run: |
+          uv venv /tmp/xprax-consumer
+          uv pip install --python /tmp/xprax-consumer/bin/python python/dist/*.whl
+          mkdir -p /tmp/xprax-project
+          printf '%s\n' '<p style="color:#777777;background:#ffffff">Delete account</p>' > /tmp/xprax-project/index.html
+          cd /tmp/xprax-project
+          env PATH=/usr/bin:/bin /tmp/xprax-consumer/bin/xprax --version
+          set +e
+          env PATH=/usr/bin:/bin /tmp/xprax-consumer/bin/xprax check . --format json > result.json
+          code=$?
+          set -e
+          test "$code" -eq 1
+          test "$(python3 -c 'import json;print(json.load(open("result.json"))["exit"])')" = 1
+      - name: Whitespace
+        run: git diff --check
